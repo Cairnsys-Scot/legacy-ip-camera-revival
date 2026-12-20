@@ -1,0 +1,267 @@
+loading	Loading… Please wait.
+vlcsetupinfo	This mode requires the legacy VLC browser plugin. Use Modern Browser for video and audio.
+other	Other settings
+multi	Cameras
+img	Audio and video
+info	Sign in to the camera
+schedule	Alarm schedule
+record_osd	Show the timestamp in recordings
+rebootinfo	The camera is restarting. Keep it powered on until the restart is complete.
+refreshcameraparams	Reload camera settings
+refreshvideo	Reload video
+motion_alarm	Motion alarm
+input_alarm	External input alarm
+devicemanagement	Camera settings
+buffer	Audio buffer
+osd_list0	Disabled
+reversal	Flip vertically
+mirror	Flip horizontally
+pathset	Storage folders
+record_path	Recording folder
+RECPathfailC	Choose a recording folder outside the root of the Windows system drive.
+RECPathSuccess	Recording folder saved.
+SetTrustedSites	Legacy recording requires Internet Explorer and the original plugin.
+RECPathFail	Could not save the recording folder.
+anonymous	Unnamed camera
+mode_activex	Modern Browser (Video + Audio)
+mode_serverpush	Video only (MJPEG)
+mode_vlc	Legacy VLC plugin
+user	Username
+attention	Note
+attention1	Usernames and passwords are case-sensitive.
+attention2	Recommended screen resolution: 1024 × 768 or higher.
+devicestatus	Camera status
+4visitor	Visitor
+4operator	Operator
+4administrator	Administrator
+configdevice	Camera settings
+video	Video
+alias	Camera name
+switch	Alarm output
+switchon	Turn output on
+switchoff	Turn output off
+open	Open
+close	Close
+mode	Lighting
+brightness	Brightness
+outdoor	Outdoor
+default	Reset image
+unselected	Not selected
+device	Camera
+err_connect	Cannot connect to the camera.
+err_socket	Network socket error.
+err_timeout	The connection timed out.
+err_version	Incompatible software version.
+err_cancel	Cancelled by user.
+err_closed	The camera closed the connection.
+err_file	File operation failed.
+err_param	Invalid settings.
+err_thread	Background task failed.
+err_status	Invalid camera state.
+err_id	Invalid camera ID.
+fail_user	Incorrect username.
+fail_maxconns	The camera has reached its connection limit.
+fail_version	Incompatible software version.
+fail_id	Incorrect camera ID.
+fail_pwd	Incorrect password.
+fail_pri	You do not have permission to do this.
+fail_unsupport	This camera does not support that feature.
+err_unknown	Unknown error.
+failtoconnect	Could not connect to the camera.
+failtorecord	Could not start recording.
+failtoplayvideo	Could not play video.
+failtoplayaudio	Could not play audio.
+failtostarttalk	Could not start two-way audio.
+dev_info	Camera information
+alias_config	Camera name
+datetime_config	Date and time
+users_config	User accounts
+multidevice_config	Additional cameras
+network_config	IP settings
+wireless_config	Wi-Fi settings
+adsl_config	PPPoE connection
+upnp_config	UPnP port mapping
+ddns_config	Dynamic DNS
+mail_config	Email settings
+ftp_config	FTP uploads
+alarm_config	Alarm settings
+upgrade_firmware	Firmware and Web UI
+restore_factory	Factory reset
+reboot	Restart camera
+dev_id	Camera ID
+sw_ver	System firmware version
+aw_ver	Web UI version
+set	Apply
+failtoset	Could not save settings.
+oktoset	Settings saved.
+oktoset_reboot	Settings saved. The camera is restarting.
+failtoreboot	Could not restart the camera.
+oktoreboot	The camera is restarting.
+failtorestore	Could not restore factory settings.
+oktorestore	Factory settings restored. The camera is restarting.
+upgrade_swware	Update system firmware
+upgrade_awware	Update Web UI
+failtoupgrade	Update failed.
+oktoupgrade	Update in progress. Keep the camera powered on until it restarts.
+upgrading_progress	Update progress
+group	Access level
+device_clock_time	Camera date and time
+failtofetch	Could not load settings.
+device_tz	Time zone
+ntp_choice	Sync time with an NTP server
+ntp_server	NTP server
+syncwithpc	Use this device’s time
+dhcp_choice	Obtain an IP address automatically (DHCP)
+ip	IP address
+mask	Subnet mask
+gateway	Default gateway
+dns	DNS server
+port	HTTP port
+adsl_choice	Connect using PPPoE
+adsl_user	PPPoE username
+adsl_pwd	PPPoE password
+mail_inet_ip	Email the public IP address
+upnp_choice	Map the camera port using UPnP
+upnp_status	UPnP status
+upnp_msg0	Inactive
+upnp_msg1	Port mapping succeeded.
+upnp_msg2	UPnP failed due to a camera error.
+upnp_msg3	UPnP network error.
+upnp_msg4	Could not communicate with the UPnP router.
+upnp_msg5	The router rejected the request. The port may already be in use.
+sender	Sender email address
+receiver	Recipient
+smtp_svr	SMTP server
+smtp_auth	Use SMTP authentication
+smtp_user	SMTP username
+smtp_pwd	SMTP password
+ftp_svr	FTP server
+ftp_port	FTP port
+ftp_user	FTP username
+ftp_pwd	FTP password
+ftp_dir	Remote upload folder
+ftp_mode	FTP transfer mode
+ftp_upload_enable	Upload snapshots at regular intervals
+ftp_upload_interval	Upload interval (seconds)
+ie_protected_mode_info	Internet Explorer Protected Mode prevents recording.
+motion_enable	Enable motion detection
+motion_sensitivity	Motion sensitivity
+extern_enable	Enable external alarm input
+alarm_mail_enable	Send an email on alarm
+alarm_ftp_enable	Upload snapshots to FTP on alarm
+alarm_linkage_enable	Activate the output on alarm
+ddns_service	DDNS provider
+ddns_user	DDNS username
+ddns_pwd	DDNS password
+ddns_host	DDNS hostname
+proxy_svr	DDNS or proxy server
+proxy_port	DDNS or proxy port
+ddns_status	DDNS status
+restart_dyndns	Retry the DDNS update despite errors
+dyndns_proxy_comment	A proxy may be required in mainland China or Hong Kong.
+restart_dyndns_comment	Retry only after the provider has unblocked your hostname.
+ddns_noaction	Inactive
+ddns_waiting	Connecting…
+ddns_cannotconnect	DDNS network error.
+oray_chat_err	Oray returned an invalid response.
+oray_bad_auth	Incorrect Oray username or password.
+oray_bad_host	Invalid Oray hostname.
+oray_standard_ok	Oray Standard update succeeded.
+oray_professional_ok	Oray Professional update succeeded.
+easynx_ok	EasyNX update succeeded.
+easynx_noauth	Incorrect EasyNX username or password.
+easynx_noid	EasyNX account not found.
+easynx_over	The EasyNX account has expired.
+easynx_iddisable	The EasyNX account is disabled.
+easynx_errparam	Invalid EasyNX settings.
+easynx_unknownerr	Unknown EasyNX error.
+ddns_ok	DDNS update succeeded.
+ddns_failed	DDNS update failed.
+yu_ddns_ok	VidaMax update succeeded.
+yu_ddns_failed	VidaMax update failed.
+devicelist_inlan	Cameras on the local network
+subnet_nomatch	The subnets do not match.
+multidevice_attention	Use a hostname and port reachable from the viewing device.
+this_device	This camera
+wifi_choice	Enable Wi-Fi
+wifi_wep_key_index	Transmit key
+wifi_authtype	Authentication
+auth_share	Shared key
+wifi_keytype	Key format
+hex	Hexadecimal
+ascii	ASCII text
+sure_reboot	Restart the camera now?
+sure_restore	Restore factory settings? This will erase your camera settings.
+center	Center camera
+vertical_patrol	Start vertical patrol
+horizon_patrol	Start horizontal patrol
+stop_vertical_patrol	Stop vertical patrol
+stop_horizon_patrol	Stop horizontal patrol
+start	Start
+succeed	Successful
+ftp_error_dir	Check that the remote folder exists and your account can access it.
+ftp_error_pasv	The server could not start passive mode (PASV).
+ftp_error_port	Active mode (PORT) failed. Try passive mode behind a router.
+ftp_error_stor	Upload failed. Check your write permissions on the FTP server.
+smtp_error_sender	The server rejected the sender address. Check SMTP authentication.
+smtp_error_receiver	The server rejected the recipient address.
+smtp_error_message	The server rejected the message.
+smtp_error_auth	The server does not support the selected authentication method.
+test_info	Apply your settings before running the test.
+login_mobile	Mobile view (snapshots)
+smtp_port	SMTP port
+decoder_config	External PTZ decoder
+baud	Baud rate
+fail_forbidden	This action is currently unavailable.
+log	Event log
+wifi_list	Available Wi-Fi networks
+wifi_scan_info	Scanning…
+backup_restore	Back up or restore settings
+backup_restore1	Backup and restore
+backup	Back up
+wifi_networktype	Network type
+triger_level	Alarm input trigger level
+output_level	Active output level
+alarm_record_path	Alarm recording folder
+AlarmPathSuccess	Alarm recording folder saved.
+AlarmPathFailC	Choose a folder outside the root of the Windows system drive.
+AlarmPathFail	Could not save the alarm recording folder.
+motion_compensation	Compensate for lighting changes
+reduce_motion_compensation	Reduces false alarms when the lighting changes suddenly.
+alarm_http_enable	Send an HTTP request on alarm
+alarm_http_url	Alarm notification URL
+motion_number	Higher numbers increase sensitivity.
+ptz_number	Higher numbers increase movement speed.
+video_rate	Frame rate
+full_speed	Maximum frame rate
+ptz_config	Pan and tilt
+autocenter	Center the camera on startup
+pt_speed	Manual pan and tilt speed
+up_speed	Patrol speed up
+down_speed	Patrol speed down
+left_speed	Patrol speed left
+right_speed	Patrol speed right
+preset	Startup preset
+factory_ddns	Manufacturer DDNS
+factory_domain	Manufacturer domain
+third_ddns	Third-party DDNS
+light_config	Status LED
+light_mode	Status LED behaviour
+light_mode_1	Blink when connected and turn off when disconnected
+light_mode_2	Blink when connected and blink slowly when disconnected
+light_mode_off	Always off
+setpreset	Save current position
+usepreset	Go to saved position
+alarmaudio	Play a sound on alarm
+alarmrecord	Record video on alarm
+smtp_tls	SMTP encryption
+gmail_prompt	For Gmail, use TLS on port 465 or STARTTLS on port 587.
+msn_config	MSN settings
+msn_allow_list	Allowed MSN contacts
+msn_status	MSN status
+msn_noaction	Inactive
+msn_ok	Connected
+msn_system_error	Internal system error.
+msn_fail_connect	Could not connect to MSN.
+msn_chat_error	MSN communication error.
+msn_tls_error	Could not establish a TLS session.

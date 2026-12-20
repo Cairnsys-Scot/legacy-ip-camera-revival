@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pan and tilt settings</title>
+<style>
+body
+{
+    margin: 10px;
+    background: #faf0e5;
+    color: #182d39;
+    font: 14px Arial, sans-serif;
+}
+main
+{
+    max-width: 620px;
+    border: 1px solid #8399a8;
+    background: white;
+}
+h1
+{
+    font-size: 16px;
+    color: white;
+    background: #306f9a;
+    padding: 10px;
+    margin: 0;
+}
+fieldset
+{
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+label, footer
+{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 5px 12px;
+    border-top: 1px solid #d4dee4;
+}
+label:nth-child(odd)
+{
+    background: #f1f6f8;
+}
+select
+{
+    margin-left: auto;
+    width: 145px;
+}
+select, button
+{
+    font: inherit;
+    min-height: 32px;
+}
+input
+{
+    margin: 0;
+    width: 20px;
+    height: 20px;
+}
+p
+{
+    margin: 6px 12px 9px;
+    line-height: 1.35;
+}
+button
+{
+    padding: 4px 14px;
+    cursor: pointer;
+}
+#save
+{
+    background: #155b6b;
+    border: 1px solid #104552;
+    color: white;
+    border-radius: 3px;
+}
+#save:disabled
+{
+    opacity: .55;
+}
+#message
+{
+    font-weight: bold;
+}
+</style>
+<script src="get_misc.cgi"></script>
+</head>
+<body>
+<main>
+<h1>Pan and tilt settings</h1>
+<form method="get" action="set_misc.cgi" autocomplete="off">
+<input type="hidden" name="next_url" value="ptz.htm">
+<fieldset disabled>
+<label><input id="skip" type="checkbox"><strong>Do not auto center on boot</strong></label>
+<p id="hint">This also turns off the startup preset. Saved positions are kept.</p>
+<label>Startup preset<select id="preset"></select></label>
+<input type="hidden" name="ptz_center_onstart">
+<input type="hidden" name="ptz_preset_onstart">
+<label>Manual pan and tilt speed<select name="ptz_patrol_rate"></select></label>
+<label>Patrol speed up<select name="ptz_patrol_up_rate"></select></label>
+<label>Patrol speed down<select name="ptz_patrol_down_rate"></select></label>
+<label>Patrol speed left<select name="ptz_patrol_left_rate"></select></label>
+<label>Patrol speed right<select name="ptz_patrol_right_rate"></select></label>
+<p>Speed ranges from 1 (slowest) to 10 (fastest).</p>
+</fieldset>
+<footer>
+<button type="submit" id="save" disabled>Save settings</button>
+<button type="button" onclick="location.reload()">Refresh</button>
+<span id="message" role="status">Waiting for camera settings…</span>
+</footer>
+</form>
+</main>
+<script>
+(function ()
+{
+    "use strict";
+    const form = document.querySelector("form");
+    const message = document.getElementById("message");
+    const save = document.getElementById("save");
+    const skip = document.getElementById("skip");
+    const preset = document.getElementById("preset");
+    const key = "camera.ptz.pending";
+    const center = String(window.ptz_center_onstart);
+    const position = String(window.ptz_preset_onstart);
+    const speeds = Array.from(form.querySelectorAll("select[name]"));
+
+    function sync()
+    {
+        preset.disabled = skip.checked;
+        form.elements.ptz_center_onstart.value = skip.checked ? "0" : "1";
+        form.elements.ptz_preset_onstart.value = skip.checked ? "0" : preset.value;
+        document.getElementById("hint").textContent = skip.checked
+            ? "Saving turns off centering and the startup preset. Saved positions are kept."
+            : "The camera will center on startup, then move to the selected preset, if any.";
+    }
+
+    function state()
+    {
+        return [form.elements.ptz_center_onstart.value, form.elements.ptz_preset_onstart.value,
+            ...speeds.map(control => control.value)].join(",");
+    }
+
+    if (!["0","1"].includes(center) || !/^(?:[0-9]|1[0-5])$/.test(position))
+    {
+        message.textContent = "Cannot read startup settings. Refresh to retry.";
+        return;
+    }
+    for (const control of speeds)
+    {
+        const raw = String(window[control.name]);
+        if (!/^\d{1,3}$/.test(raw) || Number(raw) > 255)
+        {
+            message.textContent = "Cannot read speed settings. Refresh to retry.";
+            return;
+        }
+        const factor = control.name === "ptz_patrol_right_rate" ? 1 : 2;
+        for (let n = 1; n <= 10; ++n)
+        {
+            control.add(new Option(String(n), String((11 - n) * factor)));
+        }
+        control.value = raw;
+        if (control.selectedIndex < 0)
+        {
+            control.add(new Option("Current (" + raw + ")", raw, true, true));
+        }
+    }
+    preset.add(new Option("None", "0"));
+    for (let n = 1; n <= 15; ++n)
+    {
+        preset.add(new Option("Preset " + n, String(n)));
+    }
+    preset.value = position;
+    skip.checked = center === "0" && position === "0";
+    sync();
+    message.textContent = "";
+    if (center === "0" && position !== "0")
+    {
+        // Preserve the uncommon preset-only mode until the user changes startup settings.
+        form.elements.ptz_center_onstart.value = "0";
+        document.getElementById("hint").textContent = "Centering is off, but a startup preset is active. Tick the box to disable both.";
+    }
+    try
+    {
+        const pending = sessionStorage.getItem(key);
+        sessionStorage.removeItem(key);
+        if (pending)
+        {
+            message.textContent = pending === state() ? "Settings confirmed." : "Settings differ. Check before rebooting.";
+        }
+    }
+    catch
+    {
+        // The camera settings remain usable with browser storage disabled.
+    }
+    form.addEventListener("change", event =>
+    {
+        if (event.target === skip || event.target === preset)
+        {
+            sync();
+        }
+        message.textContent = "Unsaved changes";
+    });
+    form.addEventListener("submit", () =>
+    {
+        if (skip.checked)
+        {
+            sync();
+        }
+        try
+        {
+            sessionStorage.setItem(key, state());
+        }
+        catch
+        {
+            // Readback comparison is optional.
+        }
+    });
+    form.querySelector("fieldset").disabled = false;
+    save.disabled = false;
+})();
+</script>
+</body>
+</html>
