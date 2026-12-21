@@ -4,7 +4,7 @@
 
 **[Open the Cairnsys firmware download page](https://cairnsys-scot.github.io/legacy-ip-camera-revival/)**
 
-Start here if your camera still has the original Storage Options software. The full update uses **two files**. Your browser creates the first one specifically for your camera. You won't find it in the GitHub file list.
+**Upgrading from an earlier Cairnsys release?** Install both files in order even if your login page already offers HTTP and HTTPS. The system update contains the HTTPS viewer. The Web UI update adds touch controls to the HTTP viewer. The full update uses **two files**. Your browser creates the first one specifically for your camera. You won't find it in the GitHub file list.
 
 > **Check compatibility before downloading.** The tested camera uses a Winbond W90N745 processor and S29GL032N flash (4 MiB). Its original system firmware is **17.22.2.41** and its Web UI is **20.8.1.92**. Similar-looking cameras may have different hardware. Stop if you can't confirm a match. This unofficial update removes PPPoE.
 
@@ -34,7 +34,7 @@ The older `web-settings.bin` in this folder is a listen-only update. Skip it for
 
 ## 4. Install the Web UI
 
-1. If the login screen already offers both HTTP and HTTPS modes, skip to step 5. Otherwise, sign in again and return to **For Administrator → Upgrade Device Firmware**.
+1. Sign in again and return to **For Administrator → Upgrade Device Firmware**.
 2. This time use the **Upgrade Device Embedded Web UI** row. Choose `web-modes.bin` and click **Submit** once.
 3. Wait for the restart, then reopen the camera over HTTP. If the old login page appears, press **Ctrl + F5** to refresh it.
 
@@ -45,7 +45,13 @@ The older `web-settings.bin` in this folder is a listen-only update. Skip it for
 
 The camera uses a self-signed certificate that changes after each reboot. Before signing in over HTTPS, compare the certificate's SHA-256 fingerprint with the camera's `CS CERT SHA256` message on its UART serial console. If you can't verify it, don't enter credentials through the warning.
 
-For two-way audio, use the audio playback control to hear the camera and **Talk** to speak through it. Allow microphone access when prompted. If video slows down during a call, try 320 × 240 or 160 × 120.
+For two-way audio, select **Audio** to hear the camera and **Talk** to speak through it. Allow microphone access when prompted. If video slows down during a call, try 320 × 240 or 160 × 120.
+
+## Pan and tilt
+
+Tap an arrow for a short movement or hold it to keep moving. Release to stop. The centre button recentres the camera. The vertical and horizontal patrol buttons start a sweep. Use the square button below each one to stop it.
+
+In HTTPS mode, choose a preset number from 1 to 15. **Save** stores the current position and **Go** recalls it. You can adjust the picture and move the camera while talking. Opening a settings group ends the call and switches to unencrypted HTTP after confirmation.
 
 ## Startup movement
 

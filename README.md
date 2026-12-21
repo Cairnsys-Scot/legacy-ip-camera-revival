@@ -6,9 +6,9 @@ An IP camera can still have a working sensor, microphone and pan-and-tilt mechan
 
 ## Project status
 
-The [Storage Options PTZ IP Camera](./Storage%20Options%20PTZ%20IP%20Camera/) Web UI update has been tested on one camera. Check the listed firmware versions and installation instructions before updating.
+The [Storage Options PTZ IP Camera installation guide](./Storage%20Options%20PTZ%20IP%20Camera/) covers the hardware and firmware versions tested on one camera. Check compatibility before updating.
 
-The first changes focus on live video, listening to the camera microphone and making the settings easier to understand. Microphone playback and two-way talk are separate features. A working audio stream does not establish that talkback works.
+The [firmware download page](https://cairnsys-scot.github.io/legacy-ip-camera-revival/) provides both updates. The HTTPS viewer supports two-way audio, touch controls, presets and patrols. The faster HTTP viewer supports listening and touch controls.
 
 ## Tell us about your camera
 
