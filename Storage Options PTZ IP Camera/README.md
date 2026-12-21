@@ -19,8 +19,10 @@ Start here if your camera still has the original Storage Options software. The f
 
 Open the **[firmware download page](https://cairnsys-scot.github.io/legacy-ip-camera-revival/)** in a separate tab. Leave the camera tab open.
 
-1. Click **Download System Firmware**. Your browser creates `system-cairnsys.bin` locally with a unique secret. Keep this file private. For each additional camera, generate a fresh copy.
+1. Click **Download System Firmware**. Your browser creates `system-cairnsys.bin` locally with a unique secret. Keep this file private.
 2. Click **Download Web UI** to save `web-modes.bin`. This adds the two viewing modes to the login screen.
+
+> **Updating multiple cameras?** For best security, download a fresh System Firmware file for each camera. You can reuse the same Web UI file across all compatible cameras.
 
 The older `web-settings.bin` in this folder is a listen-only update. Skip it for this installation.
 
