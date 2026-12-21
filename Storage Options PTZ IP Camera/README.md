@@ -1,5 +1,7 @@
 # Storage Options PTZ IP Camera
 
+![Black Storage Options PTZ IP camera with infrared LEDs and Wi-Fi antenna](./camera.jpg)
+
 **[Open the Cairnsys firmware download page](https://cairnsys-scot.github.io/legacy-ip-camera-revival/)**
 
 Start here if your camera still has the original Storage Options software. The full update uses **two files**. Your browser creates the first one specifically for your camera. You won't find it in the GitHub file list.
