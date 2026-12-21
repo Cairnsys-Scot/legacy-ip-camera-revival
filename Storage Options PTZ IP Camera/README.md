@@ -1,31 +1,52 @@
 # Storage Options PTZ IP Camera
 
-[Download the tested Web UI package](./web-settings.bin?raw=true) · 831,463 bytes
+**[Open the Cairnsys firmware download page](https://cairnsys-scot.github.io/legacy-ip-camera-revival/)**
 
-**Use the Web UI update field only.** The system firmware update field takes a different type of file.
+Start here if your camera still has the original Storage Options software. The full update uses **two files**. Your browser creates the first one specifically for your camera. You won't find it in the GitHub file list.
 
-## Compatibility
+> **Check compatibility before downloading.** The tested camera uses a Winbond W90N745 processor and S29GL032N flash (4 MiB). Its original system firmware is **17.22.2.41** and its Web UI is **20.8.1.92**. Similar-looking cameras may have different hardware. Stop if you can't confirm a match. This unofficial update removes PPPoE.
 
-Tested on one Storage Options PTZ camera with a Winbond W90N745 processor, 4 MiB flash, system firmware `17.22.2.41` and original Web UI `20.8.1.92`. Compatibility with other revisions and similar-looking cameras is unconfirmed. The update retains the original Web UI version number.
+## 1. Connect and check the camera
 
-## Installation
+1. Connect the camera to your router with an Ethernet cable. Use a trusted, isolated local network and stable power. Keep the camera off the public internet.
+2. Open `http://<camera-IP>/` in your browser, replacing `<camera-IP>` with the camera's local address. Use HTTP port 80.
+3. Choose **Server Push Mode** and sign in as an administrator. Open **For Administrator** and check the versions under **Device Info** or **Device Status**.
+4. Back up your settings and keep a known-good copy of the original firmware. Make sure you can recover the camera if an update fails.
 
-1. Check the hardware and software versions. Keep a known-good copy of your original Web UI and back up your settings before proceeding.
-2. Download `web-settings.bin` and compare its SHA-256 checksum with the value below.
-3. In the camera's upgrade page, select **Upgrade Device Embedded Web UI** or **Update Web UI**. Choose the downloaded file and submit it once.
-4. Keep power connected until the camera restarts. Reload the page with the browser cache cleared.
-5. Choose **Modern Browser (Video + Audio)**. Select **Audio** to listen to the camera microphone and select it again to stop. Talkback and recording are unavailable in this mode.
+## 2. Download both files
 
-~~~text
-b73a17c7d4b3e08db392e2394aa6279471d4189916128203fd16cd2bdd79b510
-~~~
+Open the **[firmware download page](https://cairnsys-scot.github.io/legacy-ip-camera-revival/)** in a separate tab. Leave the camera tab open.
+
+1. Click **Download System Firmware**. Your browser creates `system-cairnsys.bin` locally with a unique secret. Keep this file private. For each additional camera, generate a fresh copy.
+2. Click **Download Web UI** to save `web-modes.bin`. This adds the two viewing modes to the login screen.
+
+The older `web-settings.bin` in this folder is a listen-only update. Skip it for this installation.
+
+## 3. Install the system firmware first
+
+1. Return to the camera tab. Under **For Administrator**, open **Upgrade Device Firmware**.
+2. In the **Upgrade Device Firmware** row, choose `system-cairnsys.bin` and click **Submit** once.
+3. Leave power and Ethernet connected while the camera restarts. Wait until you can open the camera over HTTP and sign in again. If it doesn't come back online, stop here.
+
+## 4. Install the Web UI
+
+1. If the login screen already offers both HTTP and HTTPS modes, skip to step 5. Otherwise, sign in again and return to **For Administrator → Upgrade Device Firmware**.
+2. This time use the **Upgrade Device Embedded Web UI** row. Choose `web-modes.bin` and click **Submit** once.
+3. Wait for the restart, then reopen the camera over HTTP. If the old login page appears, press **Ctrl + F5** to refresh it.
+
+## 5. Choose a viewing mode
+
+- **HTTP** gives faster video, pan and tilt controls and listening. Choose this for everyday viewing on an isolated network.
+- **HTTPS** adds two-way audio. Select it on the login screen to connect on port 8443. Only one HTTPS viewer can connect at a time.
+
+The camera uses a self-signed certificate that changes after each reboot. Before signing in over HTTPS, compare the certificate's SHA-256 fingerprint with the camera's `CS CERT SHA256` message on its UART serial console. If you can't verify it, don't enter credentials through the warning.
+
+For two-way audio, use the audio playback control to hear the camera and **Talk** to speak through it. Allow microphone access when prompted. If video slows down during a call, try 320 × 240 or 160 × 120.
 
 ## Startup movement
 
-Open **System → Pan and tilt**, tick **Do not auto center on boot**, then select **Save settings**. Check for **Settings confirmed** before restarting. This also clears the startup preset selection while keeping saved positions. The installation reboot still uses the previous settings. This option cannot repair a faulty motor or position sensor.
+Under **System → Pan and tilt**, select **Do not auto center on boot**, then **Save settings**. Look for **Settings confirmed**. This clears the startup preset selection while keeping saved positions. The installation reboot still uses the previous settings.
 
-## What changed
+## Earlier Web UI only
 
-The viewer plays MJPEG video and decodes the camera's audio in the browser. This build also revises the English settings, includes a custom banner and removes the bundled ActiveX control. The camera's operating system and network services are unchanged. Keep the camera off the public internet.
-
-The editable components are [listen.js](./listen.js), [ptz.htm](./ptz.htm) and [english.tsv](./english.tsv). Only the binary package goes into the updater.
+The [older Web UI package](./web-settings.bin?raw=true) adds browser video and listening without changing the system firmware. Its editable components are [listen.js](./listen.js), [ptz.htm](./ptz.htm) and [english.tsv](./english.tsv). Its SHA-256 checksum is `b73a17c7d4b3e08db392e2394aa6279471d4189916128203fd16cd2bdd79b510`.
