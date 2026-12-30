@@ -1,0 +1,2273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>IP Camera · Live view</title>
+<style>
+*
+{
+    box-sizing: border-box;
+}
+body
+{
+    margin: 0;
+    font: 13px Arial, sans-serif;
+    color: #252525;
+    background: #f1f1f1;
+}
+main
+{
+    width: min(100%, 852px);
+    margin: auto;
+    background: white;
+    border: 1px solid #ccc;
+}
+header, #links, footer, #tabs, nav, #presets, #adjust label, #adjust div
+{
+    display: flex;
+    align-items: center;
+}
+header
+{
+    justify-content: space-between;
+    padding: 3px 24px 4px 20px;
+    height: 56px;
+}
+header img
+{
+    height: 48px;
+}
+a, button, select
+{
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+}
+#mode
+{
+    color: #595959;
+    border-right: 1px solid #999;
+    margin-right: 12px;
+    padding-right: 12px;
+    font-size: 12px;
+}
+#tabs
+{
+    background: #d8d8d8;
+    padding-left: 100px;
+    font-size: 14px;
+    font-weight: bold;
+}
+#tabs > *
+{
+    color: #090909;
+    padding: 8px 15px;
+    border-right: 1px solid white;
+    text-decoration: none;
+}
+#tabs a:hover, #tabs strong
+{
+    background: #545254;
+    color: white;
+}
+.shell
+{
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 176px;
+    padding: 5px;
+    gap: 5px;
+    background: #cbcbcb;
+}
+section, aside
+{
+    min-width: 0;
+    background: #d8d8d8;
+}
+nav
+{
+    justify-content: space-around;
+    min-height: 41px;
+    padding: 3px;
+    gap: 3px;
+}
+nav > *
+{
+    background: center / 100% 100% no-repeat;
+    height: 33px;
+    border: 0;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-indent: -9999px;
+}
+#play
+{
+    background-image: url("images/play_up.gif");
+    flex: .86;
+}
+#video
+{
+    background-image: url("images/stop_up2.gif");
+    flex: .93;
+}
+#audio_href
+{
+    background-image: url("images/audio_up.gif");
+}
+#talk_href
+{
+    background-image: url("images/talk_up.gif");
+}
+#record
+{
+    background-image: url("images/record_up.gif");
+}
+#snap
+{
+    background-image: url("images/snapshot_up.gif");
+    flex: 1.3;
+}
+#audio_href[aria-pressed=true], #talk_href[aria-pressed=true]
+{
+    background: #265676;
+    color: white;
+    text-indent: 0;
+    font-weight: bold;
+}
+#talk_href[aria-pressed=true]
+{
+    background: #9d3528;
+}
+button:disabled, a[aria-disabled=true], select:disabled
+{
+    opacity: .52;
+    cursor: default;
+    pointer-events: none;
+}
+button:enabled:hover, nav a:hover
+{
+    filter: brightness(.93);
+}
+#screen
+{
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: 480px;
+    display: grid;
+    place-items: center;
+    background: black;
+    position: relative;
+}
+#picture
+{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+#login
+{
+    position: relative;
+    width: min(88%,310px);
+    padding: 18px 22px;
+    background: #eff1f3;
+    border: 1px solid #69c;
+    font-size: 13px;
+}
+#login strong
+{
+    display: block;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+#login input, #login button
+{
+    display: block;
+    padding: 6px;
+    margin: 4px 0 8px;
+    border: 1px solid #8c9fb3;
+    width: 100%;
+}
+#login button
+{
+    background: #345f88;
+    color: white;
+    margin: 12px 0 0;
+}
+footer, #links
+{
+    min-height: 27px;
+    padding: 5px 9px;
+    gap: 12px;
+    font-size: 12px;
+}
+#status
+{
+    flex: 1;
+}
+#links
+{
+    justify-content: space-between;
+    color: #15477c;
+}
+#leave, #reset
+{
+    border: 0;
+    background: none;
+    color: #15477c;
+    text-decoration: underline;
+}
+#hint:not(:empty), #listenStatus:not(:empty)
+{
+    color: #762c0c;
+    padding: 6px;
+}
+fieldset
+{
+    min-width: 0;
+    padding: 13px 6px;
+    border: 0;
+    margin: 0;
+    font-size: 12px;
+}
+#pad, #patrol
+{
+    display: grid;
+    width: 140px;
+    margin: 8px auto;
+}
+#pad
+{
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+}
+#pad button
+{
+    flex: none;
+    min-width: 0;
+    margin: 0;
+    line-height: 0;
+}
+#pad img
+{
+    display: block;
+    width: auto;
+    height: auto;
+}
+#pad button, #patrol button
+{
+    padding: 0;
+    display: grid;
+    background: transparent;
+    border: 0;
+    place-items: center;
+}
+#pad img, #patrol img
+{
+    pointer-events: none;
+}
+#pad button.moving, #pad button:active, #patrol button:active
+{
+    filter: brightness(.65);
+}
+#patrol
+{
+    width: 135px;
+    grid-template-columns: repeat(3,1fr);
+    grid-template-rows: repeat(2,32px);
+}
+#presets
+{
+    justify-content: center;
+    gap: 4px;
+    margin: 14px auto;
+}
+#presets > *, #adjust select
+{
+    height: 25px;
+    min-width: 42px;
+}
+#adjust
+{
+    padding-top: 10px;
+    border-top: 1px solid #bdbdbd;
+    text-align: center;
+}
+#adjust label, #adjust div
+{
+    margin: 8px 0;
+    justify-content: space-between;
+}
+#adjust select, #adjust span
+{
+    width: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+#adjust button[data-step], output
+{
+    font-size: 14px;
+    width: 24px;
+    line-height: 23px;
+    border: 1px solid #aaa;
+    padding: 0;
+    text-align: center;
+}
+output
+{
+    background: white;
+    font-size: 12px;
+}
+[hidden]
+{
+    display: none !important;
+}
+@media(max-width:760px)
+{
+    #tabs
+    {
+        padding: 0;
+        justify-content: space-between;
+        font-size: clamp(11px,3.1vw,14px);
+    }
+    #tabs > *
+    {
+        padding: 12px 1.4vw;
+        text-align: center;
+        flex: 1;
+    }
+    header
+    {
+        padding: 2px 8px;
+        height: 46px;
+    }
+    header img
+    {
+        height: 36px;
+    }
+    .shell
+    {
+        grid-template-columns: minmax(0,1fr);
+        padding: 2px;
+    }
+    #screen
+    {
+        min-height: 250px;
+    }
+    #login input
+    {
+        font-size: 16px;
+    }
+    #login
+    {
+        padding: 10px 18px;
+    }
+    #record, #size
+    {
+        display: none;
+    }
+    footer
+    {
+        gap: 5px;
+    }
+    #dimensions, #rate
+    {
+        white-space: nowrap;
+    }
+    nav > *, #video, #play, #snap, #audio_href, #talk_href
+    {
+        background: linear-gradient(#f9f9f9,#bababa,#eee);
+        text-indent: 0;
+        font: 12px/38px Arial;
+        height: 38px;
+        padding: 0;
+        text-align: center;
+        text-decoration: none;
+    }
+    #audio_href[aria-pressed=true]
+    {
+        background: #265676;
+    }
+    #panel
+    {
+        display: grid;
+        grid-template-columns: minmax(140px,1fr) minmax(145px,1fr);
+        padding: 3px;
+        gap: 2px;
+        align-items: center;
+    }
+    #adjust
+    {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        padding: 0 3px;
+        border: 0;
+        width: min(100%,205px);
+        margin: auto;
+    }
+    #adjust label, #adjust div
+    {
+        font-size: 11px;
+        margin: 10px 0;
+    }
+    #adjust button[data-step], #adjust select, #reset, #presets > *
+    {
+        min-height: 36px;
+    }
+    #presets
+    {
+        margin: 2px auto;
+        grid-column: 1 / 3;
+    }
+    #patrol, #pad
+    {
+        margin: 3px auto;
+    }
+}
+@media(max-width:340px)
+{
+    #adjust select, #adjust span
+    {
+        width: 78px;
+    }
+}
+
+header
+{
+    height:auto;
+    gap:10px;
+    flex-wrap:wrap;
+    padding:5px 12px;
+}
+header img
+{
+    height:auto;
+    width:min(30%,144px);
+}
+.csBrand
+{
+    font: bold clamp(11px,2.45vw,16px)/1.2 Arial,sans-serif;
+    color:#101010;
+    flex:1;
+}
+header > div
+{
+    margin-left:auto;
+    white-space:nowrap;
+}
+@media(max-width:540px)
+{
+    header
+    {
+        gap:3px 6px;
+    }
+    header > div
+    {
+        flex-basis:100%;
+        text-align:right;
+        font-size:12px;
+    }
+}
+</style>
+<style>
+#vgaBox:not([hidden])
+{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    white-space:nowrap;
+}
+#vgaBox select, #vgaBox button
+{
+    font:inherit;
+    min-height:26px;
+    padding:2px 4px;
+}
+#vgaResult
+{
+    font:12px/1.4 Arial,sans-serif;
+    text-align:center;
+    color:#224859;
+    flex:1 0 100%;
+}
+#sound
+{
+    color:#183541;
+    font:14px/1.5 Arial,sans-serif;
+    text-align:left;
+}
+.soundBody
+{
+    display:grid;
+    grid-template-columns: minmax(125px,38%) minmax(0,1fr);
+    gap:12px;
+    padding:16px;
+    align-items:center;
+}
+.soundBody p, #audioInfo, .soundButtons
+{
+    grid-column:1/-1;
+    margin:0;
+}
+.soundBody p
+{
+    color:#375365;
+}
+#sound input, #sound select, #sound button
+{
+    min-height:32px;
+    max-width:100%;
+    width:fit-content;
+    font:inherit;
+    padding:3px 7px;
+    box-sizing:border-box;
+}
+#sound input
+{
+    width:78px;
+}
+#sound button, #vgaBox button, #vgaBox select
+{
+    cursor:pointer;
+}
+#sound #saveAudio
+{
+    background:#20596b;
+    color:white;
+    border:1px solid #164554;
+    border-radius:3px;
+    padding-inline:14px;
+    margin-right:6px;
+}
+#sound button:disabled
+{
+    opacity:.55;
+}
+#audioInfo
+{
+    font-size:13px;
+    padding-top:10px;
+    border-top:1px solid #b9c6c9;
+}
+@media(max-width:600px)
+{
+    .soundBody
+    {
+        grid-template-columns:minmax(0,1fr);
+        gap:6px;
+        padding:12px;
+    }
+    #sound input, #sound select, #sound button, #vgaBox select, #vgaBox button
+    {
+        min-height:38px;
+        font-size:16px;
+    }
+    #sound label:not(:first-child), .soundBody p, .soundButtons
+    {
+        margin-top:6px;
+    }
+}
+#tabs a[aria-current="page"]
+{
+    background:#545254;
+    color:white;
+}
+#adjust #vgaBox
+{
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:3px;
+    padding-top:10px;
+    border-top:1px solid #bdbdbd;
+}
+#adjust #vgaBox label
+{
+    margin:0;
+    font-size:12px;
+}
+#adjust #vgaRate
+{
+    display:block;
+    width:auto;
+}
+#adjust #vgaResult
+{
+    margin:0;
+}
+#audioPage
+{
+    padding:25px 10px;
+    background:#d8d8d8;
+}
+#sound
+{
+    max-width:535px;
+    margin:auto;
+    background:white;
+    border:1px solid #aab6bc;
+}
+#sound h2
+{
+    background:#545254;
+    color:white;
+    margin:0;
+    padding:8px 16px;
+    font-size:15px;
+}
+@media(max-width:760px)
+{
+    #tabs
+    {
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        font-size:13px;
+        align-items:stretch;
+    }
+    #tabs > *
+    {
+        border-top:1px solid white;
+        padding:10px 2px;
+    }
+    #adjust #vgaBox label
+    {
+        flex-basis:100%;
+        margin:0 0 4px;
+    }
+    #adjust #vgaBox select, #adjust #vgaBox button
+    {
+        min-height:38px;
+        flex:auto;
+        font-size:14px;
+    }
+    #adjust #vgaBox select
+    {
+        font-size:16px;
+        padding-inline:0;
+    }
+    #audioPage
+    {
+        padding:10px;
+    }
+}
+@media(max-width:350px)
+{
+    #tabs
+    {
+        font-size:12px;
+    }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+    <img alt="Cairnsys" src="images/logo.gif"><strong class="csBrand">Legacy IP Camera Revival Project<br>Unofficial Web UI for CNM IP Cameras</strong>
+    <div><span id="mode">HTTP</span><a id="home" href="/" target="_top" rel="noreferrer">Home</a></div>
+</header>
+<div id="tabs">
+    <a id="viewTab" data-section="view">View</a>
+    <a data-section="network">Network</a><a data-section="alarm">Alarm</a>
+    <a data-section="advanced">Advanced</a><a data-section="maintain">Maintain</a>
+    <a id="soundTab" data-section="audio">Audio settings</a>
+</div>
+<div id="audioPage" hidden><div id="sound">
+    <h2>Audio settings</h2>
+    <div class="soundBody">
+        <label for="bootGain">Mic gain at startup</label>
+        <div><input id="bootGain" type="number" min="0" max="100" required disabled> %</div>
+        <label for="audioRate">Sample rate</label>
+        <select id="audioRate" disabled></select>
+        <label for="audioDepth">Audio format</label>
+        <select id="audioDepth" disabled>
+            <option value="0">ADPCM live / 16-bit MKV</option>
+            <option value="1">8-bit PCM</option>
+            <option value="2">16-bit PCM</option>
+        </select>
+        <p>Restart the camera to apply a new sample rate or format. PCM affects live audio and MKV recordings. Talk stays at 8 kHz.</p>
+        <div class="soundButtons">
+            <button type="button" id="saveAudio" disabled>Save audio</button>
+            <button type="button" id="refreshAudio">Refresh</button>
+        </div>
+        <div id="audioInfo" role="status"></div>
+    </div>
+</div></div>
+<div class="shell">
+    <section>
+        <nav aria-label="Live video">
+            <button id="play" disabled>Play</button>
+            <button id="video" disabled>Stop</button>
+            <button id="audio_href" disabled aria-pressed="false">Audio</button>
+            <button id="talk_href" disabled aria-pressed="false">Talk</button>
+            <button id="record" disabled title="Recording unavailable">Record</button>
+            <a id="snap" aria-disabled="true" download="camera.jpg">Snapshot</a>
+        </nav>
+        <div id="screen">
+            <img hidden id="picture" alt="Live camera">
+            
+        </div>
+        <footer>
+            <span id="status" role="status">Connecting to camera…</span>
+            <span id="dimensions"></span><span id="size"></span><span id="rate"></span>
+        </footer>
+        <div id="micBar" style="position:relative;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:6px 4px;background:#edf1f2;color:#183541;font:13px Arial;border-bottom:1px solid #b3c2c7">
+    <label for="micLevel">Mic gain</label>
+    <input type="range" id="micLevel" min="0" max="100" value="100" disabled style="width:30%;max-width:180px;height:22px;accent-color:#21665e;cursor:pointer">
+    <output id="micValue" for="micLevel" style="min-width:36px;font-weight:bold">--</output>
+    <span id="streamFormat" title="Received audio"></span>
+    <span id="micNotice" role="status"></span>
+    <button type="button" id="cameraStats" aria-expanded="false" aria-controls="cameraReport" style="font:inherit;color:#19566a;cursor:pointer">Stats</button>
+    <section hidden id="cameraReport" style="position:absolute;z-index:100;right:4px;top:100%;box-sizing:border-box;width:340px;max-width:98%;padding:12px;background:#fff;color:#183541;text-align:left;line-height:1.55;border:1px solid #a4bdc3;box-shadow:0 3px 10px #0003">
+        <button type="button" id="closeStats" style="float:right">Close</button>
+        <strong>Camera performance</strong>
+        <p id="statsReading" style="white-space:pre-line;margin:8px 0" role="status"></p>
+                <button type="button" id="readStats">Refresh</button>
+        <small id="statsTime"></small>
+    </section>
+
+</div>
+
+<div id="hint" role="status"></div>
+        <div id="listenStatus" role="status"></div>
+    </section>
+    <aside>
+        <fieldset id="panel" disabled>
+            <div id="pad" role="group" aria-label="Pan and tilt">
+                <button data-move="93" title="Up left"><img alt="Up left" src="images/7.gif"></button>
+                <button data-move="2" title="Up"><img alt="Up" src="images/up.gif"></button>
+                <button data-move="92" title="Up right"><img alt="Up right" src="images/8.gif"></button>
+                <button data-move="6" title="Left"><img alt="Left" src="images/left.gif"></button>
+                <button data-command="25" title="Centre"><img alt="Centre" src="images/cen.gif"></button>
+                <button data-move="4" title="Right"><img alt="Right" src="images/right.gif"></button>
+                <button data-move="91" title="Down left"><img alt="Down left" src="images/6.gif"></button>
+                <button data-move="0" title="Down"><img alt="Down" src="images/down.gif"></button>
+                <button data-move="90" title="Down right"><img alt="Down right" src="images/5.gif"></button>
+            </div>
+            <div id="patrol">
+                <button data-command="26" title="Vertical patrol"><img alt="Vertical patrol" src="images/vpatrol_up.gif"></button>
+                <button data-command="28" title="Horizontal patrol"><img alt="Horizontal patrol" src="images/hpatrol_up.gif"></button>
+                <button data-command="94" title="Output on"><img alt="Output on" src="images/switchon_up.gif"></button>
+                <button data-command="27" title="Stop vertical patrol"><img alt="Stop vertical patrol" src="images/stop_up.gif"></button>
+                <button data-command="29" title="Stop horizontal patrol"><img alt="Stop horizontal patrol" src="images/stop_up.gif"></button>
+                <button data-command="95" title="Output off"><img alt="Output off" src="images/switchoff_up.gif"></button>
+            </div>
+            <div id="presets">
+                <button id="savePos" title="Save preset">Save</button><select id="pos" aria-label="Preset"></select>
+                <button id="goPos" title="Go to preset">Go</button>
+            </div>
+            <div id="adjust">
+                <label>Resolution<select id="resolution_sel" disabled>
+                    <option value="" hidden>Auto</option><option value="2">160×120</option>
+                    <option value="8">320×240</option><option value="32">640×480</option>
+                </select></label>
+                <label>Mode<select id="light">
+                    <option value="" hidden>–</option><option value="0">50 Hz</option>
+                    <option value="1">60 Hz</option><option value="2">Outdoor</option>
+                </select></label>
+                <div>Brightness<span><button data-step="1" title="Brighter">+</button>
+                <output id="brightness">–</output><button data-step="-1" title="Darker">−</button></span></div>
+                <div>Contrast<span><button data-step="2" title="More contrast">+</button>
+                <output id="contrast">–</output><button data-step="-2" title="Less contrast">−</button></span></div>
+                <button id="reset">Reset image</button>
+                <div id="vgaBox" hidden title="640 &times; 480 only. Audio takes priority. Restarting or switching resolutions resets the target to 15 fps.">
+                    <label for="vgaRate">Target</label>
+                    <select id="vgaRate" aria-label="Target frame rate" aria-describedby="vgaResult" disabled></select>
+                    <button type="button" id="applyVga" disabled>Apply</button>
+                </div>
+                <div id="vgaResult" role="status"></div>
+            </div>
+        </fieldset>
+    </aside>
+</div>
+<div id="links"><a id="full" target="_top" rel="noreferrer">Two-way audio · HTTPS</a><button id="leave" disabled>Home</button></div>
+</main>
+<script>function bindDirections(root, enabled, orientation, move, stop, renew)
+{
+    let held, limit, repeat;
+    function direction(node)
+    {
+        const v = Number(node.dataset.move), flip = orientation() & 3;
+        // Stock flip bit 0 reverses tilt, bit 1 mirrors pan.
+        return v >= 90 ? 90 + ((v - 90) ^ ((flip & 1) * 2 + (flip >> 1))) :
+            v ^ (v < 4 ? (flip & 1) * 2 : flip & 2);
+    }
+
+    function release(event)
+    {
+        if (!held || (event && event.pointerId !== held.id))
+        {
+            return;
+        }
+        held.node.classList.remove("moving");
+        held = null;
+        clearTimeout(limit);
+        clearInterval(repeat);
+        stop();
+    }
+
+    for (const node of root.querySelectorAll("[data-move]"))
+    {
+        node.style.touchAction = "none";
+        node.style.userSelect = "none";
+        node.draggable = false;
+        node.oncontextmenu = () => false;
+        node.onpointerdown = event =>
+        {
+            if (event.button !== 0 || !event.isPrimary || held || !enabled())
+            {
+                return;
+            }
+            event.preventDefault();
+            node.setPointerCapture(event.pointerId);
+            const code = direction(node);
+            held = {node, id:event.pointerId};
+            node.classList.add("moving");
+            move(code);
+            if (renew)
+            {
+                repeat = setInterval(() => renew(code), 300);
+            }
+            limit = setTimeout(release, 9500);
+        };
+        node.onpointerup = node.onpointercancel = node.onlostpointercapture = release;
+        node.onclick = event =>
+        {
+            if (!event.detail && !held && enabled())
+            {
+                move(direction(node));
+                stop();
+            }
+        };
+    }
+    window.addEventListener("blur", () => release());
+    window.addEventListener("pagehide", () => release());
+    document.addEventListener("visibilitychange", () =>
+    {
+        if (document.hidden)
+        {
+            release();
+        }
+    });
+    return () => release();
+}
+
+(function ()
+{
+    "use strict";
+    const el = id => document.getElementById(id);
+    const picture = el("picture"), selector = el("resolution_sel");
+    const secure = "https://" + location.hostname + ":8443/";
+    const hint = text => el("hint").textContent = text;
+    const status = text => el("status").textContent = text;
+    let flip = 0, active = false, restart, stopTimer, down = 0, stopping = false;
+
+    el("full").href = secure;
+    el("home").href = "/index.htm";
+    el("leave").disabled = false;
+    el("leave").onclick = () => top.cameraModes();
+    el("talk_href").disabled = false;
+
+
+    for (const a of document.querySelectorAll("[data-section]"))
+    {
+        a.target = "_top";
+        a.href = "/index.htm#" + a.dataset.section;
+    }
+    if (location.hash === "#audio")
+    {
+        return;
+    }
+    async function request(path, keepalive = false)
+    {
+        const r = await fetch("/" + path, {cache:"no-store", credentials:"same-origin", keepalive});
+        if (!r.ok)
+        {
+            throw Error("Control unavailable. Check camera permissions.");
+        }
+        return r;
+    }
+    function problem()
+    {
+        hint("Control unavailable. Check camera permissions.");
+    }
+    function motion(value)
+    {
+        return request("decoder_control.cgi?command=" + value, true);
+    }
+    function halt()
+    {
+        clearTimeout(stopTimer);
+        if (!down)
+        {
+            return;
+        }
+        down = 0;
+        stopping = true;
+        motion(1).catch(() => motion(1)).catch(() => hint("Stop failed. Check the camera.")).finally(() =>
+        {
+            stopping = false;
+        });
+    }
+    const release = bindDirections(el("pad"), () => !down && !stopping, () => flip,
+        value =>
+        {
+            hint("");
+            const started = down = performance.now() || 1;
+            motion(value).catch(() =>
+            {
+                if (started === down)
+                {
+                    halt();
+                    problem();
+                }
+            });
+        },
+        () =>
+        {
+            stopTimer = setTimeout(halt, Math.max(0, 200 - (performance.now() - down)));
+        });
+    function leave()
+    {
+        release();
+        halt();
+    }
+    window.addEventListener("pagehide", leave);
+    window.addEventListener("blur", leave);
+    document.addEventListener("visibilitychange", () =>
+    {
+        if (document.hidden)
+        {
+            leave();
+        }
+    });
+    function issue(value)
+    {
+        if (!down && !stopping)
+        {
+            hint("");
+            motion(value).catch(problem);
+        }
+    }
+    for (const button of document.querySelectorAll("[data-command]"))
+    {
+        button.onclick = () => issue(Number(button.dataset.command));
+    }
+    for (let i = 1; i <= 15; ++i)
+    {
+        el("pos").add(new Option(i, i));
+    }
+    el("savePos").onclick = () =>
+    {
+        if (confirm("Save this position as preset " + el("pos").value + "?"))
+        {
+            issue(28 + 2 * Number(el("pos").value));
+        }
+    };
+    el("goPos").onclick = () => issue(29 + 2 * Number(el("pos").value));
+
+    function video(on)
+    {
+        clearTimeout(restart);
+        active = on;
+        el("play").disabled = on;
+        el("video").disabled = !on;
+        picture.hidden = !on;
+        if (on)
+        {
+            picture.src = "/videostream.cgi?rate=0";
+            status("Live video");
+        }
+        else
+        {
+            picture.removeAttribute("src");
+            status("Stopped");
+        }
+    }
+    picture.onerror = () =>
+    {
+        if (active)
+        {
+            video(false);
+            status("Video unavailable. Select Play to retry.");
+        }
+    };
+    el("play").onclick = () => video(true);
+    el("video").onclick = () => video(false);
+    el("snap").href = "/snapshot.cgi";
+    el("snap").setAttribute("aria-disabled", "false");
+    el("audio_href").disabled = false;
+    el("panel").disabled = false;
+    selector.disabled = false;
+    video(true);
+
+    async function readSettings()
+    {
+        // Parse only numeric fields. Camera replies are never evaluated as code.
+        const response = await request("get_camera_params.cgi");
+        const fields = (await response.text()).slice(0, 4096);
+        function number(key, max)
+        {
+            const m = new RegExp("\\b" + key + "\\s*=\\s*['\"]?(\\d{1,3})['\"]?\\s*;").exec(fields);
+            return m && Number(m[1]) <= max ? Number(m[1]) : null;
+        }
+        flip = number("flip", 3) ?? 0;
+        const brightness = number("brightness", 255);
+        el("brightness").value = brightness === null ? "–" : Math.min(15, Math.round(brightness / 16));
+        el("contrast").value = number("contrast", 6) ?? "–";
+        el("light").value = number("mode", 2) ?? "";
+        selector.value = number("resolution", 32) ?? "";
+    }
+    async function adjust(id, value)
+    {
+        hint("");
+        await request("camera_control.cgi?param=" + id + "&value=" + value);
+    }
+    selector.onchange = async () =>
+    {
+        if (!["2", "8", "32"].includes(selector.value))
+        {
+            return;
+        }
+        selector.disabled = true;
+        try
+        {
+            await adjust(0, Number(selector.value));
+            if (active)
+            {
+                picture.removeAttribute("src");
+                restart = setTimeout(() => video(true), 1500);
+            }
+        }
+        catch
+        {
+            problem();
+        }
+        finally
+        {
+            selector.disabled = false;
+        }
+    };
+    el("light").onchange = () => adjust(3, Number(el("light").value)).catch(problem);
+    for (const button of document.querySelectorAll("[data-step]"))
+    {
+        button.onclick = async () =>
+        {
+            const step = Number(button.dataset.step), bright = Math.abs(step) === 1;
+            const field = el(bright ? "brightness" : "contrast");
+            const value = Math.min(bright ? 15 : 6, Math.max(0, Number(field.value) + Math.sign(step)));
+            try
+            {
+                if (!Number.isFinite(value))
+                {
+                    await readSettings();
+                    return;
+                }
+                await adjust(bright ? 1 : 2, bright ? value * 16 : value);
+                field.value = value;
+            }
+            catch
+            {
+                problem();
+            }
+        };
+    }
+    el("reset").onclick = async () =>
+    {
+        try
+        {
+            await adjust(1, 96);
+            el("brightness").value = 6;
+            await adjust(2, 4);
+            el("contrast").value = 4;
+        }
+        catch
+        {
+            problem();
+        }
+    };
+    readSettings().catch(problem);
+})();
+
+(function ()
+{
+    "use strict";
+
+    const steps = [
+        7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,
+        66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,
+        337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,
+        1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,
+        4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,
+        15289,16818,18500,20350,22385,24623,27086,29794,32767
+    ];
+    const change = [-1,-1,-1,-1,2,4,6,8];
+
+    // The ADC and sound card have independent clocks. Keep a short reserve
+    // for bursts of JPEG work. Correct sustained drift at playback only.
+    function scheduleAudio(context, source, next)
+    {
+        const now = context.currentTime;
+        if (next < now + 0.005)
+        {
+            next = now + 0.30;
+        }
+        const lead = next - now;
+        const error = lead < 0.26 ? lead - 0.26 : lead > 0.38 ? lead - 0.38 : 0;
+        source.playbackRate.value = 1 + Math.max(-0.015, Math.min(0.015, error * 0.15));
+        source.start(next);
+        return next + source.buffer.duration / source.playbackRate.value;
+    }
+
+    function streamInfo(rate, count)
+    {
+        const out = document.getElementById("streamFormat");
+        const format = count === 320 ? "16-bit PCM" : count === 640 ? "8-bit PCM" : "ADPCM";
+        const title = rate ? rate / 1000 + " kHz " + format : "";
+        if (out && out.textContent !== title)
+        {
+            out.textContent = title;
+        }
+    }
+
+    function decode(bytes)
+    {
+        const mode = bytes[3] >> 6;
+        if (mode)
+        {
+            if (mode > 2 || ![8,11,16,22,24,32,44,48].includes(bytes[3] & 63))
+            {
+                return null;
+            }
+            const samples = new Float32Array(640 / mode);
+            let n = 0;
+            for (let start = 0; start < 656; start += 164)
+            {
+                if (bytes[start+3] !== bytes[3])
+                {
+                    return null;
+                }
+                for (let i = start + 4; i < start + 164; i += mode)
+                {
+                    samples[n++] = mode === 1 ? (bytes[i] - 128) / 128 :
+                        ((bytes[i] | bytes[i+1] << 8) << 16 >> 16) / 32768;
+                }
+            }
+            return samples;
+        }
+        const pcm = new Float32Array(1280);
+        let out = 0;
+        for (let block = 0; block < 656; block += 164)
+        {
+            // The camera stores the state BEFORE encoding each 320-sample block.
+            let predictor = (bytes[block] | bytes[block + 1] << 8) << 16 >> 16;
+            let index = bytes[block + 2];
+            if (index > 88 || ![0,11,16,22,24,32,44,48].includes(bytes[3]) ||
+                bytes[block + 3] !== bytes[3])
+            {
+                return null;
+            }
+            for (let i = 0; i < 320; ++i)
+            {
+                const nibble = (bytes[block + 4 + (i >> 1)] >> ((i & 1) * 4)) & 15;
+                const step = steps[index];
+                let delta = step >> 3;
+                if (nibble & 1)
+                {
+                    delta += step >> 2;
+                }
+                if (nibble & 2)
+                {
+                    delta += step >> 1;
+                }
+                if (nibble & 4)
+                {
+                    delta += step;
+                }
+                predictor += (nibble & 8) ? -delta : delta;
+                predictor = Math.max(-32768, Math.min(32767, predictor));
+                index = Math.max(0, Math.min(88, index + change[nibble & 7]));
+                pcm[out++] = predictor / 32768;
+            }
+        }
+        return pcm;
+    }
+
+    function packets(emit)
+    {
+        let tail = new Uint8Array();
+        return function (chunk)
+        {
+            const b = new Uint8Array(tail.length + chunk.length);
+            b.set(tail);
+            b.set(chunk, tail.length);
+            let i = 0;
+            // This firmware writes 31 bytes of ASF framing plus 656 bytes of media.
+            while (i + 687 <= b.length)
+            {
+                if (b[i] !== 130 || b[i+1] || b[i+2] || b[i+3] !== 16 ||
+                    b[i+4] !== 0x7d || b[i+22] !== 8)
+                {
+                    ++i;
+                    continue;
+                }
+                if (b[i+13] === 129)
+                {
+                    i += 687;
+                    continue;
+                }
+                if (b[i+13] === 130 && !b[i+5] && !b[i+6] &&
+                    b[i+23] === 144 && b[i+24] === 2 && !b[i+25] && !b[i+26])
+                {
+                    const audio = decode(b.subarray(i+31, i+687));
+                    if (audio)
+                    {
+                        emit(audio, ({11:11025,16:16000,22:22050,24:24000,32:32000,44:44100,48:48000})[b[i+34] & 63] || 8000);
+                        i += 687;
+                        continue;
+                    }
+                }
+                ++i;
+            }
+            tail = b.slice(i);
+        };
+    }
+
+    const button = document.getElementById("audio_href");
+    const status = document.getElementById("listenStatus");
+    let current = null;
+    let notice;
+
+    function show(message)
+    {
+        clearTimeout(notice);
+        status.textContent = message;
+        status.style.padding = message ? "7px 12px" : "0";
+        if (message)
+        {
+            notice = setTimeout(() => show(""), 4000);
+        }
+    }
+
+    function stop(message)
+    {
+        const old = current;
+        current = null;
+        streamInfo(0);
+        if (old)
+        {
+            clearTimeout(old.timer);
+            old.abort.abort();
+            old.context.close().catch(() => {});
+        }
+        button.setAttribute("aria-pressed", "false");
+        button.className = "f11";
+        show(message);
+    }
+
+    async function toggle()
+    {
+        if (current)
+        {
+            stop("Off");
+            return;
+        }
+        let session;
+        try
+        {
+            const Context = window.AudioContext || window.webkitAudioContext;
+            if (!Context || !window.AbortController || !window.fetch)
+            {
+                stop("Browser unsupported");
+                return;
+            }
+            const abort = new AbortController();
+            const context = new Context();
+            session = { context, abort };
+            current = session;
+            button.setAttribute("aria-pressed", "true");
+            button.className = "f11_on";
+            show("Connecting…");
+            function watchdog()
+            {
+                clearTimeout(session.timer);
+                session.timer = setTimeout(() =>
+                {
+                    if (current === session)
+                    {
+                        stop("No audio received · retry");
+                    }
+                }, 12000);
+            }
+            watchdog();
+            await context.resume();
+            if (current !== session)
+            {
+                return;
+            }
+            const response = await fetch("videostream.asf?cs_pcm=1",
+            {
+                credentials: "same-origin",
+                cache: "no-store",
+                signal: abort.signal
+            });
+            if (current !== session)
+            {
+                return;
+            }
+            if (!response.ok || !response.body || !response.body.getReader)
+            {
+                stop(response.ok ? "Streaming unavailable" : "Audio HTTP " + response.status);
+                return;
+            }
+            const reader = response.body.getReader();
+            let next = 0;
+            const push = packets((samples, rate) =>
+            {
+                if (current !== session)
+                {
+                    return;
+                }
+                watchdog();
+                const now = context.currentTime;
+                if (next > now + 1.0)
+                {
+                    return;
+                }
+                const buffer = context.createBuffer(1, samples.length, rate);
+                streamInfo(rate, samples.length);
+                buffer.getChannelData(0).set(samples);
+                const source = context.createBufferSource();
+                source.buffer = buffer;
+                source.connect(context.destination);
+                next = scheduleAudio(context, source, next);
+                if (context.state !== "running")
+                {
+                    stop("Paused · retry");
+                }
+                else if (!session.started)
+                {
+                    session.started = true;
+                    show("Listening");
+                }
+            });
+            while (current === session)
+            {
+                const result = await reader.read();
+                if (current !== session)
+                {
+                    return;
+                }
+                if (result.done)
+                {
+                    stop("Stream ended · retry");
+                    return;
+                }
+                push(result.value);
+            }
+        }
+        catch (error)
+        {
+            if (!session || current === session)
+            {
+                stop("Audio unavailable · retry");
+            }
+        }
+    }
+
+    button.addEventListener("click", event =>
+    {
+        event.preventDefault();
+        toggle();
+    });
+    button.addEventListener("keydown", event =>
+    {
+        if (event.key === " ")
+        {
+            event.preventDefault();
+            button.click();
+        }
+    });
+    window.addEventListener("pagehide", () => stop(""));
+    document.addEventListener("visibilitychange", () =>
+    {
+        if (document.hidden)
+        {
+            stop("Off");
+        }
+    });
+})();
+</script>
+<script>
+(function ()
+{
+    if (location.hash === "#audio")
+    {
+        return;
+    }
+    // Read one window on demand. Avoid background requests while streaming.
+    const stats = document.getElementById("cameraStats");
+    const panel = document.getElementById("cameraReport");
+    const reading = document.getElementById("statsReading");
+    const stamp = document.getElementById("statsTime");
+    const refresh = document.getElementById("readStats");
+    const rateBox = document.getElementById("vgaBox");
+    const rateSelect = document.getElementById("vgaRate");
+    const rateApply = document.getElementById("applyVga");
+    const rateStatus = document.getElementById("vgaResult");
+    const resolution = document.getElementById("resolution_sel");
+    for (let i = 1; i <= 30; ++i)
+    {
+        rateSelect.add(new Option(i + " fps", String(i)));
+    }
+    let lastRate, applying = false, checkTimer, checks = 0, generation = 0;
+    function readValues(data)
+    {
+        const values = Object.create(null);
+        for (const match of data.matchAll(/\bcs_(\w+)=(\d+)(?=[,;])/g))
+        {
+            values[match[1]] = Number(match[2]);
+        }
+        return values;
+    }
+    function checkLater(delay)
+    {
+        clearTimeout(checkTimer);
+        checkTimer = setTimeout(() =>
+        {
+            if (refresh.disabled || applying)
+            {
+                checkLater(500);
+                return;
+            }
+            ++checks;
+            readStats();
+        }, delay);
+    }
+    function rateUnavailable()
+    {
+        if (checks < 2)
+        {
+            checkLater(1600);
+        }
+        else
+        {
+            rateStatus.textContent = "Check the target with Stats / Refresh.";
+        }
+    }
+    function showRate(v, requested)
+    {
+        if (applying)
+        {
+            return;
+        }
+        rateBox.hidden = !v.vga;
+        if (rateBox.hidden)
+        {
+            rateStatus.textContent = "";
+            return;
+        }
+        const vga = v.vmode === 32;
+        const changing = v.vstate === 1 ||
+            (generation > 0 && checks < 3 && resolution.value && v.vmode !== Number(resolution.value) && lastRate === undefined);
+        rateApply.disabled = rateSelect.disabled = !vga || !!changing || v.vstate === 4;
+        if (lastRate !== v.vga || requested || !vga)
+        {
+            rateSelect.value = String(v.vga);
+        }
+        if (changing && checks < 3)
+        {
+            checkLater(1400);
+        }
+        else
+        {
+            lastRate = v.vga;
+        }
+        rateStatus.textContent = changing ? "Waiting for video. Check Stats if this persists." :
+            !vga ? "Select 640\u00d7480 to set the target." :
+            v.vstate === 4 ? "Unsupported video driver." :
+            v.vstate === 5 ? "Driver rejected the target. Check Stats." :
+            v.vstate === 3 ? "Back to 15 fps to protect audio." :
+            requested && requested !== v.vga ? "Change unconfirmed. Check administrator access." :
+            requested ? "Target " + v.vga + " fps. See Stats for capture rate." : "";
+    }
+    function resolutionChanged()
+    {
+        ++generation;
+        checks = 0;
+        lastRate = undefined;
+        rateApply.disabled = rateSelect.disabled = true;
+        rateStatus.textContent = rateBox.hidden ? "" : "Checking resolution...";
+        checkLater(2400);
+    }
+    resolution.addEventListener("change", resolutionChanged);
+    window.addEventListener("camera-resolution-reset", resolutionChanged);
+    rateApply.onclick = async () =>
+    {
+        const target = Number(rateSelect.value);
+        if (refresh.disabled || rateApply.disabled || !Number.isInteger(target) || target < 1 || target > 30)
+        {
+            return;
+        }
+        ++generation;
+        checks = 0;
+        clearTimeout(checkTimer);
+        applying = rateApply.disabled = rateSelect.disabled = refresh.disabled = true;
+        rateStatus.textContent = "Requesting " + target + " fps...";
+        try
+        {
+            const reply = await fetch("set_ftp.cgi?cs_vga=" + target,
+                {cache:"no-store", credentials:"same-origin", referrerPolicy:"no-referrer"});
+            if (!reply.ok)
+            {
+                throw Error();
+            }
+            await reply.text();
+            rateStatus.textContent = "Waiting for a fresh measurement...";
+            await new Promise(resolve => setTimeout(resolve, 3250));
+            applying = refresh.disabled = false;
+            await readStats(target);
+        }
+        catch
+        {
+            rateStatus.textContent = "Change failed. Check administrator access.";
+            rateApply.disabled = rateSelect.disabled = resolution.value !== "32";
+        }
+        finally
+        {
+            applying = refresh.disabled = false;
+        }
+    };
+    async function readStats(requested)
+    {
+        if (refresh.disabled)
+        {
+            return;
+        }
+        refresh.disabled = true;
+        const version = generation;
+        stamp.textContent = "";
+        reading.textContent = "Reading camera...";
+        try
+        {
+            const response = await fetch("get_status.cgi", {cache:"no-store",credentials:"same-origin",referrerPolicy:"no-referrer"});
+            if (!response.ok)
+            {
+                throw Error();
+            }
+            const data = await response.text();
+            const v = readValues(data);
+            if (version === generation)
+            {
+                showRate(v, requested);
+            }
+            if (["fps10","mjpeg10","kbps","input","device","pace","qmax","overrun","listeners","stalls","skipped"].some(k => v[k] === undefined))
+            {
+                reading.textContent = "Stats require the matching system firmware.";
+                return;
+            }
+            const fps = x => (x / 10).toFixed(1) + " fps";
+            const lines = [
+                "Capture " + fps(v.fps10) + "  /  JPEG " + v.kbps + " kbit/s",
+                "HTTP video queued " + fps(v.mjpeg10) + " (all viewers)",
+                "Frame spacing target " + (v.pace ? v.pace + " ms" : "off"),
+                "Mic input " + (v.input ? v.input + " of " + v.device + " Hz" : "waiting for a sample window"),
+                "Listeners " + v.listeners + "  /  Peak audio queue " + v.qmax + " of 8",
+                "Audio totals since startup",
+                "Overruns " + v.overrun + "  /  Skips " + v.skipped + "  /  Stalls " + v.stalls
+            ];
+            reading.textContent = lines.join("\n");
+            stamp.textContent = "Read at " + new Date().toLocaleTimeString();
+        }
+        catch
+        {
+            reading.textContent = "Camera status unavailable. Try Refresh.";
+            if (!rateSelect.disabled || rateBox.hidden && !requested)
+            {
+                return;
+            }
+            rateUnavailable();
+        }
+        finally
+        {
+            refresh.disabled = false;
+        }
+    }
+    function toggleStats()
+    {
+        panel.hidden = !panel.hidden;
+        stats.setAttribute("aria-expanded", String(!panel.hidden));
+        if (!panel.hidden)
+        {
+            readStats();
+        }
+        else
+        {
+            stats.focus();
+        }
+    }
+    stats.onclick = toggleStats;
+    refresh.onclick = () => readStats();
+    document.getElementById("closeStats").onclick = toggleStats;
+    const levelBox = document.getElementById("micLevel");
+    const levelText = document.getElementById("micValue");
+    const levelNote = document.getElementById("micNotice");
+    let pendingLevel = -1, levelTimer;
+    function showLevel(value, soft)
+    {
+        clearTimeout(levelTimer);
+        levelBox.disabled = !(value >= 0 && value <= 100);
+        if (!levelBox.disabled)
+        {
+            levelBox.value = value;
+        }
+        levelText.textContent = levelBox.disabled ? "--" : value + "%";
+        levelNote.textContent = levelBox.disabled ? "Gain unavailable" :
+            pendingLevel >= 0 && value !== pendingLevel ? "Not applied. Check permissions." :
+            (soft ? "Digital" : "") + (pendingLevel >= 0 ? " Until restart" : "");
+        pendingLevel = -1;
+    }
+    levelBox.oninput = () =>
+    {
+        levelText.textContent = levelBox.value + "%";
+    };
+    levelBox.onchange = () =>
+    {
+        pendingLevel = Number(levelBox.value);
+        levelBox.disabled = true;
+        levelNote.textContent = "Applying...";
+        levelTimer = setTimeout(() => showLevel(-1), 5000);
+        changeLevel(pendingLevel);
+    };
+
+    async function changeLevel(value)
+    {
+        const version = generation;
+        const options = {cache:"no-store",credentials:"same-origin",referrerPolicy:"no-referrer"};
+        try
+        {
+            if (value !== undefined)
+            {
+                const response = await fetch("set_ftp.cgi?cs_live=" + value, options);
+                if (!response.ok)
+                {
+                    throw Error();
+                }
+                await response.text();
+            }
+            const reply = await fetch("get_status.cgi", options);
+            const data = reply.ok ? await reply.text() : "";
+            if (data && version === generation && value === undefined)
+            {
+                showRate(readValues(data));
+            }
+            const m = data.match(/(?:^|\n)var cs_gain=(\d+),cs_audio=\d+,cs_wide=[01],cs_soft=([01]);/);
+            if (m)
+            {
+                showLevel(+m[1], +m[2]);
+                return;
+            }
+        }
+        catch
+        {
+            // Keep the original viewer usable with an older system image.
+        }
+        showLevel(-1);
+        if (value === undefined && rateBox.hidden)
+        {
+            rateUnavailable();
+        }
+    }
+    window.addEventListener("camera-audio-updated", event =>
+    {
+        const v = readValues(event.detail);
+        showLevel(v.gain, v.soft);
+    });
+    changeLevel();
+
+})();
+</script>
+<style>
+#csTalkBox
+{
+    box-sizing:border-box;
+    padding:20px;
+    width:min(370px,94vw);
+    max-height:95vh;
+    overflow:auto;
+    border:1px solid #82959d;
+    border-radius:8px;
+    font:14px/1.45 Arial,sans-serif;
+    text-align:left;
+    background:#fff;
+    color:#183342;
+}
+#csTalkBox::backdrop
+{
+    background:rgba(0,20,36,.45);
+}
+#csTalkBox p
+{
+    display:block;
+    font:inherit;
+    margin:6px 0;
+    white-space:normal;
+}
+#csTalkBox button
+{
+    display:inline-block;
+    width:auto;
+    height:auto;
+    padding:7px 10px;
+    margin:6px 3px 0 0;
+    font:inherit;
+    cursor:pointer;
+    color:#173647;
+    background:#eff5f7;
+    border:1px solid #b9c8ce;
+    border-radius:4px;
+}
+#csTalkBox #csSecure
+{
+    background:#19566a;
+    color:white;
+    border-color:#19566a;
+}
+#talk_href[aria-pressed="true"]
+{
+    color:white;
+    background:#9b3221;
+}
+#csTalkBox [hidden]
+{
+    display:none;
+}
+</style>
+<dialog id="csTalkBox" aria-labelledby="csTalkTitle">
+    <strong id="csTalkTitle">Talk to the camera</strong>
+    <p id="csTalkInfo" role="status"></p>
+    <button type="button" id="csSecure" hidden>Start Talk over HTTPS</button>
+    <button type="button" id="csCancel">Cancel</button>
+</dialog>
+<script type="text/plain" id="csCapture">class Capture extends AudioWorkletProcessor
+{
+    constructor()
+    {
+        super();
+        this.data = new Int16Array(320);
+        this.used = 0;
+        this.peak = 0;
+        this.phase = 0;
+        // Low-pass before reducing the device sample rate to 8 kHz.
+        this.taps = new Float32Array(97);
+        this.history = new Float32Array(97);
+        this.head = 0;
+        const cutoff = 3300 / sampleRate;
+        let sum = 0;
+        for (let i = 0; i < this.taps.length; i++)
+        {
+            const x = Math.PI * (i - 48);
+            const sinc = x ? Math.sin(2 * cutoff * x) / x : 2 * cutoff;
+            this.taps[i] = sinc * (0.54 + 0.46 * Math.cos(x / 48));
+            sum += this.taps[i];
+        }
+        for (let i = 0; i < this.taps.length; i++)
+        {
+            this.taps[i] /= sum;
+        }
+    }
+
+    process(inputs)
+    {
+        const channel = inputs[0][0];
+        if (!channel)
+        {
+            return true;
+        }
+        for (let i = 0; i < channel.length; ++i)
+        {
+            this.history[this.head] = channel[i];
+            this.head = (this.head + 1) % this.history.length;
+            this.phase += 8000;
+            if (this.phase < sampleRate)
+            {
+                continue;
+            }
+            this.phase -= sampleRate;
+            let value = 0;
+            for (let k = 0; k < this.taps.length; ++k)
+            {
+                value += this.history[(this.head + k) % this.history.length] * this.taps[k];
+            }
+            this.peak = Math.max(Math.abs(value), this.peak);
+            this.data[this.used++] = Math.round(Math.min(1, Math.max(-1, value)) * 32767);
+            if (this.used === 320)
+            {
+                this.port.postMessage([this.data, this.peak]);
+                this.used = 0;
+                this.peak = 0;
+            }
+        }
+        // Outputs stay silent. The microphone must never feed local speakers.
+        return true;
+    }
+}
+registerProcessor("capture", Capture);
+</script>
+<script id="csTalkCode">
+(function ()
+{
+    "use strict";
+// Camera MO_V uses continuous state and high-nibble-first samples, unlike ASF.
+class CameraEncoder
+{
+    constructor()
+    {
+        this.index = 0;
+        this.predictor = 0;
+        this.steps = new Int16Array([
+            7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,
+            66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,
+            371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,
+            1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,
+            6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,
+            20350,22385,24623,27086,29794,32767
+        ]);
+        this.change = [-1,-1,-1,-1,2,4,6,8];
+    }
+
+    encode(samples)
+    {
+        if (!(samples instanceof Int16Array) || samples.length !== 320)
+        {
+            throw new Error("Expected 40 ms of mono PCM at 8 kHz");
+        }
+        const output = new Uint8Array(160);
+        for (let i = 0; i < samples.length; i++)
+        {
+            const step = this.steps[this.index];
+            const diff = samples[i] - this.predictor;
+            const level = Math.min(7, Math.floor(Math.abs(diff) * 4 / step));
+            const delta = (step >> 3) + ((step * level) >> 2);
+            const estimate = this.predictor + (diff < 0 ? -delta : delta);
+            this.predictor = Math.max(-32768, Math.min(32767, estimate));
+            this.index = Math.max(0, Math.min(88, this.index + this.change[level]));
+            const code = level | (diff < 0 ? 8 : 0);
+            output[i >> 1] |= code << ((i & 1) ? 0 : 4);
+        }
+        return output;
+    }
+}
+
+    const el = id => document.getElementById(id);
+    const box = el("csTalkBox"), button = el("talk_href");
+    const frame = el("content_frame");
+    let current;
+    const secure = el("csSecure");
+    button.removeAttribute("target");
+    button.removeAttribute("href");
+    button.setAttribute("role", "button");
+    button.tabIndex = 0;
+    button.disabled = false;
+    button.title = "Toggle the microphone without leaving this page";
+    function label(text)
+    {
+        button.textContent = text;
+        button.setAttribute("aria-pressed", String(!!current));
+    }
+    function promptForTalk(text, offer = false)
+    {
+        secure.hidden = !offer;
+        el("csTalkInfo").textContent = text;
+        if (!box.open)
+        {
+            box.showModal();
+        }
+        el("csCancel").focus();
+    }
+    function stop(reason)
+    {
+        const s = current;
+        current = null;
+        if (s)
+        {
+            clearTimeout(s.timer);
+            s.stream?.getTracks().forEach(t => t.stop());
+            s.source?.disconnect();
+            s.node?.disconnect();
+            s.context?.close().catch(() => {});
+            s.socket?.close();
+        }
+        label("Talk");
+        if (reason)
+        {
+            promptForTalk(reason);
+        }
+    }
+    function leave()
+    {
+        box.close();
+        stop();
+    }
+    el("csCancel").onclick = leave;
+    box.oncancel = leave;
+    secure.onclick = event =>
+    {
+        if (!box.open || secure.hidden || !event.isTrusted)
+        {
+            return;
+        }
+        const listen = el("audio_href").getAttribute("aria-pressed") === "true";
+        if (window.top.cameraSecureTalk?.(window, event, listen))
+        {
+            box.close();
+        }
+        else
+        {
+            promptForTalk("Return to the camera home page and sign in to use Talk.");
+        }
+    };
+    button.onclick = event =>
+    {
+        event.preventDefault();
+        if (current)
+        {
+            leave();
+            return;
+        }
+        if (location.protocol !== "http:" || location.port || !/^\d+\.\d+\.\d+\.\d+$/.test(location.hostname))
+        {
+            promptForTalk("Open the camera by its LAN IPv4 address on HTTP port 80.");
+            return;
+        }
+        if (typeof window.top.cameraSpeaker !== "function")
+        {
+            promptForTalk("Open the camera home page and sign in first.");
+            return;
+        }
+        if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode)
+        {
+            if (window.isSecureContext)
+            {
+                promptForTalk("This browser recognises " + location.origin + " as secure, but microphone capture or audio processing is unavailable. Check site permissions and browser support.");
+            }
+            else
+            {
+                promptForTalk("Microphone access is unavailable on " + location.origin + ". Check that your browser exception matches this exact address and relaunch the browser. You can also choose HTTPS in this tab.", true);
+            }
+            return;
+        }
+        startTalk();
+    };
+    if (button.tagName === "A")
+    {
+        button.onkeydown = event =>
+        {
+            if (event.key === " " || event.key === "Enter")
+            {
+                event.preventDefault();
+                button.onclick(event);
+            }
+        };
+    }
+    async function startTalk()
+    {
+        const s = current = {encoder:new CameraEncoder(), lead:8};
+        box.close();
+        label("Cancel");
+        function fail(reason)
+        {
+            if (current === s)
+            {
+                stop(reason);
+            }
+        }
+        function watch(ms)
+        {
+            clearTimeout(s.timer);
+            s.timer = setTimeout(() => fail("Talk timed out. Check the camera and microphone."), ms);
+        }
+        try
+        {
+            watch(30000);
+            s.context = new AudioContext();
+            const stream = await navigator.mediaDevices.getUserMedia(
+            {
+                video:false, audio:{channelCount:1, echoCancellation:true, noiseSuppression:true}
+            });
+            if (current !== s)
+            {
+                stream.getTracks().forEach(t => t.stop());
+                return;
+            }
+            s.stream = stream;
+            stream.getAudioTracks()[0].onended = () => fail("Microphone disconnected.");
+            const url = URL.createObjectURL(new Blob([el("csCapture").textContent], {type:"text/javascript"}));
+            try
+            {
+                await Promise.all([s.context.resume(), s.context.audioWorklet.addModule(url)]);
+            }
+            finally
+            {
+                URL.revokeObjectURL(url);
+            }
+            if (current !== s)
+            {
+                return;
+            }
+            s.node = new AudioWorkletNode(s.context, "capture");
+            s.source = s.context.createMediaStreamSource(stream);
+            watch(7000);
+            const socket = s.socket = new WebSocket("ws://" + location.hostname + ":8081/call");
+            socket.binaryType = "arraybuffer";
+            socket.onopen = () =>
+            {
+                if (s === current)
+                {
+                    try
+                    {
+                        window.top.cameraSpeaker(window, socket);
+                    }
+                    catch
+                    {
+                        fail("Camera session unavailable. Return to the camera home page.");
+                    }
+                }
+            };
+            socket.onclose = () => fail(s.live ? "Speaker disconnected." :
+                "Cannot reach the HTTP speaker. Check port 8081 and install the matching Talk system firmware.");
+            socket.onmessage = event =>
+            {
+                if (current !== s)
+                {
+                    return;
+                }
+                const reply = new Uint8Array(event.data);
+                if (reply.length === 1 && reply[0] === 4 && s.live)
+                {
+                    watch(2000);
+                    return;
+                }
+                if (reply.length !== 1 || reply[0] !== 1 || s.live)
+                {
+                    fail(reply[0] === 2 ? "Camera speaker busy." : "Check the camera login and speaker permissions.");
+                    return;
+                }
+                s.live = true;
+                watch(2400);
+                label("Stop talk");
+                s.source.connect(s.node).connect(s.context.destination);
+            };
+            s.node.port.onmessage = event =>
+            {
+                if (current !== s || !s.live)
+                {
+                    return;
+                }
+                if (socket.readyState !== WebSocket.OPEN || socket.bufferedAmount > 1000)
+                {
+                    fail("Audio delayed. Try Talk again.");
+                    return;
+                }
+                const samples = event.data[0];
+                if (s.lead)
+                {
+                    samples.fill(0);
+                    --s.lead;
+                }
+                const packet = new Uint8Array(161);
+                packet[0] = 3;
+                packet.set(s.encoder.encode(samples), 1);
+                socket.send(packet);
+            };
+        }
+        catch (error)
+        {
+            if (current === s && (error.name === "NotAllowedError" || error.name === "SecurityError"))
+            {
+                stop();
+                promptForTalk("Microphone permission was denied. Allow it for " + location.origin + " in site settings, then try Talk again.");
+                return;
+            }
+            fail("Talk could not start. Check the microphone and browser permissions.");
+        }
+    }
+    window.addEventListener("pagehide", leave);
+    document.addEventListener("visibilitychange", () =>
+    {
+        if (document.hidden)
+        {
+            leave();
+        }
+    });
+    frame?.addEventListener("load", () =>
+    {
+        if (!frame.contentDocument?.getElementById("imgDisplay"))
+        {
+            leave();
+        }
+    });
+    label("Talk");
+
+})();
+</script>
+
+<script id="pageControls">
+(function ()
+{
+    "use strict";
+    const field = id => document.getElementById(id);
+    const refresh = field("refreshAudio");
+    let busy = false;
+    const bootGain = field("bootGain"), audioRate = field("audioRate");
+    const audioInfo = field("audioInfo"), saveAudio = field("saveAudio");
+    const audioDepth = field("audioDepth");
+    const audioRates = [8,16,11.025,22.05,24,32,44.1,48];
+    let audioSaved, audioPending, audioMask;
+    function audioState(data, recording)
+    {
+        const m = data.match(/(?:^|\n)var cs_gain=(\d+),cs_audio=(\d+),cs_wide=([01]),cs_soft=([01]);/);
+        if (!m || recording === 65535)
+        {
+            bootGain.disabled = saveAudio.disabled = audioRate.disabled = audioDepth.disabled = true;
+            audioInfo.textContent = !m ? "Audio controls require the new system firmware." : "No free space in the camera setting.";
+            return;
+        }
+        const choice = Number(m[2]), wide = m[3] === "1";
+        const caps = data.match(/var cs_rates=(\d+),cs_hz=(\d+),cs_failed=([01]);/);
+        const mask = caps ? Number(caps[1]) : wide ? 3 : 1;
+        const detail = data.match(/var cs_pcm_mode=(\d+),cs_device=(\d+),cs_measured=(\d+),cs_pending=([01]);/);
+        const saved = audioRates[(choice >> 7) & 7];
+        const active = caps ? Number(caps[2]) / 1000 : wide ? saved : 8;
+        if (mask !== audioMask)
+        {
+            audioRate.replaceChildren();
+            for (const rate of [...audioRates].sort((a,b) => a-b))
+            {
+                const enabled = mask & (1 << audioRates.indexOf(rate));
+                if (enabled || rate === saved || rate === 16)
+                {
+                    const option = new Option(rate + " kHz", String(rate));
+                    option.disabled = !enabled;
+                    audioRate.add(option);
+                }
+            }
+            audioMask = mask;
+            audioRate.value = String(saved);
+        }
+        const changedAudio = audioSaved !== undefined && choice !== audioSaved;
+        const waiting = audioPending !== undefined;
+        if (audioSaved === undefined || changedAudio || waiting)
+        {
+            bootGain.value = choice & 127;
+            audioDepth.value = String(choice >> 10);
+            audioRate.value = String(saved);
+        }
+        audioSaved = choice;
+        bootGain.disabled = saveAudio.disabled = false;
+        audioDepth.disabled = !detail;
+        audioRate.disabled = !detail && recording >= 1024;
+        const description = "Live gain " + m[1] + "%." + (m[4] === "1" ? " Digital attenuation." : "") +
+            " Active rate " + active + " kHz" +
+            (detail ? ", " + ["ADPCM","8-bit PCM","16-bit PCM"][Number(detail[1])] : "") + "." +
+            (detail && detail[4] === "1" ? " Restart the camera to apply saved settings." :
+            caps && caps[3] === "1" ? (detail && Number(detail[3]) ?
+                " Rate check failed at " + detail[3] + " Hz. Retrying." : " Driver rejected this rate.") :
+            !wide ? " Start Audio to check the input." :
+            active !== saved ? (detail ? " Checking capture speed." : " Restart the camera to apply the saved rate.") : "") +
+            (!detail ? " Update system firmware to enable PCM settings." : "");
+        audioInfo.textContent = (waiting ? (audioPending === choice && Number(m[1]) === (choice & 127) ?
+            "Saved. " : "Save unconfirmed. ") : changedAudio ? "Settings updated. " : "") + description;
+        audioPending = undefined;
+    }
+    async function loadAudio(save)
+    {
+        if (busy)
+        {
+            return;
+        }
+        if (save && (audioSaved === undefined || !bootGain.reportValidity()))
+        {
+            return;
+        }
+        const options = {cache:"no-store", credentials:"same-origin", referrerPolicy:"no-referrer"};
+        const rate = audioRate.disabled ? audioSaved & 896 : audioRates.indexOf(Number(audioRate.value)) * 128;
+        if (save && (rate < 0 || (!(audioMask & (1 << (rate >> 7))) && rate !== (audioSaved & 896))))
+        {
+            audioInfo.textContent = "Choose a supported sample rate.";
+            return;
+        }
+        const choice = rate + bootGain.valueAsNumber + Number(audioDepth.value) * 1024;
+        busy = refresh.disabled = true;
+        bootGain.disabled = audioRate.disabled = audioDepth.disabled = saveAudio.disabled = true;
+        audioInfo.textContent = save ? "Saving audio..." : "Checking audio settings...";
+        try
+        {
+            if (save)
+            {
+                const reply = await fetch("set_ftp.cgi?cs_audio=" + choice, options);
+                if (!reply.ok)
+                {
+                    throw Error();
+                }
+                await reply.text();
+                audioPending = choice;
+            }
+            const reply = await fetch("get_status.cgi", options);
+            if (!reply.ok)
+            {
+                throw Error();
+            }
+            const data = await reply.text();
+            const rec = data.match(/\bcs_rec=(\d+),/);
+            audioSaved = undefined;
+            audioState(data, rec ? Number(rec[1]) : 65535);
+            if (save && choice === audioSaved)
+            {
+                window.dispatchEvent(new CustomEvent("camera-audio-updated", {detail:data}));
+            }
+        }
+        catch
+        {
+            audioInfo.textContent = save ? "Save unconfirmed. Refresh to check the camera." :
+                "Audio settings unavailable. Check administrator access and refresh.";
+        }
+        finally
+        {
+            audioPending = undefined;
+            busy = refresh.disabled = false;
+        }
+    }
+    saveAudio.onclick = () => loadAudio(true);
+    refresh.onclick = () => loadAudio(false);
+    window.addEventListener("camera-audio-open", () => loadAudio(false));
+})();
+(function ()
+{
+    const audio = location.hash === "#audio";
+    const page = document.getElementById("audioPage");
+    const current = document.querySelector(audio ? "#soundTab" : "#viewTab");
+    current.setAttribute("aria-current", "page");
+    page.hidden = !audio;
+    document.querySelector(".shell").hidden = audio;
+    document.getElementById("links").hidden = audio;
+    if (audio)
+    {
+        window.dispatchEvent(new Event("camera-audio-open"));
+    }
+    // The session can replace just the fragment of an existing viewer.
+    window.addEventListener("hashchange", () =>
+    {
+        if (audio !== (location.hash === "#audio"))
+        {
+            location.reload();
+        }
+    });
+})();
+</script>
+</body>
+</html>

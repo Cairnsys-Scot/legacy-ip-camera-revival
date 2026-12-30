@@ -1,0 +1,1617 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Live video · Two-way audio</title>
+<style>
+*
+{
+box-sizing: border-box;
+}
+body
+{
+margin: 0;
+background: white;
+color: #131d19;
+font: 13px Arial, sans-serif;
+}
+main
+{
+max-width: 802px;
+margin: 0 auto;
+border: 1px solid #588675;
+}
+header img
+{
+display: block;
+width: 100%;
+}
+.shell
+{
+display: grid;
+grid-template-columns: 152px minmax(0,1fr);
+background: #d4d4d4;
+}
+aside
+{
+border-right: 1px solid #81b7a2;
+}
+.shell > div
+{
+background: white;
+}
+aside h1, nav button, nav a
+{
+margin: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+font: 14px Arial, sans-serif;
+background: linear-gradient(#e7e7e7,#d2d2d2);
+border: 0;
+border-bottom: 1px solid #88b4a4;
+height: 32px;
+}
+aside h1, aside a
+{
+display: flex;
+align-items: center;
+justify-content: start;
+padding-left: 28px;
+font: 14px Arial;
+color: black;
+text-decoration: none;
+border-bottom: 1px solid #81b7a2;
+}
+aside a
+{
+height: 52px;
+}
+aside h1::before, aside a::before
+{
+content: "▶";
+color: white;
+font-size: 11px;
+margin-right: 10px;
+}
+aside a:hover
+{
+background: #eee;
+}
+fieldset
+{
+padding: 0;
+border: 0;
+margin: 0;
+min-width: 0;
+}
+#adjust
+{
+padding: 22px 3px 10px;
+text-align: center;
+font-size: 12px;
+}
+#adjust label, #adjust div
+{
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin: 2px 0;
+}
+#adjust select
+{
+width: 80px;
+height: 22px;
+}
+#adjust output
+{
+background: white;
+width: 22px;
+border: 1px solid #bbb;
+}
+#adjust button
+{
+border: 0;
+background: linear-gradient(#bbb,#eee);
+border-radius: 10px;
+}
+#adjust #reset
+{
+background: none;
+color: #20689a;
+}
+#pad
+{
+display: grid;
+grid-template-columns: repeat(3,1fr);
+width: 104px;
+height: 104px;
+margin: 4px auto;
+padding: 7px;
+border-radius: 50%;
+background: radial-gradient(circle,#ccc 18%,#aaa 20%,#eee 26%,#bbb 32%,#eee 63%,#aaa 66%,#eee 70%);
+}
+#pad button
+{
+background: none;
+border: 0;
+color: #cf7717;
+font: bold 18px Arial;
+text-shadow: 0 1px white;
+border-radius: 50%;
+padding: 0;
+}
+#pad button[data-command]
+{
+color: white;
+text-shadow: 0 1px #e49332;
+}
+#pad button.moving, #pad button:active
+{
+background: #906231;
+color: white;
+}
+#aux
+{
+display: grid;
+grid-template-columns: repeat(3,1fr);
+margin: 7px 10px;
+gap: 4px;
+}
+#aux button, #aux select
+{
+font: 12px Arial;
+height: 26px;
+padding: 0;
+border-radius: 5px;
+border: 1px solid #aaa;
+}
+#aux button
+{
+color: white;
+background: linear-gradient(#aaa,#555,#999);
+}
+#aux button:active
+{
+background: #16684f;
+}
+nav
+{
+display: flex;
+}
+nav button, nav a
+{
+flex: 1;
+border-right: 1px solid #a2b9ad;
+padding: 0 4px;
+white-space: nowrap;
+color: #111;
+text-decoration: none;
+}
+nav img
+{
+margin-right: 5px;
+width: 22px;
+height: 18px;
+object-fit: contain;
+}
+nav button::before
+{
+margin-right: 5px;
+width: 22px;
+height: 20px;
+background: center / contain no-repeat;
+}
+#play::before, #video::before, #audio_href::before, #talk_href::before
+{
+content: "";
+}
+#video::before
+{
+background-image: url("data:image/gif;base64,R0lGODlhHAAUAMQAAOHO18zGytPO1NXT183Lz97a5srIz9PT1M3P08bHyMjNzcXLyvb6+bzJxMfRzM3V0Zm0pMLHxKi2rMPKxbnDu8nOyvX29O/x7P39/MnJyP///+rq6s3NzcvLy////wAAACH5BAEAAB4ALAAAAAAcABQAAAXW4CGOZGmeaKqWWuu+sJtqyDMg+DAIfM8XFM2J9lhEJpVKJpJpOpuGQkPIGnQ4ncxmy+UWEhwEQUAlaQaZztWCiWE2agVhUB5pBOoMx9LC+F1wHQsGdCZ3eR18Gm2Mb00KhHUih1l7MS2BkGSGeGp7fqCAC6MLhSyda5caG6SlkgeUaYptLm+tpmYCDg4NC7OLwKykBa8aABEJCg8XFs0MFs8WwqPEhgACBBkJOA8ICgu7D0XDxRICOwHp6RxpCQmC5EMQDeLiHA/h9Q8F/K92qgBXCFwRAgA7");
+}
+#play::before
+{
+background-image: url("data:image/gif;base64,R0lGODlhGQAUANUAAMrBwtjS083JytLJzs7IzdTN1MnIy8/P0czMzv39/tPT1MvLzMnJysbKzsLGycPIysTJysfPz9PW1ufp6cfOzMbMysnQzcHOyMHRyfT29cTTy7/LxLnDur/OwNXU0MfGxdbV1f///9vb2////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAACMALAAAAAAZABQAAAbuQJBwSCwaj8gkMsRsOp9NY4gTCBAKhGthUOgWDIWAJ0RkBhAXSkTScDTeD8NhzkAoyMLQpvCwACQZExUQFRQUFxYfAgIMd0MhAxELBA0SCSEZIgx1C52eC3ggkJKUByGXmCIfm50MBqCPkZMNCgm2lwkTBwt1CLyho7N3tqe3ugaswLKUw7jGB8gMsHnLtLe4urwIvgzKpA2mqJmr0ryv3rOWqZu+n53ACgqFf4GDhhWIigIGjnnxBxsiVIrgAAKENw4QWIB2QAK8ePGwaPHSBUGYMaFEQVRw4QIGDR0xbLig4WMHJlKgqHSipCWSIAA7");
+}
+#audio_href::before
+{
+background-image: url("data:image/gif;base64,R0lGODlhGAAXANUAAIWNiYKKhpWdmaKqpqauqrO7t4CEgrK2tJyro5mooKW0rK28tH+KhJWgmpWjm42UkJGYlKuyrp6lobzDv7C3s6Gwp6m4r7HAt4mRjJmhnLjAu9bV1ezs7Orq6ujo6Obm5uPj4+Dg4N3d3dnZ2dXV1dLS0s7OzsvLy8fHx8PDw8DAwL29vbq6uri4uLa2to2NjYqKioeHh4SEhEtLS////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAADQALAAAAAAYABcAAAbWwI1wSCwajbKkcslMGoqxKGdKrVajsSED1ul6v2AvLCAEvDzotHqdfgGEmI98Tq/XMcIHaM/fz/4zfX0PQhAhh4ghM4mLiYcQQgIik5QiM5WXlZMCQg0jn6AjM6GjoZ8ZQg4kq6wkM62vrasSQgklt7h/uCW6uyUDQggmw8OAxCbGxwRCFSfOzoDPJ9HSEUIKKNnaf9oo3N0oFEIWKeXm5+joBUILKu7v8PHxGkIXK/f4+fr6E0Qs/wADCgRo5ECLgwgTKjx4ZIOLhxAjRmxIsaLFi0OCAAA7");
+}
+#talk_href::before
+{
+background-image: url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAAUABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD11RBHAZZegUknPQD6Vn22sWc90IWtyiscK28n6cdv1pJZUmhkgf7pyp/PrWHaWmdQkSSRWSAgnj72eR/9egDrJ40XDJxnqKKqJP5jbc9s0UARtZxs5bc4yc4BqvJotnK7O4di3X5uDxjpRRQBbit0iYsCxOMZJooooA//2Q==");
+}
+nav button[aria-pressed=true]
+{
+background: #155852;
+color: white;
+}
+#talk_href[aria-pressed=true]
+{
+background: #932e23;
+}
+button, select, a
+{
+cursor: pointer;
+}
+button:disabled, select:disabled, a[aria-disabled=true]
+{
+cursor: default;
+opacity: .52;
+pointer-events: none;
+}
+nav button:enabled:hover, nav a:hover
+{
+box-shadow: inset 0 -3px #369781;
+}
+label
+{
+display: block;
+margin-bottom: 4px;
+}
+select
+{
+width: 100%;
+font: inherit;
+height: 28px;
+}
+#screen
+{
+background: #080a09;
+max-width: 640px;
+aspect-ratio: 4/3;
+display: grid;
+place-items: center;
+position: relative;
+}
+#picture
+{
+width: 100%;
+height: 100%;
+object-fit: contain;
+position: absolute;
+}
+form
+{
+margin: 10px;
+width: min(85%,300px);
+background: #eff5f0;
+position: relative;
+padding: 18px;
+border: 1px solid #759285;
+}
+form strong
+{
+display: block;
+font-size: 16px;
+margin-bottom: 14px;
+}
+input, form button
+{
+width: 100%;
+padding: 8px;
+border: 1px solid #96aba1;
+margin: 4px 0 9px;
+font: inherit;
+}
+form button
+{
+background: #16684f;
+color: white;
+margin-bottom: 0;
+}
+footer
+{
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+border-top: 1px solid #94b9aa;
+background: white;
+padding: 10px;
+min-height: 39px;
+}
+#rate
+{
+white-space: nowrap;
+}
+#hint
+{
+color: #703012;
+}
+[hidden]
+{
+display: none;
+}
+#links
+{
+display: flex;
+justify-content: space-between;
+padding: 8px;
+align-items: center;
+}
+#links a, #leave
+{
+color: #065e78;
+font: 12px Arial;
+background: none;
+border: 0;
+text-decoration: underline;
+}
+@media (pointer:coarse)
+{
+#pad
+{
+width: 144px;
+height: 144px;
+}
+#aux button, #aux select, #adjust button, #adjust select
+{
+min-height: 40px;
+}
+}
+@media (max-width:720px)
+{
+.shell
+{
+display: flex;
+flex-direction: column-reverse;
+}
+aside
+{
+display: flex;
+flex-direction: column-reverse;
+border: 0;
+}
+aside h1, nav img, nav button::before, #record
+{
+display: none;
+}
+#menu, #panel
+{
+display: grid;
+grid-template-columns: 1fr 1fr;
+}
+#panel
+{
+align-items: center;
+}
+#adjust
+{
+padding: 4px;
+grid-row: span 2;
+}
+#adjust button
+{
+min-width: 34px;
+}
+#aux
+{
+margin: 4px;
+}
+aside a
+{
+height: 44px;
+padding-left: 10px;
+}
+nav button, nav a
+{
+font-size: 12px;
+height: 42px;
+padding: 0 2px;
+}
+input
+{
+font-size: 16px;
+}
+footer, #links
+{
+padding: 4px;
+font-size: 11px;
+}
+#size
+{
+display: none;
+}
+}
+</style>
+<main>
+<header><img alt="Camera" src="data:image/gif;base64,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"></header>
+<div class="shell">
+<aside>
+<h1>Live Video</h1>
+<div id="menu">
+<a data-section="4">Network</a>
+<a data-section="5">Audio and video</a>
+<a data-section="2">System</a>
+<a data-section="3">Other settings</a>
+</div>
+<fieldset id="panel" disabled>
+<div id="adjust">
+<label>Resolution<select id="resolution_sel" disabled>
+<option value="" hidden>Auto</option>
+<option value="2">160×120</option><option value="8">320×240</option><option value="32">640×480</option>
+</select></label>
+<label>Lighting<select id="light">
+<option value="" hidden>—</option><option value="0">50 Hz</option><option value="1">60 Hz</option><option value="2">Outdoor</option>
+</select></label>
+<div>Brightness<button data-step="-1" title="Darker">−</button><output id="brightness">–</output><button data-step="1" title="Brighter">+</button></div>
+<div>Contrast<button data-step="-2" title="Less contrast">−</button><output id="contrast">–</output><button data-step="2" title="More contrast">+</button></div>
+<button id="reset">Reset image</button>
+</div>
+<div id="pad" role="group" aria-label="Pan and tilt">
+<button data-move="90" title="Up left">↖</button>
+<button data-move="0" title="Up">↑</button>
+<button data-move="91" title="Up right">↗</button>
+<button data-move="4" title="Left">←</button>
+<button data-command="25" title="Centre">◎</button>
+<button data-move="6" title="Right">→</button>
+<button data-move="92" title="Down left">↙</button>
+<button data-move="2" title="Down">↓</button>
+<button data-move="93" title="Down right">↘</button>
+</div>
+<div id="aux">
+<button id="savePos" title="Save preset">Save</button>
+<select id="pos" aria-label="Preset"></select>
+<button id="goPos" title="Go to preset">Go</button>
+<button data-command="26" title="Vertical patrol">↕</button>
+<button data-command="28" title="Horizontal patrol">↔</button>
+<button data-command="94" title="Output on">On</button>
+<button data-command="27" title="Stop vertical patrol">■</button>
+<button data-command="29" title="Stop horizontal patrol">■</button>
+<button data-command="95" title="Output off">Off</button>
+</div>
+</fieldset>
+</aside>
+<div>
+<nav aria-label="Live video">
+<button disabled id="play">Play</button>
+<button disabled id="video">Stop</button>
+<a aria-disabled="true" id="snap" download="camera.jpg"><img alt="" src="data:image/gif;base64,R0lGODlhHgAYAMQAAP73/P70/P/6//v6//P7//r+/vn6+uz++vT39sDi0ez28fL/+N7q49vn4PX699/q4/P29Pr7+vn6+fr/+fr99v3++P7+/e/u7tbV1f///+Dg4P///wAAAAAAAAAAAAAAACH5BAEAABsALAAAAAAeABgAAAV1ICaOZGmeaKqubLsmkwUs7jpVjkUdtagIpAIgUCAMLK6McslsOpmlTO8kJVWn1ihWm0VpLhLJRYO6iswkDYIJIZvQ6NHDeaFyTRGnxN7F6/kjcSIMdIBnXmtLbYYYgiIaDQYGY2V3W42WW3CXgVFPn6CcopchADs=">Snapshot</a>
+<button id="record" disabled title="Recording unavailable">Record</button>
+<button disabled id="audio_href" aria-pressed="false">Audio</button>
+<button disabled id="talk_href" aria-pressed="false">Talk</button>
+
+</nav>
+<div id="screen">
+<img hidden id="picture" alt="Live camera">
+<form id="login">
+<strong>Two-way audio · HTTPS</strong>
+<label>Camera username<input id="user" required maxlength="12" autocomplete="username"></label>
+<label>Camera password<input id="secret" type="password" maxlength="12" autocomplete="off"></label>
+<button id="enter">Sign in</button>
+</form>
+</div>
+<footer><span id="status" role="status">Sign in to view the live picture.</span><span id="rate"></span></footer>
+<div id="micBar" style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:6px 4px;background:#edf1f2;color:#183541;font:13px Arial;border-bottom:1px solid #b3c2c7">
+<label for="micLevel">Mic gain</label>
+<input type="range" id="micLevel" min="0" max="100" value="100" disabled style="width:30%;max-width:180px;height:22px;accent-color:#21665e;cursor:pointer">
+<output id="micValue" for="micLevel" style="min-width:36px;font-weight:bold">--</output>
+<label title="Repeat and crossfade short sections only when live playback runs low. Recordings stay unchanged."><input type="checkbox" id="bridgeGaps">Bridge gaps</label><span id="streamFormat" title="Received audio"></span>
+<span id="micNotice" role="status"></span>
+</div>
+
+<div id="hint" role="status"></div>
+<div id="links">
+<a id="full" rel="noreferrer">HTTP viewer</a>
+<span id="dimensions"></span><span id="size"></span>
+<a id="home" rel="noreferrer">Viewing modes</a>
+<button id="leave" disabled>Sign out</button>
+</div>
+</div>
+</div>
+</main>
+<script id="captureSource" type="text/plain">class Capture extends AudioWorkletProcessor
+{
+constructor()
+{
+super();
+this.data = new Int16Array(320);
+this.used = 0;
+this.peak = 0;
+this.phase = 0;
+// Low-pass before reducing the device sample rate to 8 kHz.
+this.taps = new Float32Array(97);
+this.history = new Float32Array(97);
+this.head = 0;
+const cutoff = 3300 / sampleRate;
+let sum = 0;
+for (let i = 0; i < this.taps.length; i++)
+{
+const x = Math.PI * (i - 48);
+const sinc = x ? Math.sin(2 * cutoff * x) / x : 2 * cutoff;
+this.taps[i] = sinc * (0.54 + 0.46 * Math.cos(x / 48));
+sum += this.taps[i];
+}
+for (let i = 0; i < this.taps.length; i++)
+{
+this.taps[i] /= sum;
+}
+}
+
+process(inputs)
+{
+const channel = inputs[0][0];
+if (!channel)
+{
+return true;
+}
+for (let i = 0; i < channel.length; ++i)
+{
+this.history[this.head] = channel[i];
+this.head = (this.head + 1) % this.history.length;
+this.phase += 8000;
+if (this.phase < sampleRate)
+{
+continue;
+}
+this.phase -= sampleRate;
+let value = 0;
+for (let k = 0; k < this.taps.length; ++k)
+{
+value += this.history[(this.head + k) % this.history.length] * this.taps[k];
+}
+this.peak = Math.max(Math.abs(value), this.peak);
+this.data[this.used++] = Math.round(Math.min(1, Math.max(-1, value)) * 32767);
+if (this.used === 320)
+{
+this.port.postMessage([this.data, this.peak]);
+this.used = 0;
+this.peak = 0;
+}
+}
+// Outputs stay silent. The microphone must never feed local speakers.
+return true;
+}
+}
+registerProcessor("capture", Capture);
+</script>
+<script>    const steps = [
+        7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,
+        66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,
+        337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,
+        1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,
+        4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,
+        15289,16818,18500,20350,22385,24623,27086,29794,32767
+    ];
+    const change = [-1,-1,-1,-1,2,4,6,8];
+
+    // Inspect decoded samples before scheduling them. This is local to
+    // the browser. The gain control and recorded PCM remain independent.
+    const monitors = new WeakMap();
+    function protectAudio(context, samples, rate, next)
+    {
+        let state = monitors.get(context);
+        const now = context.currentTime;
+        if (!state)
+        {
+            state = {gain:1, last:now, update:now, gap:0, late:0, muted:0};
+            monitors.set(context, state);
+        }
+        state.gap = Math.max(state.gap, now - state.last);
+        state.last = now;
+        if (next && next < now + 0.005)
+        {
+            ++state.late;
+        }
+
+        // Process short groups so even an isolated corrupt fragment in
+        // a long ADPCM packet cannot play at full scale. Keep its duration.
+        for (let base = 0; base < samples.length; base += 32)
+        {
+            const end = Math.min(base + 32, samples.length);
+            let peak = 0, changes = 0;
+            for (let i = base; i < end; ++i)
+            {
+                const value = samples[i];
+                peak = Math.max(peak, Math.abs(value));
+                if (i > base && value * samples[i-1] < 0 && Math.abs(value - samples[i-1]) > 0.61)
+                {
+                    ++changes;
+                }
+            }
+            if (!Number.isFinite(peak) || changes >= 10)
+            {
+                samples.fill(0, base, end);
+                state.gain = 0;
+                ++state.muted;
+                continue;
+            }
+            // Immediate attenuation, then a smooth return over 250 ms.
+            // A small, clean microphone signal is left at its original gain.
+            const limit = peak > 0.25 ? 0.25 / peak : 1;
+            for (let i = base; i < end; ++i)
+            {
+                state.gain = Math.min(limit, state.gain + 4 / rate);
+                samples[i] *= state.gain;
+            }
+        }
+        if (now >= state.update)
+        {
+            const label = document.getElementById("streamFormat");
+            if (label)
+            {
+                label.title = "Longest packet gap " + Math.round(state.gap * 1000) +
+                    " ms. Playback restarts " + state.late + ". Muted groups " + state.muted + "." +
+                    " Bridged " + Math.round((state.extended || 0) * 1000) + " ms.";
+            }
+            state.update = now + 1;
+        }
+    }
+
+    // A short refill helps an isolated stall. Repeated starvation with
+    // the same short refill creates many more audible interruptions.
+    function recoveryLead(context)
+    {
+        const state = monitors.get(context);
+        if (!state)
+        {
+            return 0.30;
+        }
+        const now = context.currentTime;
+        const repeated = state.restart !== undefined && now - state.restart < 8;
+        state.restart = now;
+        return repeated ? 0.30 : 0.060;
+    }
+
+    // Optional monitoring only. Match two short waveform sections, then
+    // repeat the interval between them with a crossfade at the join.
+    // Work on already limited samples. No change to the native stream.
+    function monitorBuffer(context, buffer, next)
+    {
+        const state = monitors.get(context);
+        const lead = next - context.currentTime;
+        const control = document.getElementById("bridgeGaps");
+        if (!control || !control.checked || !state || !next || lead >= 0.20)
+        {
+            if (state)
+            {
+                state.debt = 0;
+            }
+            return buffer;
+        }
+        const x = buffer.getChannelData(0);
+        const n = x.length;
+        const width = n >> 3;
+        const middle = n >> 1;
+        const cap = n >> 2;
+        state.debt = (state.debt || 0) + n * Math.min(0.21, (0.20 - lead) * 2);
+        if (state.debt < n / 12)
+        {
+            return buffer;
+        }
+        const target = Math.min(cap, Math.round(state.debt));
+        let best = Infinity, lag = target;
+        for (let j = Math.max(1, target - (n >> 4)); j <= Math.min(cap, target + (n >> 4)); ++j)
+        {
+            let error = 0;
+            for (let i = middle; i < middle + width; i += 2)
+            {
+                const d = x[i] - x[i-j];
+                error += d*d;
+            }
+            if (error < best)
+            {
+                best = error;
+                lag = j;
+            }
+        }
+        state.debt -= lag;
+        state.extended = (state.extended || 0) + lag / buffer.sampleRate;
+        const out = context.createBuffer(1, n + lag, buffer.sampleRate);
+        const y = out.getChannelData(0);
+        y.set(x.subarray(0, middle));
+        for (let i = 0; i < width; ++i)
+        {
+            const f = i / width;
+            y[middle+i] = (1-f)*x[middle+i] + f*x[middle+i-lag];
+        }
+        y.set(x.subarray(middle + width - lag), middle + width);
+        return out;
+    }
+    // The ADC and sound card have independent clocks. Keep a short reserve
+    // for bursts of JPEG work. Correct sustained drift at playback only.
+    function scheduleAudio(context, source, next)
+    {
+        const now = context.currentTime;
+        if (next < now + 0.005)
+        {
+            next = now + (next ? recoveryLead(context) : 0.30);
+        }
+        const lead = next - now;
+        const error = lead < 0.26 ? lead - 0.26 : lead > 0.38 ? lead - 0.38 : 0;
+        source.playbackRate.value = 1 + Math.max(-0.015, Math.min(0.015, error * 0.15));
+        source.start(next);
+        return next + source.buffer.duration / source.playbackRate.value;
+    }
+
+    function streamInfo(rate, count)
+    {
+        const out = document.getElementById("streamFormat");
+        const format = count === 320 ? "16-bit PCM" : count === 640 ? "8-bit PCM" : "ADPCM";
+        const title = rate ? rate / 1000 + " kHz " + format : "";
+        if (out && out.textContent !== title)
+        {
+            out.textContent = title;
+        }
+    }
+
+    function decode(bytes)
+    {
+        const mode = bytes[3] >> 6;
+        if (mode)
+        {
+            if (mode > 2 || ![8,11,16,22,24,32,44,48].includes(bytes[3] & 63))
+            {
+                return null;
+            }
+            const samples = new Float32Array(640 / mode);
+            let n = 0;
+            for (let start = 0; start < 656; start += 164)
+            {
+                if (bytes[start+3] !== bytes[3])
+                {
+                    return null;
+                }
+                for (let i = start + 4; i < start + 164; i += mode)
+                {
+                    samples[n++] = mode === 1 ? (bytes[i] - 128) / 128 :
+                        ((bytes[i] | bytes[i+1] << 8) << 16 >> 16) / 32768;
+                }
+            }
+            return samples;
+        }
+        const pcm = new Float32Array(1280);
+        let out = 0;
+        for (let block = 0; block < 656; block += 164)
+        {
+            // The camera stores the state BEFORE encoding each 320-sample block.
+            let predictor = (bytes[block] | bytes[block + 1] << 8) << 16 >> 16;
+            let index = bytes[block + 2];
+            if (index > 88 || ![0,11,16,22,24,32,44,48].includes(bytes[3]) ||
+                bytes[block + 3] !== bytes[3])
+            {
+                return null;
+            }
+            for (let i = 0; i < 320; ++i)
+            {
+                const nibble = (bytes[block + 4 + (i >> 1)] >> ((i & 1) * 4)) & 15;
+                const step = steps[index];
+                let delta = step >> 3;
+                if (nibble & 1)
+                {
+                    delta += step >> 2;
+                }
+                if (nibble & 2)
+                {
+                    delta += step >> 1;
+                }
+                if (nibble & 4)
+                {
+                    delta += step;
+                }
+                predictor += (nibble & 8) ? -delta : delta;
+                predictor = Math.max(-32768, Math.min(32767, predictor));
+                index = Math.max(0, Math.min(88, index + change[nibble & 7]));
+                pcm[out++] = predictor / 32768;
+            }
+        }
+        return pcm;
+    }
+
+// Camera MO_V uses continuous state and high-nibble-first samples, unlike ASF.
+class CameraEncoder
+{
+    constructor()
+    {
+        this.index = 0;
+        this.predictor = 0;
+        this.steps = new Int16Array([
+            7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,
+            66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,
+            371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,
+            1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,
+            6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,
+            20350,22385,24623,27086,29794,32767
+        ]);
+        this.change = [-1,-1,-1,-1,2,4,6,8];
+    }
+
+    encode(samples)
+    {
+        if (!(samples instanceof Int16Array) || samples.length !== 320)
+        {
+            throw new Error("Expected 40 ms of mono PCM at 8 kHz");
+        }
+        const output = new Uint8Array(160);
+        for (let i = 0; i < samples.length; i++)
+        {
+            const step = this.steps[this.index];
+            const diff = samples[i] - this.predictor;
+            const level = Math.min(7, Math.floor(Math.abs(diff) * 4 / step));
+            const delta = (step >> 3) + ((step * level) >> 2);
+            const estimate = this.predictor + (diff < 0 ? -delta : delta);
+            this.predictor = Math.max(-32768, Math.min(32767, estimate));
+            this.index = Math.max(0, Math.min(88, this.index + this.change[level]));
+            const code = level | (diff < 0 ? 8 : 0);
+            output[i >> 1] |= code << ((i & 1) ? 0 : 4);
+        }
+        return output;
+    }
+}
+
+(function ()
+{
+"use strict";
+
+const el = id => document.getElementById(id);
+const status = text => el("status").textContent = text;
+const audioButton = el("audio_href"), talkButton = el("talk_href");
+let ws, connected, mic, audio, next, url, pulse, timeout, back;
+let chunks = [], video = true, lastFrame = 0;
+let requested;
+const controls = document.querySelectorAll("nav button");
+
+function bindDirections(root, enabled, orientation, move, stop, renew)
+{
+let held, limit, repeat;
+function direction(node)
+{
+const v = Number(node.dataset.move), flip = orientation() & 3;
+// Stock flip bit 0 reverses tilt, bit 1 mirrors pan.
+return v >= 90 ? 90 + ((v - 90) ^ ((flip & 1) * 2 + (flip >> 1))) :
+v ^ (v < 4 ? (flip & 1) * 2 : flip & 2);
+}
+
+function release(event)
+{
+if (!held || (event && event.pointerId !== held.id))
+{
+return;
+}
+held.node.classList.remove("moving");
+held = null;
+clearTimeout(limit);
+clearInterval(repeat);
+stop();
+}
+
+for (const node of root.querySelectorAll("[data-move]"))
+{
+node.style.touchAction = "none";
+node.style.userSelect = "none";
+node.draggable = false;
+node.oncontextmenu = () => false;
+node.onpointerdown = event =>
+{
+if (event.button !== 0 || !event.isPrimary || held || !enabled())
+{
+return;
+}
+event.preventDefault();
+node.setPointerCapture(event.pointerId);
+const code = direction(node);
+held = {node, id:event.pointerId};
+node.classList.add("moving");
+move(code);
+if (renew)
+{
+repeat = setInterval(() => renew(code), 300);
+}
+limit = setTimeout(release, 9500);
+};
+node.onpointerup = node.onpointercancel = node.onlostpointercapture = release;
+node.onclick = event =>
+{
+if (!event.detail && !held && enabled())
+{
+move(direction(node));
+stop();
+}
+};
+}
+window.addEventListener("blur", () => release());
+window.addEventListener("pagehide", () => release());
+document.addEventListener("visibilitychange", () =>
+{
+if (document.hidden)
+{
+release();
+}
+});
+return () => release();
+}
+
+const selector = el("resolution_sel");
+const pictureElement = el("picture");
+const snap = el("snap");
+const home = "http://" + location.hostname + "/main.htm";
+el("home").href = home;
+el("full").href = home + "#listen";
+
+let flipMode = 0, resetting = false;
+for (const link of document.querySelectorAll("[data-section]"))
+{
+link.href = home + "#listen-" + link.dataset.section;
+link.rel = "noreferrer";
+link.title = "Open settings over HTTP";
+link.onclick = () => confirm("End this call and open settings over unencrypted HTTP?");
+}
+function control(op, value)
+{
+if (connected)
+{
+hint("");
+send(Uint8Array.of(op, value));
+}
+}
+const ptz = value => control(8, value);
+const releasePad = bindDirections(el("pad"), () => connected, () => flipMode,
+ptz, () => ptz(1), value => control(10, value));
+for (const button of document.querySelectorAll("[data-command]"))
+{
+button.onclick = () => ptz(Number(button.dataset.command));
+}
+for (let i = 1; i <= 15; ++i)
+{
+el("pos").add(new Option(i, i));
+}
+el("savePos").onclick = () =>
+{
+if (confirm("Save this position as preset " + el("pos").value + "?"))
+{
+ptz(28 + 2 * el("pos").value);
+}
+};
+el("goPos").onclick = () => ptz(29 + 2 * el("pos").value);
+el("light").onchange = () => control(13, Number(el("light").value));
+for (const button of document.querySelectorAll("[data-step]"))
+{
+button.onclick = () =>
+{
+const step = Number(button.dataset.step);
+const bright = Math.abs(step) === 1;
+const current = Number(el(bright ? "brightness" : "contrast").value);
+if (!Number.isFinite(current))
+{
+control(9, 0);
+return;
+}
+const v = Math.max(0, Math.min(bright ? 15 : 6, current + Math.sign(step)));
+control(bright ? 11 : 12, bright ? v * 16 : v);
+};
+}
+el("reset").onclick = () =>
+{
+resetting = true;
+control(11, 96);
+};
+el("play").onclick = () => el("video").onclick();
+let received = "", wanted = "", confirmed = false, settingTimeout, unlock;
+function hint(text)
+{
+el("hint").textContent = text;
+}
+
+function enableSelector()
+{
+selector.disabled = !connected || !video || !!wanted || !!unlock;
+el("panel").disabled = el("leave").disabled = !connected;
+el("record").disabled = true;
+el("play").disabled = !connected || video;
+el("video").disabled = !connected || !video;
+}
+
+function resetPanel()
+{
+clearTimeout(levelTimer);
+pendingLevel = -1;
+levelBox.disabled = true;
+levelText.textContent = "--";
+levelNote.textContent = "";
+releasePad();
+resetting = false;
+flipMode = 0;
+el("brightness").value = el("contrast").value = "–";
+el("light").value = "";
+clearTimeout(unlock);
+clearTimeout(settingTimeout);
+unlock = 0;
+received = wanted = "";
+selector.value = "";
+el("dimensions").textContent = "";
+el("size").textContent = "";
+snap.removeAttribute("href");
+snap.setAttribute("aria-disabled", "true");
+hint("");
+enableSelector();
+}
+
+function settingDone(reason)
+{
+clearTimeout(settingTimeout);
+wanted = "";
+selector.value = received;
+hint(reason);
+enableSelector();
+}
+
+selector.onchange = () =>
+{
+if (!connected || !video || wanted || !["2", "8", "32"].includes(selector.value) ||
+selector.value === received)
+{
+return;
+}
+wanted = selector.value;
+confirmed = false;
+hint("Changing resolution…");
+unlock = setTimeout(() =>
+{
+unlock = 0;
+enableSelector();
+}, 2200);
+enableSelector();
+send(Uint8Array.of(7, Number(wanted)));
+settingTimeout = setTimeout(() => settingDone("Change unconfirmed. Check the picture size."), 13000);
+};
+
+function settingReply(p)
+{
+if (p[0] === 15 && p.length === 3)
+{
+showLevel(p[1], p[2] === 1);
+return true;
+}
+if (p[0] === 14 && p.length === 2)
+{
+control(15, 0);
+return true;
+}
+if (p[0] === 6 && p[1] === 7 && pendingLevel >= 0)
+{
+clearTimeout(levelTimer);
+levelBox.disabled = false;
+levelNote.textContent = "Gain unconfirmed";
+pendingLevel = -1;
+control(15, 0);
+return true;
+}
+if (p[0] === 6 && p[1] === 7)
+{
+resetting = false;
+hint("Control unavailable. Check camera permissions or try again.");
+return true;
+}
+if (p[0] === 9 && p.length === 5)
+{
+el("brightness").value = p[1] <= 240 ? Math.round(p[1] / 16) : "–";
+el("contrast").value = p[2] <= 6 ? p[2] : "–";
+el("light").value = p[3] <= 2 ? p[3] : "";
+flipMode = p[4] <= 3 ? p[4] : 0;
+control(15, 0);
+return true;
+}
+if (p[0] === 11)
+{
+el("brightness").value = p[1] / 16;
+if (resetting)
+{
+resetting = false;
+control(12, 4);
+}
+return true;
+}
+if (p[0] === 12)
+{
+el("contrast").value = p[1];
+return true;
+}
+if (p[0] === 8 || p[0] === 13)
+{
+return true;
+}
+if (p[0] === 7 && p.length === 2)
+{
+chunks = [];
+lastFrame = 0;
+confirmed = String(p[1]) === wanted;
+return true;
+}
+if (p[0] === 6 && p[1] === 6)
+{
+settingDone("Setting unavailable. Check your camera permissions.");
+return true;
+}
+return false;
+}
+
+pictureElement.onload = () =>
+{
+if (!connected || !url || pictureElement.src !== url)
+{
+return;
+}
+const w = pictureElement.naturalWidth, h = pictureElement.naturalHeight;
+received = ({"160x120":"2", "320x240":"8", "640x480":"32"})[w + "x" + h] || "";
+el("dimensions").textContent = w + " × " + h;
+snap.href = url;
+snap.setAttribute("aria-disabled", "false");
+if (!wanted)
+{
+selector.value = received;
+}
+else if (confirmed && wanted === received)
+{
+settingDone("");
+}
+enableSelector();
+};
+
+
+const levelBox = document.getElementById("micLevel");
+const levelText = document.getElementById("micValue");
+const levelNote = document.getElementById("micNotice");
+let pendingLevel = -1, levelTimer;
+function showLevel(value, soft)
+{
+clearTimeout(levelTimer);
+levelBox.disabled = !(value >= 0 && value <= 100);
+if (!levelBox.disabled)
+{
+levelBox.value = value;
+}
+levelText.textContent = levelBox.disabled ? "--" : value + "%";
+levelNote.textContent = levelBox.disabled ? "Gain unavailable" :
+pendingLevel >= 0 && value !== pendingLevel ? "Not applied. Check permissions." :
+(soft ? "Digital" : "") + (pendingLevel >= 0 ? " Until restart" : "");
+pendingLevel = -1;
+}
+levelBox.oninput = () =>
+{
+levelText.textContent = levelBox.value + "%";
+};
+levelBox.onchange = () =>
+{
+pendingLevel = Number(levelBox.value);
+levelBox.disabled = true;
+levelNote.textContent = "Applying...";
+levelTimer = setTimeout(() => showLevel(-1), 5000);
+changeLevel(pendingLevel);
+};
+
+function changeLevel(value)
+{
+control(14, value);
+}
+
+function send(bytes)
+{
+if (ws?.readyState === WebSocket.OPEN)
+{
+ws.send(bytes);
+}
+}
+
+function update()
+{
+audioButton.setAttribute("aria-pressed", String(!!audio));
+talkButton.setAttribute("aria-pressed", String(!!mic));
+talkButton.textContent = mic ? (mic.live ? "Stop talk" : "Cancel") : "Talk";
+enableSelector();
+if (connected)
+{
+send(Uint8Array.of(2, Number(video) | (audio ? 2 : 0) | (mic?.ready ? 4 : 0)));
+status(mic ? (mic.live ? (audio ? "Talking and listening" : "Talking") :
+"Opening microphone and speaker…") : (audio ? "Listening" : "Connected"));
+}
+}
+
+function stopMic()
+{
+const old = mic;
+mic = null;
+if (old)
+{
+clearTimeout(old.timer);
+old.stream?.getTracks().forEach(t => t.stop());
+old.src?.disconnect();
+old.node?.disconnect();
+old.ctx?.close().catch(() => {});
+}
+}
+
+function mute()
+{
+const old = audio;
+audio = null;
+streamInfo(0);
+old?.close().catch(() => {});
+}
+
+function leave(message)
+{
+clearInterval(pulse);
+clearTimeout(timeout);
+back = requested = null;
+connected = false;
+resetPanel();
+stopMic();
+mute();
+ws?.close();
+ws = null;
+video = true;
+el("login").hidden = false;
+el("enter").disabled = false;
+el("secret").value = "";
+controls.forEach(b => b.disabled = true);
+el("picture").hidden = true;
+el("picture").removeAttribute("src");
+if (url)
+{
+URL.revokeObjectURL(url);
+url = null;
+}
+lastFrame = 0;
+el("rate").textContent = "";
+chunks = [];
+update();
+status(message);
+}
+
+function play(bytes)
+{
+const samples = decode(bytes);
+if (!samples || !audio || audio.state !== "running")
+{
+return;
+}
+const now = audio.currentTime;
+if (next > now + 1.0)
+{
+return;
+}
+const buffer = audio.createBuffer(1, samples.length, ({11:11025,16:16000,22:22050,24:24000,32:32000,44:44100,48:48000})[bytes[3] & 63] || 8000);
+streamInfo(buffer.sampleRate, samples.length);
+protectAudio(audio, samples, buffer.sampleRate, next);
+buffer.getChannelData(0).set(samples);
+const source = audio.createBufferSource();
+source.buffer = monitorBuffer(audio, buffer, next);
+source.connect(audio.destination);
+next = scheduleAudio(audio, source, next);
+}
+
+function picture(p)
+{
+if (!video || p.length > 1025)
+{
+return;
+}
+if (chunks.length >= 96)
+{
+leave("Invalid picture size.");
+return;
+}
+chunks.push(p.subarray(1));
+if (p[0] === 4)
+{
+if (url)
+{
+URL.revokeObjectURL(url);
+}
+const jpeg = new Blob(chunks, {type:"image/jpeg"});
+el("size").textContent = (jpeg.size / 1024).toFixed(1) + " KiB per frame";
+url = URL.createObjectURL(jpeg);
+chunks = [];
+el("picture").src = url;
+el("picture").hidden = false;
+const now = performance.now();
+if (lastFrame && now > lastFrame)
+{
+el("rate").textContent = (1000 / (now - lastFrame)).toFixed(1) + " fps";
+}
+lastFrame = now;
+}
+}
+
+function receive(p)
+{
+if (connected && settingReply(p))
+{
+return;
+}
+if (p[0] === 1 && !connected)
+{
+connected = true;
+enableSelector();
+send(Uint8Array.of(9, 0));
+clearTimeout(timeout);
+el("login").hidden = true;
+controls.forEach(b => b.disabled = false);
+pulse = setInterval(() => send(Uint8Array.of(5)), 1500);
+status("Connected");
+if (requested && !document.hidden)
+{
+startTalk(requested === "both");
+}
+requested = null;
+}
+else if (p[0] === 6)
+{
+if (!connected)
+{
+leave("Login or camera snapshot failed.");
+return;
+}
+if (p[1] === 4)
+{
+mute();
+}
+else if (p[1] === 2 || p[1] === 3)
+{
+stopMic();
+}
+else
+{
+status("Picture unavailable. Retrying…");
+return;
+}
+update();
+status(p[1] === 2 ? "Camera speaker busy." :
+(p[1] === 3 ? "Speaker stream interrupted." : "Camera audio unavailable."));
+}
+else if (connected && p[0] === 2 && p.length === 657)
+{
+play(p.subarray(1));
+}
+else if (connected && (p[0] === 3 || p[0] === 4))
+{
+picture(p);
+}
+else if (p[0] === 5 && (p[1] & 4) && mic?.ready)
+{
+mic.accepted = true;
+}
+}
+
+function connect(ticket)
+{
+const user = el("user").value, password = el("secret").value;
+if (!ticket && (!/^[ -9;-~]{1,12}$/.test(user) || !/^[ -~]{0,12}$/.test(password)))
+{
+status("Use up to 12 printable ASCII characters. Omit colons from the username.");
+return;
+}
+if (!window.isSecureContext || location.protocol !== "https:")
+{
+status("Open the trusted HTTPS camera page.");
+return;
+}
+el("secret").value = "";
+el("enter").disabled = true;
+status("Connecting to the camera…");
+const socket = ws = new WebSocket("wss://" + location.host + "/call");
+socket.binaryType = "arraybuffer";
+socket.onopen = () =>
+{
+socket.onopen = null;
+if (socket === ws)
+{
+const login = ticket || new TextEncoder().encode("\x01" + user + ":" + password);
+send(login);
+login.fill(0);
+}
+};
+socket.onmessage = e =>
+{
+if (socket === ws)
+{
+receive(new Uint8Array(e.data));
+}
+};
+socket.onclose = () =>
+{
+if (socket === ws)
+{
+leave("Camera disconnected. Sign in again.");
+}
+};
+timeout = setTimeout(() => leave("Camera sign-in timed out."), 18000);
+}
+
+el("login").onsubmit = event =>
+{
+event.preventDefault();
+connect();
+};
+if (/^#(join|talk|both)-[a-f0-9]{32}(~[a-f0-9]{52})?$/.test(location.hash))
+{
+if (!location.hash.startsWith("#join-"))
+{
+requested = location.hash.slice(1, 5);
+}
+const key = location.hash.slice(6, 38).match(/../g);
+back = location.hash.slice(38);
+document.addEventListener("click", event =>
+{
+const a = event.target.closest("a[href]");
+if (back && connected && !event.defaultPrevented && a &&
+a.origin === "http://" + location.hostname)
+{
+event.preventDefault();
+location.replace(a.href + (a.hash ? "" : "#") + back);
+}
+});
+history.replaceState(null, "", "/");
+el("login").hidden = true;
+connect(Uint8Array.of(17, ...key.map(v => parseInt(v, 16))));
+}
+
+audioButton.onclick = async () =>
+{
+if (audio)
+{
+mute();
+update();
+return;
+}
+let ctx;
+try
+{
+ctx = audio = new AudioContext();
+next = 0;
+await ctx.resume();
+if (audio === ctx)
+{
+update();
+}
+}
+catch
+{
+if (audio === ctx)
+{
+mute();
+update();
+status("Browser playback unavailable.");
+}
+}
+};
+
+talkButton.onclick = () => startTalk(false);
+async function startTalk(listen)
+{
+if (mic)
+{
+stopMic();
+update();
+return;
+}
+const m = mic = {encoder:new CameraEncoder(), lead:8};
+update();
+function fail(reason)
+{
+if (m === mic)
+{
+stopMic();
+update();
+status(reason);
+}
+}
+function watch()
+{
+clearTimeout(m.timer);
+m.timer = setTimeout(() => fail("Microphone or speaker timed out."), 2500);
+}
+try
+{
+const stream = await navigator.mediaDevices.getUserMedia(
+{
+video:false,
+audio:{channelCount:1, echoCancellation:true, noiseSuppression:true}
+});
+if (mic !== m)
+{
+stream.getTracks().forEach(t => t.stop());
+return;
+}
+m.stream = stream;
+// Start Web Audio after permission, while the microphone is active.
+m.ctx = new AudioContext();
+m.timer = setTimeout(() => fail("Tap Talk to start the microphone."), 2500);
+await m.ctx.resume();
+clearTimeout(m.timer);
+if (mic !== m)
+{
+return;
+}
+if (listen && !audio)
+{
+audioButton.click();
+}
+stream.getTracks()[0].onended = () => fail("Microphone disconnected.");
+const src = URL.createObjectURL(new Blob([el("captureSource").textContent],
+{type:"text/javascript"}));
+try
+{
+await m.ctx.audioWorklet.addModule(src);
+}
+finally
+{
+URL.revokeObjectURL(src);
+}
+if (mic !== m)
+{
+return;
+}
+m.node = new AudioWorkletNode(m.ctx, "capture");
+m.src = m.ctx.createMediaStreamSource(stream);
+m.node.port.onmessage = event =>
+{
+if (mic !== m || !m.accepted)
+{
+return;
+}
+if (!ws || ws.bufferedAmount > 1000)
+{
+fail("Audio delayed. Try Talk again.");
+return;
+}
+watch();
+const pcm = event.data[0];
+if (m.lead)
+{
+pcm.fill(0);
+--m.lead;
+}
+else if (!m.live)
+{
+for (let i = 0; i < 240; ++i)
+{
+pcm[i] = Math.round(pcm[i] * i / 240);
+}
+m.live = true;
+update();
+}
+const frame = new Uint8Array(161);
+frame[0] = 3;
+frame.set(m.encoder.encode(pcm), 1);
+send(frame);
+};
+m.src.connect(m.node).connect(m.ctx.destination);
+m.ready = true;
+watch();
+update();
+}
+catch (error)
+{
+fail(error.name === "NotAllowedError" ? "Allow microphone access and tap Talk." :
+"Microphone unavailable. Check the input device.");
+}
+}
+
+el("video").onclick = () =>
+{
+video = !video;
+enableSelector();
+chunks = [];
+el("rate").textContent = video ? "" : "Paused";
+lastFrame = 0;
+update();
+};
+el("leave").onclick = () => leave("Signed out.");
+window.addEventListener("pagehide", () => leave("Signed out."));
+document.addEventListener("visibilitychange", () =>
+{
+if (document.hidden && ws)
+{
+requested = null;
+stopMic();
+mute();
+update();
+}
+});
+})();
+</script>
+</html>

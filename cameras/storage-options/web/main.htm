@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="origin">
+<link rel="icon" href="data:,">
+<title>Storage Options camera | Sign in</title>
+<style>
+*
+{
+    box-sizing:border-box;
+}
+body
+{
+    margin:0;
+    background:#e9eeee;
+    color:#172728;
+    font:14px Arial,sans-serif;
+    --accent:#20665c;
+    --line:#89ae9e;
+    --panel:#f5f8f7;
+}
+body.cnm
+{
+    background:#d8d8d8;
+    --accent:#315d86;
+    --line:#6699cc;
+    --panel:#eff1f3;
+}
+[hidden]
+{
+    display:none!important;
+}
+main
+{
+    min-height:100vh;
+    min-height:100dvh;
+    padding:16px;
+    display:grid;
+    place-items:center;
+}
+section
+{
+    width:min(100%,773px);
+    background:var(--panel);
+    border:1px solid var(--line);
+    box-shadow:0 5px 18px #142a3414;
+}
+.cnm section
+{
+    max-width:602px;
+}
+header
+{
+    background:white;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#111;
+    gap:10px;
+    font-size:clamp(12px,2.55vw,16px);
+    line-height:1.2;
+}
+img
+{
+    max-width:100%;
+}
+.cnm img
+{
+    width:min(30%,144px);
+    margin:7px 0;
+}
+form
+{
+    width:min(300px,90%);
+    margin:26px auto 22px;
+}
+h1
+{
+    font-size:19px;
+    text-align:center;
+    margin:0 0 20px;
+}
+label
+{
+    display:block;
+    margin:14px 0;
+}
+input,button
+{
+    font:inherit;
+    padding:9px;
+    border:1px solid #92a4ad;
+    border-radius:3px;
+}
+input,form button
+{
+    width:100%;
+    margin-top:5px;
+}
+input:focus
+{
+    outline:2px solid var(--accent);
+}
+button
+{
+    border-color:var(--accent);
+    background:var(--accent);
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+button:hover
+{
+    filter:brightness(1.12);
+}
+button:disabled
+{
+    opacity:.7;
+}
+p
+{
+    color:#4b595f;
+    font-size:12px;
+    text-align:center;
+    line-height:1.45;
+    margin:14px 0 0;
+}
+#problem
+{
+    color:#962319;
+}
+#problem:empty
+{
+    display:none;
+}
+nav
+{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:16px;
+    height:32px;
+    background:var(--panel);
+    border-bottom:1px solid var(--line);
+}
+nav button
+{
+    color:var(--accent);
+    background:transparent;
+    padding:4px;
+    border:0;
+    font-size:13px;
+}
+nav button:hover
+{
+    text-decoration:underline;
+}
+iframe
+{
+    display:block;
+    border:0;
+    width:100%;
+    height:calc(100vh - 32px);
+    height:calc(100dvh - 32px);
+}
+@media(max-width:520px)
+{
+    header
+    {
+        padding:5px;
+        gap:5px;
+    }
+    .cnm header
+    {
+        font-size:clamp(10px,3vw,13px);
+    }
+    .cnm img
+    {
+        width:28%;
+    }
+}
+</style>
+</head>
+<body class="storage">
+<main id="gate">
+    <section>
+        <header><img src="data:image/gif;base64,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" alt="Legacy IP Camera Revival Project - Unofficial Web UI for Storage Options IP Cameras"></header>
+        <form id="signIn" method="post">
+            <h1>Camera sign in</h1>
+            <label>Username<input id="account" required maxlength="12" autocomplete="username" autocapitalize="none" spellcheck="false" autofocus></label>
+            <label>Password<input id="passcode" type="password" maxlength="12" autocomplete="current-password"></label>
+            <button id="enterCamera">Sign in</button>
+            <p id="problem" role="alert"></p>
+            <p>HTTP sends your login unencrypted.<br>Use only on a trusted local network.</p>
+        </form>
+    </section>
+</main>
+<nav id="sessionBar" hidden>
+    <button id="choose">Viewing modes</button>
+    <button id="signOut">Sign out</button>
+</nav>
+<iframe id="viewer" title="Camera" allow="microphone 'self'" hidden></iframe>
+<script src="public.js"></script>
+<script id="cameraSession">
+var client_major = 0, client_minor = 3, browser = 1;
+(function ()
+{
+    "use strict";
+    const el = id => document.getElementById(id);
+    const cnm = document.body.classList.contains("cnm");
+    const frame = el(cnm ? "cnm" : "viewer");
+    const pages = new Map([
+        ["#view", "serverpush.htm"], ["#mobile", "mobile.html"],
+        ["#network", "aNetwork.htm"], ["#alarm", "aAlarm.htm"],
+        ["#advanced", "advanced.htm"], ["#maintain", "aMaintain.htm"]
+    ]);
+    const secure = "https://" + location.hostname + ":8443/";
+    const form = el("signIn"), account = el("account"), pass = el("passcode");
+    const error = el("problem"), submit = el("enterCamera");
+    let login;
+    const resume = "cameraReturn";
+    const socketURL = Object.getOwnPropertyDescriptor(WebSocket.prototype, "url")?.get;
+    const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+    const bytes = text => Uint8Array.from(text.match(/../g), v => parseInt(v, 16));
+
+    // HTTP and HTTPS have separate storage. Split a padded login into two
+    // one-use shares. The HTTP tab keeps only fresh independent random bytes.
+    // The other share travels in the fragment, outside both HTTP requests.
+    function splitLogin()
+    {
+        const pad = crypto.getRandomValues(new Uint8Array(26));
+        try
+        {
+            sessionStorage.setItem(resume, hex(pad));
+            for (let i = 0; i < login.length; ++i)
+            {
+                pad[i] ^= login[i];
+            }
+            return "~" + hex(pad);
+        }
+        catch
+        {
+            return "";
+        }
+        finally
+        {
+            pad.fill(0);
+        }
+    }
+
+    function resumeLogin()
+    {
+        const match = /~([0-9a-f]{52})$/.exec(location.hash);
+        if (!match)
+        {
+            return;
+        }
+        history.replaceState(null, "", location.pathname + location.hash.slice(0, -53));
+        try
+        {
+            const saved = sessionStorage.getItem(resume);
+            sessionStorage.removeItem(resume);
+            if (!/^[0-9a-f]{52}$/.test(saved))
+            {
+                return;
+            }
+            const pad = bytes(saved), share = bytes(match[1]);
+            const packet = pad.map((v, i) => v ^ share[i]);
+            const pair = new TextDecoder().decode(packet).replace(/\0+$/, "");
+            packet.fill(0);
+            pad.fill(0);
+            const sep = pair.indexOf(":");
+            if (pair.charCodeAt(0) === 1 && sep >= 2)
+            {
+                enter(pair.slice(1, sep), pair.slice(sep+1));
+            }
+        }
+        catch
+        {
+            clear();
+        }
+    }
+
+    function openPage(hash)
+    {
+        if (!login)
+        {
+            return;
+        }
+        const page = cnm ? pages.get(hash) : /^#listen(-[2345])?$/.test(hash) && "IPCameramon.htm";
+        history.replaceState(null, "", location.pathname + (page ? hash : ""));
+        frame.contentWindow.location.replace(page || "login.htm");
+    }
+
+    function script(src)
+    {
+        return new Promise((resolve, reject) =>
+        {
+            const tag = document.createElement("script");
+            tag.onload = resolve;
+            tag.onerror = reject;
+            tag.src = src;
+            document.head.appendChild(tag);
+        });
+    }
+
+    function verified(text, name)
+    {
+        const who = /\bvar\s+user\s*=\s*(['"])(.*?)\1\s*;/.exec(text);
+        return /\bvar\s+pri\s*=\s*\d+\s*;/.test(text) && (!who || who[2] === name);
+    }
+
+    function prime(name, secret)
+    {
+        // Use the browser's native Basic cache for the legacy CGI scripts and images.
+        return new Promise((resolve, reject) =>
+        {
+            const xhr = new XMLHttpRequest();
+            xhr.open("GET", "/check_user.cgi", true, name, secret);
+            xhr.timeout = 10000;
+            xhr.setRequestHeader("Cache-Control", "no-cache");
+            xhr.onload = () =>
+            {
+                if (xhr.status === 200 && verified(xhr.responseText, name))
+                {
+                    resolve();
+                }
+                else
+                {
+                    reject();
+                }
+            };
+            xhr.onerror = xhr.ontimeout = reject;
+            xhr.send();
+        });
+    }
+
+    function clear()
+    {
+        login?.fill(0);
+        login = null;
+        pass.value = "";
+    }
+
+    function signOut()
+    {
+        clear();
+        try
+        {
+            sessionStorage.removeItem(resume);
+        }
+        catch
+        {
+            // Storage is optional.
+        }
+        frame.remove();
+        history.replaceState(null, "", location.pathname);
+        location.reload();
+    }
+
+    function toSecure(action = "join")
+    {
+        if (!login)
+        {
+            return;
+        }
+        // Send the login only in the TLS request body. A single-use random value
+        // binds the following WSS connection to this navigation.
+        const nonce = hex(crypto.getRandomValues(new Uint8Array(16)));
+        const post = document.createElement("form"), input = document.createElement("input");
+        post.action = secure + "#" + action + "-" + nonce + splitLogin();
+        post.method = "post";
+        post.enctype = "text/plain";
+        input.type = "hidden";
+        input.name = "join";
+        input.value = nonce + hex(login);
+        post.appendChild(input);
+        document.body.appendChild(post);
+        post.submit();
+        input.value = "";
+        post.remove();
+    }
+
+    function activeViewer(child)
+    {
+        return login && child === frame.contentWindow &&
+            /^\/(serverpush|monitor|IPCameramon)\.htm$/.test(child.location.pathname);
+    }
+    // Only the user's Talk action may request capture after the HTTPS login.
+    window.cameraSecureTalk = (child, event, listen) =>
+    {
+        if (!activeViewer(child) || !event.isTrusted || document.hidden)
+        {
+            return false;
+        }
+        toSecure(listen ? "both" : "talk");
+        return true;
+    };
+    // Send only to the camera speaker socket. Never return a credential to a child.
+    window.cameraSpeaker = (child, socket) =>
+    {
+        if (!activeViewer(child) ||
+            (socketURL ? socketURL.call(socket) : socket.url) !== "ws://" + location.hostname + ":8081/call")
+        {
+            throw Error("No active camera session");
+        }
+        WebSocket.prototype.send.call(socket, login);
+    };
+    window.cameraModes = () => openPage("");
+    window.cameraLanguage = async code =>
+    {
+        if (login && /^[a-z_]{2,20}$/.test(code))
+        {
+            window.language = code;
+            await script("/" + code + "/string.js");
+            openPage("");
+        }
+    };
+    frame.addEventListener("load", () =>
+    {
+        frame.contentDocument?.addEventListener("click", event =>
+        {
+            const link = event.target.closest("a[href]");
+            if (!login || !link)
+            {
+                return;
+            }
+            if (link.href === secure)
+            {
+                event.preventDefault();
+                toSecure();
+            }
+            else if (link.origin === location.origin && /^\/(index\.htm|main\.htm)?$/.test(link.pathname))
+            {
+                event.preventDefault();
+                openPage(link.hash);
+            }
+        }, true);
+    });
+    el("choose").onclick = window.cameraModes;
+    el("signOut").onclick = signOut;
+    window.addEventListener("pagehide", clear);
+    window.addEventListener("pageshow", event =>
+    {
+        if (event.persisted && !login)
+        {
+            location.reload();
+        }
+    });
+    window.addEventListener("hashchange", () => openPage(location.hash));
+    form.onsubmit = event =>
+    {
+        event.preventDefault();
+        enter(account.value, pass.value);
+    };
+    async function enter(name, secret)
+    {
+        if (submit.disabled)
+        {
+            return;
+        }
+        if (!/^[ -9;-~]{1,12}$/.test(name) || !/^[ -~]{0,12}$/.test(secret))
+        {
+            error.textContent = "Use printable ASCII and omit colons from the username.";
+            return;
+        }
+        submit.disabled = true;
+        error.textContent = "";
+        const timeout = new AbortController();
+        const timer = setTimeout(() => timeout.abort(), 10000);
+        try
+        {
+            const pair = name + ":" + secret;
+            const response = await fetch("/check_user.cgi",
+            {
+                credentials:"omit", cache:"no-store", redirect:"error", signal:timeout.signal,
+                headers:{Authorization:"Basic " + btoa(pair)}
+            });
+            if (!response.ok || !verified(await response.text(), name))
+            {
+                error.textContent = "Check your camera username and password.";
+                return;
+            }
+            await prime(name, secret);
+            await script("/check_user.cgi");
+            await script("/get_status.cgi");
+            if (window.user !== undefined && window.user !== name)
+            {
+                error.textContent = "Another camera account is cached. Close the browser or use a private window.";
+                return;
+            }
+            login = new TextEncoder().encode("\x01" + pair);
+            pass.value = account.value = "";
+            el("gate").hidden = true;
+            el("sessionBar").hidden = frame.hidden = false;
+            document.title = window.alias || "Camera";
+            openPage(location.hash);
+        }
+        catch
+        {
+            error.textContent = "Could not start a camera session. Check the connection and try again.";
+        }
+        finally
+        {
+            clearTimeout(timer);
+            submit.disabled = false;
+            if (!login)
+            {
+                pass.value = "";
+                pass.focus();
+            }
+        }
+    }
+    resumeLogin();
+})();
+
+</script>
+</body>
+</html>

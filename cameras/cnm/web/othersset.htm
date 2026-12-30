@@ -1,0 +1,316 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="style.css" type="text/css">
+<title></title>
+</head>
+<script src="get_misc.cgi"></script>
+<script>
+
+function GetSystemDiskLetter()
+{
+	return "C:\\";
+}
+function IsWindowsVistaSystem()
+{
+	var str = navigator.userAgent.split(";");
+	if(str[2] == " Windows NT 6.0")
+		return true;
+	else
+		return false;
+}
+
+function record_browse()
+{
+    var	re = ipcam.SetRecordPath();
+	var RecordPath=ipcam.GetRecordPath();
+	var str = GetSystemDiskLetter();
+	
+	while(str == RecordPath && IsWindowsVistaSystem())
+	{
+		window.alert(top.str_RECPathfailC);
+		re = ipcam.SetRecordPath();
+		RecordPath=ipcam.GetRecordPath();
+	}
+	
+	if(re == 0)
+	{
+		RecordPath=ipcam.GetRecordPath();
+		record_input.value=RecordPath;
+		alert(top.str_RECPathSuccess);
+	}
+	if(re==-7)
+	{
+		if(IsWindowsVistaSystem())
+		{
+		    alert(top.str_SetTrustedSites); 
+		}
+		else
+		{
+			alert(top.str_RECPathFail);
+		}
+	}
+}
+
+function body_onload()
+{
+	var strtemp = '';
+	if (led_mode ==1) strtemp=top.str_led2;
+	else if (led_mode ==2) strtemp=top.str_led3;
+	
+	for(var i=0;i<ldd_sel.options.length;i++)
+	{
+         if(ldd_sel.options[i].text == strtemp)
+		 {
+             ldd_sel.options[i].selected = true;
+			 break;
+         }
+     }
+
+
+	if (ptz_disable_preset == 0) 
+		strtemp= top.str_center1;
+	else 
+		strtemp=top.str_center2; 
+
+	for(var l=0;l<othersset_sel.options.length;l++)
+	{
+         if(othersset_sel.options[l].text == strtemp)
+		 {
+             othersset_sel.options[l].selected = true;
+			 break;
+         }
+     }
+	//alert("ptz_patrol_h_rounds = " + ptz_patrol_h_rounds);
+	yutaihorn.value = ptz_patrol_h_rounds;
+	//alert("yutaihorn.value = " + yutaihorn.value);
+
+	yutaiver.value = ptz_patrol_v_rounds;
+
+	yutaihornrate.value = ptz_patrol_left_rate;
+
+	yutaiverrate.value = ptz_patrol_up_rate;
+
+	yutairate.value = ptz_patrol_rate;
+
+	record_input.value  = ipcam.GetRecordPath();
+
+    alarm_browse_path.value  = ipcam.GetAlarmRecordPath();
+}
+
+function set_othersset()
+{
+	var url='';
+	var led_mode_value = 0;
+	var center_value=0;
+	var strtemp = '';
+	strtemp = ldd_sel.options[ldd_sel.selectedIndex].text;
+	
+	
+	if (strtemp==top.str_led2) led_mode_value=1;
+	else led_mode_value=2;
+	//alert(led_mode_value);
+	strtemp=othersset_sel.options[othersset_sel.selectedIndex].text;
+
+	if (strtemp==top.str_center1) center_value=0;
+	else center_value=1;
+	//alert(center_value);
+	url='set_misc.cgi?next_url=othersset.htm&led_mode='+led_mode_value+'&ptz_disable_preset='+center_value;
+	url+='&ptz_patrol_h_rounds='+yutaihorn.value+'&ptz_patrol_v_rounds='+yutaiver.value;	
+	url+='&ptz_patrol_rate='+yutairate.value+'&ptz_patrol_up_rate='+yutaiverrate.value +
+	'&ptz_patrol_down_rate='+yutaiverrate.value+'&ptz_patrol_left_rate='+yutaihornrate.value+'&ptz_patrol_right_rate='+yutaihornrate.value;
+
+
+	location=url;
+}
+
+function ldd_change()
+{
+	///ldd_sel.options.selected = true;
+}
+function sel_change()
+{
+	///othersset_sel.options.selected = true;
+}
+function set_AlarmRecordPath()
+{
+	var re = ipcam.SetAlarmRecordPath();
+	/*if(re==0)
+	{
+		AlarmRecordPath=ipcam.GetAlarmRecordPath();
+		var str = GetSystemDiskLetter();
+		if(str == AlarmRecordPath && IsWindowsVistaSystem())
+		{
+			window.alert("Set The Alarm Path Fail,Cant't Set Windows System Root Directory As the Alarm Path!");
+		}else
+		{
+			AlarmRecordPath=ipcam.GetAlarmRecordPath();
+			alarm_browse_path.value=AlarmRecordPath;
+			alert("Set The Alarm Path Success");
+		}
+	}*/
+	AlarmRecordPath=ipcam.GetAlarmRecordPath();
+	var str = GetSystemDiskLetter();
+	while(str == AlarmRecordPath && IsWindowsVistaSystem())
+	{
+		window.alert(top.str_AlarmPathFailC/*"Set The Alarm Path Fail,Cant't Set Windows System Root Directory As the Alarm Path!"*/);
+		re = ipcam.SetAlarmRecordPath();
+		AlarmRecordPath=ipcam.GetAlarmRecordPath();
+	}
+	if(0 == re)
+	{
+		AlarmRecordPath=ipcam.GetAlarmRecordPath();
+		alarm_browse_path.value=AlarmRecordPath;
+		alert(top.str_AlarmPathSuccess/*"Set The Alarm Path Success"*/);
+	}
+	if(re==-7)
+	{
+		if(IsWindowsVistaSystem()) //vista
+		alert(top.str_SetTrustedSites/*"To record video,you must add your device's ip address to IE's trusted sites!"+"\n"+"the 'Trusted sites' path: IE browser->Tool->Internet Options->Security->Trusted sites->Sites->Add"*/); 
+		else
+		{
+			alert(top.str_AlarmPathFail/*"Set The Alarm Path Fail!"*/);
+		}
+	}
+}
+
+</script>
+<body onLoad="body_onload()" class="bkpadcol2">
+<table width="100%" height="100%" class="bkpadcol3">
+<tr>
+<td class="v1">
+	<table width="100%" class="v2 f14">
+	<tr ><td height="10" colspan="2" class="bkpadcol2"></td></tr>
+	<tr ><td height="3" colspan="2" bgcolor="#999999"></td></tr>
+	
+	<tr height="25" >
+	<td colspan="2" class="h2 bkpadcol2"><strong><script>document.write(top.str_othersset);</script></strong> &nbsp; <a href="ptz.htm" style="color:#0000a0;text-decoration:underline">Pan and tilt startup</a>
+	</td>
+	</tr>
+	<tr >
+	<td height="5" colspan="2" class="bkpadcol2">
+	</td>
+	</tr>		
+	<tr>
+	<td width="100%" colspan="2" height="100%">
+	<table width="100%"  height="100%" class="v2 f14" cellspacing="5">
+	<tr height="25"><td class="mid18">&nbsp;&nbsp;<script>document.write(top.str_ledmode);</script></td><td class="mid18">
+	&nbsp;&nbsp;<select id="ldd_sel" width="10" onChange="ldd_change()"><script>document.write(top.str_ldd_sel);</script></select></td></tr>			
+	<tr height="25"><td class="mid18"><strong><script>document.write(top.str_tableset);</script></strong></td><td class="mid18">&nbsp;</td></tr>				
+	<tr height="25"><td class="mid18" width="40%">&nbsp;&nbsp;<script>document.write(top.str_tableset_center);</script></td>
+	<td class="mid18">&nbsp;&nbsp;<select id="othersset_sel" width="10" onChange="sel_change()"><script>document.write(top.str_othersset_sel);</script></select></td></tr>
+
+	<tr height="25"><td class="mid18" width="40%">&nbsp;&nbsp;<script>document.write(top.str_tableset_horn);</script></td>
+	<td class="mid18">&nbsp;
+						<select id="yutaihorn">
+						<option value=0>0</option>
+						<option value=1>1</option>
+						<option value=2>2</option>
+						<option value=3>3</option>
+						<option value=4>4</option>
+						<option value=5>5</option>
+						<option value=6>6</option>
+						<option value=7>7</option>
+						<option value=8>8</option>
+						<option value=8>9</option>
+						<option value=10>10</option>
+						</select>
+	<script>document.write(top.str_tablese_remark);</script></td></tr>
+	<tr height="25"><td class="mid18" width="40%">&nbsp;&nbsp;<script>document.write(top.str_tableset_ver);</script></td>
+	<td class="mid18">&nbsp;
+						<select id="yutaiver">
+						<option value=0>0</option>
+						<option value=1>1</option>
+						<option value=2>2</option>
+						<option value=3>3</option>
+						<option value=4>4</option>
+						<option value=5>5</option>
+						<option value=6>6</option>
+						<option value=7>7</option>
+						<option value=8>8</option>
+						<option value=8>9</option>
+						<option value=10>10</option>
+						</select>
+	<script>document.write(top.str_tablese_remark);</script></td></tr>
+
+	<tr height="25"><td class="mid18" width="40%">&nbsp;&nbsp;<script>document.write(top.str_tableset_rate);</script></td>
+	<td class="mid18">&nbsp;
+		<select id="yutairate">
+		<option value=0>0</option>
+		<option value=1>1</option>
+		<option value=2>2</option>
+		<option value=3>3</option>
+		<option value=4>4</option>
+		<option value=5>5</option>
+		<option value=6>6</option>
+		<option value=7>7</option>
+		<option value=8>8</option>
+		<option value=8>9</option>
+		<option value=10>10</option>
+		</select>
+	</td></tr>	
+
+	<tr height="25"><td class="mid18" width="40%">&nbsp;&nbsp;<script>document.write(top.str_tableset_hornrate);</script></td>
+	<td class="mid18">&nbsp;
+		<select id="yutaihornrate">
+		<option value=0>0</option>
+		<option value=1>1</option>
+		<option value=2>2</option>
+		<option value=3>3</option>
+		<option value=4>4</option>
+		<option value=5>5</option>
+		<option value=6>6</option>
+		<option value=7>7</option>
+		<option value=8>8</option>
+		<option value=8>9</option>
+		<option value=10>10</option>
+		</select>
+		</td>
+		</tr>	
+
+
+	<tr height="25"><td class="mid18" width="40%">&nbsp;&nbsp;<script>document.write(top.str_tableset_verrate);</script></td>
+	<td class="mid18">&nbsp;
+		<select id="yutaiverrate">
+		<option value=0>0</option>
+		<option value=1>1</option>
+		<option value=2>2</option>
+		<option value=3>3</option>
+		<option value=4>4</option>
+		<option value=5>5</option>
+		<option value=6>6</option>
+		<option value=7>7</option>
+		<option value=8>8</option>
+		<option value=8>9</option>
+		<option value=10>10</option>
+		</select>
+	</td></tr>	
+
+	<tr height="25"><td class="mid18"><strong><script>document.write(top.str_recordset);</script></strong></td><td class="mid18">&nbsp;</td></tr>
+
+	<tr height="25"><td class="mid18"  width="40%">&nbsp;&nbsp;<script>document.write(top.str_recordpath);</script></td>
+	<td class="mid18">
+	&nbsp;<input id="record_input" type="text" readonly="readonly"  size="45" ><button id="record_btn" onClick="record_browse()">
+	<script>document.write(top.str_browsebtn);</script></button></td></tr>
+
+  <tr height="25"><td class="mid18"  width="40%">&nbsp;&nbsp;<script>document.write(top.str_alarm_record_path);</script></td>
+	<td class="mid18">
+	&nbsp;<input id="alarm_browse_path" type="text" readonly="readonly"  size="45" ><button id="record_btn" onClick="set_AlarmRecordPath()">
+	<script>document.write(top.str_browsebtn);</script></button></td></tr>
+
+	<tr height="25"><td class="h2" colspan="2"><button onClick="set_othersset()">
+
+	<script>document.write(top.str_set);</script></button>&nbsp;&nbsp;&nbsp;&nbsp;<button onClick="location.reload()">
+	<script>document.write(top.str_refresh);</script></button></td></tr>	
+	</table>
+	</td>
+	</tr>	
+	
+
+	</table>
+	</td></tr>
+</table>
+
+<OBJECT id="ipcam" codeBase="codebase/DVM_IPCam2.ocx#version=0,0,0,34" height="0" width="0" classid="clsid:A4150320-98EC-4DB6-9BFB-EBF4B6FBEB16"></OBJECT>
+</body>
+</html>

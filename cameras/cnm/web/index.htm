@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="origin">
+<link rel="icon" href="data:,">
+<title>CNM camera | Sign in</title>
+<style>
+*
+{
+    box-sizing:border-box;
+}
+body
+{
+    margin:0;
+    background:#e9eeee;
+    color:#172728;
+    font:14px Arial,sans-serif;
+    --accent:#20665c;
+    --line:#89ae9e;
+    --panel:#f5f8f7;
+}
+body.cnm
+{
+    background:#d8d8d8;
+    --accent:#315d86;
+    --line:#6699cc;
+    --panel:#eff1f3;
+}
+[hidden]
+{
+    display:none!important;
+}
+main
+{
+    min-height:100vh;
+    min-height:100dvh;
+    padding:16px;
+    display:grid;
+    place-items:center;
+}
+section
+{
+    width:min(100%,773px);
+    background:var(--panel);
+    border:1px solid var(--line);
+    box-shadow:0 5px 18px #142a3414;
+}
+.cnm section
+{
+    max-width:602px;
+}
+header
+{
+    background:white;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#111;
+    gap:10px;
+    font-size:clamp(12px,2.55vw,16px);
+    line-height:1.2;
+}
+img
+{
+    max-width:100%;
+}
+.cnm img
+{
+    width:min(30%,144px);
+    margin:7px 0;
+}
+form
+{
+    width:min(300px,90%);
+    margin:26px auto 22px;
+}
+h1
+{
+    font-size:19px;
+    text-align:center;
+    margin:0 0 20px;
+}
+label
+{
+    display:block;
+    margin:14px 0;
+}
+input,button
+{
+    font:inherit;
+    padding:9px;
+    border:1px solid #92a4ad;
+    border-radius:3px;
+}
+input,form button
+{
+    width:100%;
+    margin-top:5px;
+}
+input:focus
+{
+    outline:2px solid var(--accent);
+}
+button
+{
+    border-color:var(--accent);
+    background:var(--accent);
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+button:hover
+{
+    filter:brightness(1.12);
+}
+button:disabled
+{
+    opacity:.7;
+}
+p
+{
+    color:#4b595f;
+    font-size:12px;
+    text-align:center;
+    line-height:1.45;
+    margin:14px 0 0;
+}
+#problem
+{
+    color:#962319;
+}
+#problem:empty
+{
+    display:none;
+}
+nav
+{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:16px;
+    height:32px;
+    background:var(--panel);
+    border-bottom:1px solid var(--line);
+}
+nav button
+{
+    color:var(--accent);
+    background:transparent;
+    padding:4px;
+    border:0;
+    font-size:13px;
+}
+nav button:hover
+{
+    text-decoration:underline;
+}
+iframe
+{
+    display:block;
+    border:0;
+    width:100%;
+    height:calc(100vh - 32px);
+    height:calc(100dvh - 32px);
+}
+@media(max-width:520px)
+{
+    header
+    {
+        padding:5px;
+        gap:5px;
+    }
+    .cnm header
+    {
+        font-size:clamp(10px,3vw,13px);
+    }
+    .cnm img
+    {
+        width:28%;
+    }
+}
+</style>
+</head>
+<body class="cnm">
+<main id="gate">
+    <section>
+        <header><img src="data:image/gif;base64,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" alt="Cairnsys"><strong class="csBrand">Legacy IP Camera Revival Project<br>Unofficial Web UI for CNM IP Cameras</strong></header>
+        <form id="signIn" method="post">
+            <h1>Camera sign in</h1>
+            <label>Username<input id="account" required maxlength="12" autocomplete="username" autocapitalize="none" spellcheck="false" autofocus></label>
+            <label>Password<input id="passcode" type="password" maxlength="12" autocomplete="current-password"></label>
+            <button id="enterCamera">Sign in</button>
+            <p id="problem" role="alert"></p>
+            <p>HTTP sends your login unencrypted.<br>Use only on a trusted local network.</p>
+        </form>
+    </section>
+</main>
+<nav id="sessionBar" hidden>
+    <button id="choose">Viewing modes</button>
+    <button id="signOut">Sign out</button>
+</nav>
+<iframe id="cnm" title="Camera" allow="microphone 'self'" hidden></iframe>
+<script src="public.js"></script>
+<script>
+var reboot_seconds=0;
+var user, alias, pri;
+var language=getcookie('language');
+var s;
+var llwidth=window.screen.height;
+var llheight=window.screen.width;
+
+
+
+///if (language=='') language='english';  
+if(language=='')
+{   
+	if(navigator.appName=='Netscape' || navigator.appName=='Firefox')
+	{
+		s=navigator.language;
+	}
+	else
+	{
+		s=window.navigator.systemLanguage;
+	}
+    s=s.toLowerCase();
+	///alert(s);
+
+    if(s=='zh-cn')
+	{
+		language='simple_chinese';
+	}
+	else if(s=='zh-hk' || s=='zh-tw' || s=='zh-mo')
+	{
+		language='tradi_chinese';
+	}
+	else if(s.indexOf('en')>-1) 
+	{
+	  language='english';
+	}
+	else if(s.indexOf('fr')>-1)
+	{
+		language='french';
+	}
+	else if(s.indexOf('de')>-1)
+	{
+		language='deutsch';
+	}
+	else if(s.indexOf('it')>-1)
+	{
+		language='italian';
+	}
+	else if(s.indexOf('es')>-1)
+	{
+		language='spain';
+	}
+	else if(s.indexOf('ko')>-1)
+	{
+		language='korea';
+	}
+	else if(s.indexOf('jis')>-1)
+	{
+		language='japanese';
+	}
+	else if(s.indexOf('pl')>-1)
+	{
+		language='polish';
+	}
+    else if(s.indexOf('pt')>-1)
+	{
+		language='portuguese'; 
+	}
+	else if(s.indexOf('ru')>-1)
+	{
+		language='russian';
+	}
+	else
+	{
+		language='english';
+	}
+}
+
+if (language=='simple_chinese') document.write('<script src="./simple_chinese/string.js"><\/script>');
+else if (language=='tradi_chinese') document.write('<script src="./tradi_chinese/string.js"><\/script>');
+else if (language=='french') document.write('<script src="./french/string.js"><\/script>');
+else if (language=='deutsch') document.write('<script src="./deutsch/string.js"><\/script>');
+else if (language=='italian') document.write('<script src="./italian/string.js"><\/script>');
+else if (language=='japanese') document.write('<script src="./japanese/string.js"><\/script>');
+else if (language=='spain') document.write('<script src="./spain/string.js"><\/script>');
+else if (language=='portuguese') document.write('<script src="./portuguese/string.js"><\/script>');
+else if (language=='polish') document.write('<script src="./polish/string.js"><\/script>');
+else if (language=='russian') document.write('<script src="./russian/string.js"><\/script>');
+else 
+{
+	//alert("load english string.js");
+	document.write('<script src="./english/string.js"><\/script>');
+}
+
+function body_onload()
+{
+//document.body.clientWidth=llwidth;
+//document.body.clientHeight=llheight;
+}
+
+</script>	
+
+<script id="cameraSession">
+var client_major = 0, client_minor = 3, browser = 1;
+(function ()
+{
+    "use strict";
+    const el = id => document.getElementById(id);
+    const cnm = document.body.classList.contains("cnm");
+    const frame = el(cnm ? "cnm" : "viewer");
+    const pages = new Map([
+        ["#view", "serverpush.htm"], ["#mobile", "mobile.html"],
+        ["#network", "aNetwork.htm"], ["#alarm", "aAlarm.htm"],
+        ["#advanced", "advanced.htm"], ["#maintain", "aMaintain.htm"], ["#audio", "serverpush.htm#audio"]
+    ]);
+    const secure = "https://" + location.hostname + ":8443/";
+    const form = el("signIn"), account = el("account"), pass = el("passcode");
+    const error = el("problem"), submit = el("enterCamera");
+    let login;
+    const resume = "cameraReturn";
+    const socketURL = Object.getOwnPropertyDescriptor(WebSocket.prototype, "url")?.get;
+    const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+    const bytes = text => Uint8Array.from(text.match(/../g), v => parseInt(v, 16));
+
+    // HTTP and HTTPS have separate storage. Split a padded login into two
+    // one-use shares. The HTTP tab keeps only fresh independent random bytes.
+    // The other share travels in the fragment, outside both HTTP requests.
+    function splitLogin()
+    {
+        const pad = crypto.getRandomValues(new Uint8Array(26));
+        try
+        {
+            sessionStorage.setItem(resume, hex(pad));
+            for (let i = 0; i < login.length; ++i)
+            {
+                pad[i] ^= login[i];
+            }
+            return "~" + hex(pad);
+        }
+        catch
+        {
+            return "";
+        }
+        finally
+        {
+            pad.fill(0);
+        }
+    }
+
+    function resumeLogin()
+    {
+        const match = /~([0-9a-f]{52})$/.exec(location.hash);
+        if (!match)
+        {
+            return;
+        }
+        history.replaceState(null, "", location.pathname + location.hash.slice(0, -53));
+        try
+        {
+            const saved = sessionStorage.getItem(resume);
+            sessionStorage.removeItem(resume);
+            if (!/^[0-9a-f]{52}$/.test(saved))
+            {
+                return;
+            }
+            const pad = bytes(saved), share = bytes(match[1]);
+            const packet = pad.map((v, i) => v ^ share[i]);
+            const pair = new TextDecoder().decode(packet).replace(/\0+$/, "");
+            packet.fill(0);
+            pad.fill(0);
+            const sep = pair.indexOf(":");
+            if (pair.charCodeAt(0) === 1 && sep >= 2)
+            {
+                enter(pair.slice(1, sep), pair.slice(sep+1));
+            }
+        }
+        catch
+        {
+            clear();
+        }
+    }
+
+    function openPage(hash)
+    {
+        if (!login)
+        {
+            return;
+        }
+        const page = cnm ? pages.get(hash) : /^#listen(-[2345])?$/.test(hash) && "IPCameramon.htm";
+        history.replaceState(null, "", location.pathname + (page ? hash : ""));
+        frame.contentWindow.location.replace(page || "login.htm");
+    }
+
+    function script(src)
+    {
+        return new Promise((resolve, reject) =>
+        {
+            const tag = document.createElement("script");
+            tag.onload = resolve;
+            tag.onerror = reject;
+            tag.src = src;
+            document.head.appendChild(tag);
+        });
+    }
+
+    function verified(text, name)
+    {
+        const who = /\bvar\s+user\s*=\s*(['"])(.*?)\1\s*;/.exec(text);
+        return /\bvar\s+pri\s*=\s*\d+\s*;/.test(text) && (!who || who[2] === name);
+    }
+
+    function prime(name, secret)
+    {
+        // Use the browser's native Basic cache for the legacy CGI scripts and images.
+        return new Promise((resolve, reject) =>
+        {
+            const xhr = new XMLHttpRequest();
+            xhr.open("GET", "/check_user.cgi", true, name, secret);
+            xhr.timeout = 10000;
+            xhr.setRequestHeader("Cache-Control", "no-cache");
+            xhr.onload = () =>
+            {
+                if (xhr.status === 200 && verified(xhr.responseText, name))
+                {
+                    resolve();
+                }
+                else
+                {
+                    reject();
+                }
+            };
+            xhr.onerror = xhr.ontimeout = reject;
+            xhr.send();
+        });
+    }
+
+    function clear()
+    {
+        login?.fill(0);
+        login = null;
+        pass.value = "";
+    }
+
+    function signOut()
+    {
+        clear();
+        try
+        {
+            sessionStorage.removeItem(resume);
+        }
+        catch
+        {
+            // Storage is optional.
+        }
+        frame.remove();
+        history.replaceState(null, "", location.pathname);
+        location.reload();
+    }
+
+    function toSecure(action = "join")
+    {
+        if (!login)
+        {
+            return;
+        }
+        // Send the login only in the TLS request body. A single-use random value
+        // binds the following WSS connection to this navigation.
+        const nonce = hex(crypto.getRandomValues(new Uint8Array(16)));
+        const post = document.createElement("form"), input = document.createElement("input");
+        post.action = secure + "#" + action + "-" + nonce + splitLogin();
+        post.method = "post";
+        post.enctype = "text/plain";
+        input.type = "hidden";
+        input.name = "join";
+        input.value = nonce + hex(login);
+        post.appendChild(input);
+        document.body.appendChild(post);
+        post.submit();
+        input.value = "";
+        post.remove();
+    }
+
+    function activeViewer(child)
+    {
+        return login && child === frame.contentWindow &&
+            /^\/(serverpush|monitor|IPCameramon)\.htm$/.test(child.location.pathname);
+    }
+    // Only the user's Talk action may request capture after the HTTPS login.
+    window.cameraSecureTalk = (child, event, listen) =>
+    {
+        if (!activeViewer(child) || !event.isTrusted || document.hidden)
+        {
+            return false;
+        }
+        toSecure(listen ? "both" : "talk");
+        return true;
+    };
+    // Send only to the camera speaker socket. Never return a credential to a child.
+    window.cameraSpeaker = (child, socket) =>
+    {
+        if (!activeViewer(child) ||
+            (socketURL ? socketURL.call(socket) : socket.url) !== "ws://" + location.hostname + ":8081/call")
+        {
+            throw Error("No active camera session");
+        }
+        WebSocket.prototype.send.call(socket, login);
+    };
+    window.cameraModes = () => openPage("");
+    window.cameraLanguage = async code =>
+    {
+        if (login && /^[a-z_]{2,20}$/.test(code))
+        {
+            window.language = code;
+            await script("/" + code + "/string.js");
+            openPage("");
+        }
+    };
+    frame.addEventListener("load", () =>
+    {
+        frame.contentDocument?.addEventListener("click", event =>
+        {
+            const link = event.target.closest("a[href]");
+            if (!login || !link)
+            {
+                return;
+            }
+            if (link.href === secure)
+            {
+                event.preventDefault();
+                toSecure();
+            }
+            else if (link.origin === location.origin && /^\/(index\.htm|main\.htm)?$/.test(link.pathname))
+            {
+                event.preventDefault();
+                openPage(link.hash);
+            }
+        }, true);
+    });
+    el("choose").onclick = window.cameraModes;
+    el("signOut").onclick = signOut;
+    window.addEventListener("pagehide", clear);
+    window.addEventListener("pageshow", event =>
+    {
+        if (event.persisted && !login)
+        {
+            location.reload();
+        }
+    });
+    window.addEventListener("hashchange", () => openPage(location.hash));
+    form.onsubmit = event =>
+    {
+        event.preventDefault();
+        enter(account.value, pass.value);
+    };
+    async function enter(name, secret)
+    {
+        if (submit.disabled)
+        {
+            return;
+        }
+        if (!/^[ -9;-~]{1,12}$/.test(name) || !/^[ -~]{0,12}$/.test(secret))
+        {
+            error.textContent = "Use printable ASCII and omit colons from the username.";
+            return;
+        }
+        submit.disabled = true;
+        error.textContent = "";
+        const timeout = new AbortController();
+        const timer = setTimeout(() => timeout.abort(), 10000);
+        try
+        {
+            const pair = name + ":" + secret;
+            const response = await fetch("/check_user.cgi",
+            {
+                credentials:"omit", cache:"no-store", redirect:"error", signal:timeout.signal,
+                headers:{Authorization:"Basic " + btoa(pair)}
+            });
+            if (!response.ok || !verified(await response.text(), name))
+            {
+                error.textContent = "Check your camera username and password.";
+                return;
+            }
+            await prime(name, secret);
+            await script("/check_user.cgi");
+            await script("/get_status.cgi");
+            if (window.user !== undefined && window.user !== name)
+            {
+                error.textContent = "Another camera account is cached. Close the browser or use a private window.";
+                return;
+            }
+            login = new TextEncoder().encode("\x01" + pair);
+            pass.value = account.value = "";
+            el("gate").hidden = true;
+            el("sessionBar").hidden = frame.hidden = false;
+            document.title = window.alias || "Camera";
+            openPage(location.hash);
+        }
+        catch
+        {
+            error.textContent = "Could not start a camera session. Check the connection and try again.";
+        }
+        finally
+        {
+            clearTimeout(timer);
+            submit.disabled = false;
+            if (!login)
+            {
+                pass.value = "";
+                pass.focus();
+            }
+        }
+    }
+    resumeLogin();
+})();
+
+</script>
+</body>
+</html>

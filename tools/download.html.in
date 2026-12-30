@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>@@NAME@@ firmware | Cairnsys</title>
+<style>
+body
+{
+    margin:0;
+    color:#1c3035;
+    background:#eff3f4;
+    font:16px/1.5 system-ui,sans-serif;
+}
+main
+{
+    max-width:850px;
+    margin:3vw auto;
+    background:white;
+    padding:clamp(16px,4vw,40px);
+    border-top:5px solid #106460;
+}
+header,section
+{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+header img
+{
+    width:135px;
+}
+h1,h2
+{
+    line-height:1.2;
+    margin:0 0 10px;
+}
+h1
+{
+    margin-top:24px;
+    font-size:clamp(26px,5vw,36px);
+}
+h2
+{
+    font-size:21px;
+}
+aside
+{
+    background:#fff6df;
+    padding:14px;
+    border-left:4px solid #bf8723;
+    margin:18px 0;
+}
+section
+{
+    align-items:stretch;
+}
+article
+{
+    display:flex;
+    flex-direction:column;
+    flex:1 1 270px;
+    min-width:0;
+    padding:18px;
+    background:#eef5f5;
+}
+article p
+{
+    flex:1;
+    margin:4px 0 12px;
+}
+code,small,#status
+{
+    overflow-wrap:anywhere;
+}
+button
+{
+    padding:12px;
+    margin-top:14px;
+    background:#106460;
+    border:0;
+    color:white;
+    font:inherit;
+    font-weight:600;
+    cursor:pointer;
+}
+button:hover,button:focus
+{
+    background:#093d42;
+}
+summary
+{
+    cursor:pointer;
+    font-weight:650;
+}
+</style>
+</head>
+<body>
+<main>
+<header><img alt="Cairnsys" src="data:image/gif;base64,@@LOGO@@"><strong>Legacy IP Camera Revival Project</strong></header>
+<h1>@@NAME@@ firmware</h1>
+<strong>@@EDITION@@ &middot; Experimental &middot; Offline downloads</strong>
+<p>Only for the tested W90N745 4 MiB board with System <b>@@SYSVER@@</b> and Web UI <b>@@UIVER@@</b>. @@COMPAT@@</p>
+<aside><b>Before you update</b> &mdash; Check the exact board and both versions. Keep a verified flash backup and working UART recovery. Stop recording. Use stable power and wired Ethernet on an isolated network. Interrupting an update can disable the camera.</aside>
+<p>@@MENU@@ Install one file at a time. Let the camera restart fully after each upload.</p>
+<section>
+<article>
+<h2>1 &nbsp; System firmware</h2>
+<p>Generate a fresh file for each camera and keep it private. Upload it in the <b>@@SYSFIELD@@</b> field. Check HTTP, HTTPS and the upgrade menu after restart.</p>
+<code>@@SYSNAME@@</code><small>@@SYSSIZE@@ bytes &middot; unique per download</small>
+<button type="button" id="system">Generate private System BIN</button>
+</article>
+<article>
+<h2>2 &nbsp; Web interface</h2>
+<p>Use the <b>@@WEBFIELD@@</b> field. Skip this step if the same Controls release is installed. After restart, reload with Ctrl+F5.</p>
+<code>@@WEBNAME@@</code><small>@@WEBSIZE@@ bytes &middot; Controls</small>
+<button type="button" id="web">Download Web UI BIN</button>
+</article>
+</section>
+<p role="status" id="status">Both downloads run locally. No camera connection or password is needed.</p>
+<noscript>Enable JavaScript in this local file to generate the downloads.</noscript>
+<details>
+<summary>Testing video, audio and FTP</summary>
+<p>@@TIPS@@</p>
+<p>At 640&times;480, Apply requests 1&ndash;30 fps for live video and FTP MKV clips. Light, load and audio priority affect the actual rate. Check Stats. Restarting or changing resolution resets the target to 15 fps. Faster capture can shorten pre-trigger history. If an experimental rate stops video, power cycle after any updates have finished.</p>
+<p>Start with low playback volume. Talk requires browser microphone access. HTTPS is on port 8443. Check the certificate fingerprint against UART. Keep HTTP and FTP on a trusted isolated network.</p>
+</details>
+</main>
+<script>
+function decode(data)
+{
+    return Uint8Array.from(atob(data), c => c.charCodeAt(0));
+}
+function personalise()
+{
+    const data = decode('@@SYSTEM@@');
+    const slot = @@SLOT@@;
+    const view = new DataView(data.buffer);
+    const key = crypto.getRandomValues(new Uint8Array(48));
+    if (!key.some(x => x))
+    {
+        throw Error("Random source unavailable");
+    }
+    data[slot] = 1;
+    data.set(key, slot + 1);
+    // Linear CRC difference for a zero-filled slot and unchanged suffix.
+    let delta = 0;
+    for (let i = 0; i < @@TAIL@@; ++i)
+    {
+        delta ^= i < 49 ? data[slot+i] : 0;
+        for (let j = 0; j < 8; ++j)
+        {
+            delta = (delta >>> 1) ^ ((delta & 1) ? 0xedb88320 : 0);
+        }
+    }
+    view.setUint32(@@CRC@@, view.getUint32(@@CRC@@, true) ^ delta, true);
+    return data;
+}
+function save(name, make)
+{
+    const status = document.getElementById('status');
+    try
+    {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([make()], {type:'application/octet-stream'}));
+        a.download = name;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+        status.textContent = 'Requested ' + name + '. Check your downloads.';
+    }
+    catch
+    {
+        status.textContent = 'Download failed. Use a modern browser with Web Crypto enabled.';
+    }
+}
+document.getElementById('system').onclick = () => save('@@SYSNAME@@', personalise);
+document.getElementById('web').onclick = () => save('@@WEBNAME@@', () => decode('@@WEB@@'));
+</script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="style.css" type="text/css">
+<title></title>
+</head>
+<script src="get_params.cgi"></script>
+<script>
+if (alias=='') alias=top.str_anonymous;
+top.alias=alias;
+top.document.title=top.str_device+'('+alias+')';
+function upload_enable_onclick()
+{
+	tr_interval.style.display=upload_enable.checked?'':'none';
+}
+function body_onload()
+{
+	svr.value=ftp_svr;
+	port_inp.value=(!ftp_port)?21:ftp_port;
+	user.value=ftp_user;
+	pwd.value=ftp_pwd;
+	mode_sel.selectedIndex=ftp_mode;
+	dir.value=ftp_dir;
+	interval.value=ftp_upload_interval;
+	upload_enable.checked=(!ftp_upload_interval)?false:true;
+	upload_enable_onclick();
+}
+function set_ftp()
+{
+    saveFTP();
+}
+</script>	
+<body style="margin:0" onLoad="body_onload()">
+<table width="640" height="480"><tr><td class="v1 pad2 bc4"><table width="100%" class="v2 f14 mid01">
+	<tr height="25"><td colspan="2" class="h2 bc1 mid02"><strong><script>document.write(top.str_ftp_config);</script></strong></td></tr>
+	<tr height="25"><td class="bc2 mid04" width="40%">&nbsp;&nbsp;<script>document.write(top.str_ftp_svr);</script></td><td class="mid02">&nbsp;&nbsp;<input id="svr" maxlength="64"></td></tr>
+	<tr height="25"><td class="bc2 mid04">&nbsp;&nbsp;<script>document.write(top.str_ftp_port);</script></td><td class="mid02">&nbsp;&nbsp;<input id="port_inp" maxlength="5" onKeyUp="value=value.replace(/[^\d]/g,'')" onbeforepaste="clipboardData.setData('text',clipboardData.getData('text').replace(/[^\d]/g,''))"></td></tr>
+	<tr height="25"><td class="bc2 mid04">&nbsp;&nbsp;<script>document.write(top.str_ftp_user);</script></td><td class="mid02">&nbsp;&nbsp;<input id="user" maxlength="64"></td></tr>
+	<tr height="25"><td class="bc2 mid04">&nbsp;&nbsp;<script>document.write(top.str_ftp_pwd);</script></td><td class="mid02">&nbsp;&nbsp;<input id="pwd" type="password" maxlength="64"></td></tr>
+	<tr height="25"><td class="bc2 mid04">&nbsp;&nbsp;<script>document.write(top.str_ftp_dir);</script></td><td class="mid02">&nbsp;&nbsp;<input id="dir" maxlength="64"></td></tr>
+	<tr height="25"><td class="bc2 mid04">&nbsp;&nbsp;<script>document.write(top.str_ftp_mode);</script></td><td class="mid02">&nbsp;&nbsp;<select id="mode_sel"><option>PORT</option><option>PASV</option></select></td></tr>
+	<tr height="25"><td class="bc2 mid04">&nbsp;&nbsp;</td><td class="v2 f13 mid02">&nbsp;&nbsp;<button onClick="window.open('test_ftp.htm').focus()"><script>document.write(top.str_test);</script></button>&nbsp;&nbsp;&nbsp;&nbsp;<script>document.write(top.str_test_info);</script></td></tr>
+	<tr height="25"><td class="bc2 mid04">&nbsp;&nbsp;<script>document.write(top.str_ftp_upload_enable);</script></td><td class="mid02">&nbsp;&nbsp;<input type="checkbox" id="upload_enable" onClick="upload_enable_onclick()"></td></tr>
+	<tr id="tr_interval" height="25"><td class="bc2 mid04">&nbsp;&nbsp;<script>document.write(top.str_ftp_upload_interval);</script></td><td class="mid02">&nbsp;&nbsp;<input id="interval" maxlength="5" onKeyUp="value=value.replace(/[^\d]/g,'')" onbeforepaste="clipboardData.setData('text',clipboardData.getData('text').replace(/[^\d]/g,''))"></td></tr>
+	
+
+<tr height="25"><td colspan="2" class="h2 bc1 mid02"><strong>MKV video with sound</strong></td></tr>
+<tr height="25"><td class="bc2 mid04">&nbsp;&nbsp;<label for="clipMode">Video uploads</label></td><td class="mid02">&nbsp;&nbsp;<select id="clipMode" disabled>
+<option value="0">Off</option><option value="1">On motion</option><option value="3" disabled>While motion continues</option><option value="2">Continuous</option></select></td></tr>
+<tr height="25"><td class="bc2 mid04">&nbsp;&nbsp;<label id="clipLabel" for="clipLength">Clip length</label></td><td class="mid02">&nbsp;&nbsp;<input type="number" style="width:72px" id="clipLength" min="5" max="600" step="1" required value="30" disabled> seconds (5&ndash;600)</td></tr>
+<tr><td colspan="2" class="mid02 f13" style="padding:4px 7px;line-height:17px">
+<div id="clipHint"></div><div id="clipState" role="status">Checking recorder&hellip;</div>
+</td></tr>
+<script>
+const field = id => document.getElementById(id);
+const videoMode = field("clipMode"), lengthBox = field("clipLength");
+const stateBox = field("clipState"), hint = field("clipHint");
+let follow = false, saved, pending, busy = false, writing = false, changed = false;
+function showOptions()
+{
+    const extend = videoMode.value === "3";
+    const motion = videoMode.value === "1" || extend;
+    field("clipLabel").textContent = motion ? "Record after motion" : "Clip length";
+    lengthBox.disabled = videoMode.disabled || videoMode.value === "0";
+    hint.textContent = motion ?
+        (!window.alarm_motion_armed ? "Enable motion detection in Alarm settings first." :
+        (follow ? "Buffers up to 4 seconds before detection. " : "Includes 1.5 seconds before detection. ") +
+        (extend ? "Each detection restarts the timer." : "One trigger per movement.") +
+        (window.alarm_schedule_enable ? " Check the alarm schedule." : "")) :
+        "Uses the FTP server above. Snapshot uploads are independent.";
+    hint.style.color = motion && !window.alarm_motion_armed ? "#9b2f12" : "";
+}
+videoMode.onchange = showOptions;
+const states = ["Off", "Starting", "Buffering", "Armed", "Uploading", "Waiting for camera",
+    "Check FTP account and LAN IPv4 address", "No video frames", "Motion detection is disabled",
+    "FTP transfer failed", "Upload fell behind", "Recorder unavailable", "No microphone samples",
+    "FTP connection failed", "FTP login rejected", "FTP folder unavailable", "FTP data connection failed",
+    "Server rejected file", "FTP rename failed", "Waiting for FTP settings"];
+async function updateRecorder()
+{
+    if (busy || writing || document.hidden)
+    {
+        return;
+    }
+    busy = true;
+    try
+    {
+        const response = await fetch("get_status.cgi", {cache:"no-store", credentials:"same-origin"});
+        if (!response.ok)
+        {
+            throw Error();
+        }
+        const data = await response.text();
+        const stats = data.match(/(?:^|\n)var cs_in=(\d+),cs_buf=(\d+),cs_mic=(\d+);/);
+        const match = data.match(/(?:^|\n)var cs_rec=(\d+),cs_state=(\d+),cs_events=(\d+),cs_files=(\d+),cs_rate=(\d+);/);
+        
+        if (!match)
+        {
+            videoMode.disabled = true;
+            showOptions();
+            stateBox.textContent = "Install the matching system update to enable MKV recording.";
+            return;
+        }
+        follow = /(?:^|\n)var cs_follow=1;/.test(data);
+        videoMode.querySelector('option[value="3"]').disabled = !follow;
+        const value = Number(match[1]);
+        if (value === 65535)
+        {
+            videoMode.disabled = true;
+            showOptions();
+            stateBox.textContent = "Custom FTP filename in use. Video settings unavailable.";
+            return;
+        }
+        if (value > (follow ? 3672 : 2648) || value % 1024 < 5 || value % 1024 > 600)
+        {
+            throw Error();
+        }
+        if (saved === undefined || videoMode.disabled)
+        {
+            saved = value;
+            videoMode.disabled = false;
+            videoMode.value = String(value >> 10);
+            lengthBox.value = String(value % 1024);
+            showOptions();
+        }
+        const checking = Number(match[2]) === 1 && data.includes("var cs_banks=");
+        const status = checking ? "Checking microphone rate" : states[Number(match[2])] || "Unknown state";
+        changed = value !== saved;
+        stateBox.textContent = changed ? "Settings changed. Refresh before applying." :
+            "Recorder: " + status + " | Motion events: " + match[3] + " | Clips saved: " + match[4] +
+            (Number(match[5]) ? " | Last clip: " + (Number(match[5]) / 10).toFixed(1) + " fps" : "");
+        if (!changed && stats && Number(stats[3]) && ["3","4"].includes(match[2]))
+        {
+            const rate = n => (Number(n) / 10).toFixed(1) + " fps";
+            const row = document.createElement("div");
+            row.textContent = "Camera " + rate(stats[1]) + " | Buffered " + rate(stats[2]) +
+                (stats[3] === "2" ? " | Mic silent" : " | Mic signal detected");
+            stateBox.appendChild(row);
+        }
+        if (!writing && pending !== undefined)
+        {
+            if (value !== pending)
+            {
+                stateBox.textContent = "Recording settings did not save. Refresh and check the system update.";
+            }
+            else
+            {
+                saved = value;
+                pending = undefined;
+                location.replace("ftp.htm");
+            }
+        }
+    }
+    catch
+    {
+        stateBox.textContent = "Recorder status unavailable. Refresh to check the saved settings.";
+    }
+    finally
+    {
+        busy = false;
+    }
+}
+async function saveFTP()
+{
+    if (pending !== undefined || changed)
+    {
+        return;
+    }
+    const mode = Number(videoMode.value);
+    const seconds = mode ? lengthBox.valueAsNumber : (saved === undefined ? 30 : saved % 1024);
+    if (!videoMode.disabled && mode && !lengthBox.reportValidity())
+    {
+        return;
+    }
+    const changes = [];
+    const add = (key, value, old) =>
+    {
+        if (String(value) !== String(old))
+        {
+            changes.push(key + "=" + encodeURIComponent(value));
+        }
+    };
+    const portInput = field("port_inp");
+    const port = portInput.value || "21";
+    if (!/^[0-9]{1,5}$/.test(port) || Number(port) < 1 || Number(port) > 65535)
+    {
+        portInput.setCustomValidity("Enter an FTP port from 1 to 65535.");
+        portInput.reportValidity();
+        portInput.setCustomValidity("");
+        return;
+    }
+    add("svr", field("svr").value, ftp_svr);
+    // The stock form displays 21 for an unset port. Both clients reject saved zero.
+    add("port", Number(port), ftp_port);
+    add("user", field("user").value, ftp_user);
+    add("pwd", field("pwd").value, ftp_pwd);
+    add("dir", field("dir").value, ftp_dir);
+    add("mode", field("mode_sel").selectedIndex, ftp_mode);
+    add("upload_interval", field("upload_enable").checked ? field("interval").value || 0 : 0, ftp_upload_interval);
+    if (!videoMode.disabled)
+    {
+        add("cs_clip", mode * 1024 + seconds, saved);
+    }
+    if (!changes.length)
+    {
+        stateBox.textContent = "No changes to save.";
+        return;
+    }
+    writing = true;
+    pending = videoMode.disabled ? -1 : mode * 1024 + seconds;
+    stateBox.textContent = "Saving settings...";
+    try
+    {
+        const response = await fetch("set_ftp.cgi?next_url=ftp.htm&" + changes.join("&"),
+            {credentials:"same-origin", cache:"no-store", referrerPolicy:"no-referrer"});
+        if (!response.ok)
+        {
+            throw Error();
+        }
+        await response.text();
+        writing = false;
+        if (pending === -1)
+        {
+            location.replace("ftp.htm");
+        }
+        else
+        {
+            await updateRecorder();
+        }
+    }
+    catch
+    {
+        writing = false;
+        pending = undefined;
+        stateBox.textContent = "Save failed. Refresh to check your settings.";
+    }
+}
+showOptions();
+updateRecorder();
+setInterval(updateRecorder, 2500);
+(function ()
+{
+    const test = document.querySelector('button[onclick*="test_ftp.htm"]');
+    if (!test)
+    {
+        return;
+    }
+    const errors =
+    {
+        "-1": ["Cannot connect to the FTP server", "Check the saved address and control port. Look for this camera in the server connection log. If absent, check its subnet mask, gateway, network isolation and server firewall. Folder permissions and PORT/PASV come later."],
+        "-2": ["Network communication failed", "Check for a dropped link or duplicate camera IP. Try wired Ethernet and check the server log for a timeout or reset."],
+        "-3": ["Unexpected FTP server response", "Check that this port serves FTP and sends a 220 greeting. Review the server log for connection limits, rejected clients or mandatory encryption. This camera uses plain FTP on a trusted LAN."],
+        "-4": ["Username stage failed", "Check the saved username, spelling and case. Confirm the account is enabled for FTP and allowed from this camera's IP. Check the server's login log."],
+        "-5": ["Password stage failed", "Re-enter the FTP password and save it. Check the server log for a locked account, rejected login or encryption requirement."],
+        "-6": ["Cannot enter the upload folder", "Check the folder name and case relative to the FTP login directory. Confirm the account can enter every parent directory. Try a blank path if the login directory is writable."],
+        "-7": ["Passive data connection failed", "Check the address returned by PASV and whether the server's passive data ports are reachable from the camera. Try PORT on the same LAN."],
+        "-8": ["Active data connection failed", "The FTP server must connect back to the camera. Check routing and firewall rules between them, or save PASV mode and retry."],
+        "-9": ["File upload failed", "Check the server log for STOR. Verify file creation and overwrite rights, free space, quota and filename restrictions. If the transfer times out, try the other data mode."]
+    };
+    const box = document.createElement("div");
+    box.id = "ftpDiagnostic";
+    box.setAttribute("role", "status");
+    box.style.cssText = "white-space:normal;overflow-wrap:anywhere;text-align:left;font:13px/1.45 Arial;color:#182d39;background:white";
+    test.parentElement.appendChild(box);
+    function show(title, detail, color)
+    {
+        box.style.padding = "7px 10px";
+        box.style.margin = "5px 0";
+        box.style.borderLeft = "4px solid " + color;
+        const heading = document.createElement("strong");
+        heading.textContent = title;
+        heading.style.color = color;
+        box.replaceChildren(heading, document.createElement("br"), document.createTextNode(detail));
+    }
+    test.type = "button";
+    function showUnsetPort()
+    {
+        show("FTP port is not saved", "The camera has port 0 stored. Check the displayed port (normally 21), save the FTP settings, then test again.", "#98351e");
+    }
+    if (Number(window.ftp_port) === 0 && window.ftp_svr)
+    {
+        showUnsetPort();
+    }
+    test.onclick = async () =>
+    {
+        if (test.disabled || writing)
+        {
+            return;
+        }
+        if (Number(window.ftp_port) === 0)
+        {
+            showUnsetPort();
+            return;
+        }
+        test.disabled = true;
+        show("Testing saved FTP settings...", "Unsaved edits are excluded.", "#235e80");
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 45000);
+        try
+        {
+            const response = await fetch("test_ftp.cgi", {cache:"no-store", credentials:"same-origin",
+                referrerPolicy:"no-referrer", signal:controller.signal});
+            if (!response.ok)
+            {
+                show("Camera returned HTTP " + response.status, "Sign in as administrator and retry. No FTP result was received.", "#98351e");
+                return;
+            }
+            const result = (await response.text()).match(/^\s*(?:var\s+)?result\s*=\s*(-?\d{1,10})\s*;?\s*$/);
+            if (!result)
+            {
+                show("Unrecognised camera reply", "Refresh the settings page and check your camera login. No FTP result could be read.", "#98351e");
+                return;
+            }
+            const code = Number(result[1]);
+            if (code === 0)
+            {
+                show("FTP test passed", "The camera reported success with the saved settings.", "#156145");
+                return;
+            }
+            const info = errors[code] || ["Unknown FTP error", "Check the FTP server log for this camera at the time of the test."];
+            show("FTP test failed (" + code + ") - " + info[0], info[1], "#98351e");
+        }
+        catch
+        {
+            show(controller.signal.aborted ? "Camera test timed out" : "Camera unreachable",
+                "Check the camera connection and the server log before retrying. No FTP result was received.", "#98351e");
+        }
+        finally
+        {
+            clearTimeout(timer);
+            test.disabled = false;
+        }
+    };
+})();
+
+</script>
+<tr height="25"><td class="h2 mid03" colspan="2"><button onClick="set_ftp()"><script>document.write(top.str_set);</script></button>&nbsp;&nbsp;&nbsp;&nbsp;<button onClick="location.reload()"><script>document.write(top.str_refresh);</script></button></td></tr>
+</table></td></tr></table>
+</body>
+</html>

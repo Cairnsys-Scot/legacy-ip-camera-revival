@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<script>
+if (window === top)
+{
+    location.replace("/");
+}
+</script>
+<title>IP Camera / Network Camera</title>
+<style>
+body
+{
+    margin: 0;
+    padding: 34px 8px;
+    font: 13px/1.5 Arial, sans-serif;
+    background: #d8d8d8;
+}
+main
+{
+    max-width: 600px;
+    margin: auto;
+    background: #eff1f3;
+    border: 1px solid #69c;
+}
+h1
+{
+    margin: 0;
+    padding: 19px 2px;
+    border-bottom: 1px solid #69c;
+    font-size: clamp(16px,4vw,22px);
+    text-align: center;
+}
+section
+{
+    display: grid;
+    grid-template-columns: 43% 1fr;
+    align-items: center;
+    padding: 16px 12px;
+}
+aside
+{
+    text-align: center;
+}
+aside img
+{
+    display: block;
+    margin: 0 auto 24px;
+    max-width: 88%;
+}
+select
+{
+    font: inherit;
+}
+nav
+{
+    background: left center / 11px 90% no-repeat url("images/line_fenge.gif");
+    padding-left: 36px;
+}
+p
+{
+    background: url("images/topbiao.gif") left 3px no-repeat;
+    padding-left: 20px;
+    margin: 16px 0;
+}
+a
+{
+    color: #0000a0;
+    font-size: 15px;
+}
+small
+{
+    display: block;
+    color: #454e59;
+    font-size: 12px;
+}
+@media(max-width:520px)
+{
+    body
+    {
+        padding-top: 12px;
+    }
+    section
+    {
+        display: block;
+    }
+    aside img
+    {
+        margin-bottom: 8px;
+    }
+    nav
+    {
+        margin-top: 18px;
+        padding: 12px 6px 0;
+        background: none;
+        border-top: 1px solid #abc;
+    }
+}
+
+h1
+{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    color:#111;
+    background:white;
+    padding:7px;
+    text-align:left;
+    font:normal clamp(11px,2.55vw,16px)/1.2 Arial,sans-serif;
+}
+h1 img
+{
+    width:min(30%,144px);
+}
+</style>
+<main>
+    <h1><img src="images/logo.gif" alt="Cairnsys"><strong class="csBrand">Legacy IP Camera Revival Project<br>Unofficial Web UI for CNM IP Cameras</strong></h1>
+    <section>
+        <aside>
+            
+            <label>Language <select id="language" aria-label="Settings language"><option value="english">English</option><option value="simple_chinese">简体中文</option><option value="tradi_chinese">繁體中文</option><option value="deutsch">Deutsch</option><option value="french">Français</option><option value="italian">Italiano</option><option value="japanese">日本語</option><option value="polish">Polski</option><option value="portuguese">Português</option><option value="russian">Русский</option><option value="spain">Español</option></select></label>
+        </aside>
+        <nav>
+            <strong>Choose a viewing mode</strong>
+            <p><a id="secure" target="_top" rel="noreferrer">Two-way audio · HTTPS</a>
+            <small>Video, pan and tilt, listen and talk</small></p>
+            <p><a href="index.htm#view" target="_top">Live video · HTTP</a>
+            <small>Faster video, pan and tilt, and listening. If your browser blocks the microphone on HTTP, Talk offers HTTPS in this tab.</small></p>
+            <p><a href="index.htm#mobile" target="_top">Original mobile viewer</a>
+            <small>Basic controls over HTTP</small></p>
+        </nav>
+    </section>
+</main>
+<script>
+document.getElementById("secure").href = "https://" + location.hostname + ":8443/";
+const choice = document.getElementById("language");
+choice.value = top.language || "english";
+choice.onchange = () =>
+{
+    top.setcookie("language", choice.value, 720);
+    top.cameraLanguage(choice.value);
+};
+</script>
+</html>

@@ -1,0 +1,1278 @@
+﻿<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>IP Camera</title>
+<link href="camera.css" rel="stylesheet" type="text/css" />
+<link href="camera1.css" rel="stylesheet" type="text/css" />
+<script language="javascript" src="public.js"></script>
+<script src="get_camera_params.cgi"></script>
+<style type="text/css">
+<!--
+body {
+	margin-left: 0px;
+	margin-top: 0px;
+	margin-right: 0px;
+	margin-bottom: 0px;
+}
+-->
+</style>
+<script>
+var R320_240=8;
+var R640_480=32;
+var ptz_type=0;	
+if(top.client_minor==4) ptz_type=1;
+var PTZ_STOP=1;
+var TILT_UP=0;
+var TILT_UP_STOP=1;
+var TILT_DOWN=2;
+var TILT_DOWN_STOP=3;
+var PAN_LEFT=4;
+var PAN_LEFT_STOP=5;
+var PAN_RIGHT=6;
+var PAN_RIGHT_STOP=7;
+var PTZ_LEFT_UP=90;
+var PTZ_RIGHT_UP=91;
+var PTZ_LEFT_DOWN=92;
+var PTZ_RIGHT_DOWN=93;
+var PTZ_CENTER=25;
+var PTZ_VPATROL=26;
+var PTZ_VPATROL_STOP=27;
+var PTZ_HPATROL=28;
+var PTZ_HPATROL_STOP=29;
+var PTZ_PELCO_D_HPATROL=20;
+var PTZ_PELCO_D_HPATROL_STOP=21;
+var IO_ON=94;
+var IO_OFF=95;
+var l_index=0;
+var ad_index=0;
+var show_mode=1;
+var show_640_480=0;
+var reboot_seconds=0;
+function decoder_control(command)
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	if(command!=95)
+		switchon.src="images/d3_1.gif";
+	else
+		switchon.src="images/d3.gif";
+	content_frame.switchon_onclick(command);
+	}
+}
+function up_onmousedown() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image23.src="images/s2.gif";
+	content_frame.up_onmousedown();
+	}
+}
+function up_onmouseup() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image23.src="images/s2_1.gif";
+	content_frame.up_onmouseup();
+	}
+}
+function down_onmousedown() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image29.src="images/s8.gif";
+	content_frame.down_onmousedown();	
+	}
+}
+
+function down_onmouseup() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image29.src="images/s8_1.gif";
+	content_frame.down_onmouseup();	
+	}
+}
+function left_onmousedown() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image25.src="images/s4.gif";
+	content_frame.left_onmousedown();
+	}
+}	
+function left_onmouseup() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image25.src="images/s4_1.gif";
+	content_frame.left_onmouseup();
+	}
+}
+function right_onmousedown() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image27.src="images/s6.gif";
+	content_frame.right_onmousedown();
+	}
+}
+function right_onmouseup() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image27.src="images/s6_1.gif";
+	content_frame.right_onmouseup();
+	}
+}
+function leftup_onmousedown() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image22.src="images/s1.gif";
+	content_frame.leftup_onmousedown();
+	}
+}
+function leftup_onmouseup() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image22.src="images/s1_1.gif";
+	content_frame.leftup_onmouseup();
+	}
+}
+function rightup_onmousedown() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image24.src="images/s3.gif";
+	content_frame.rightup_onmousedown();
+	}
+}
+function rightup_onmouseup() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image24.src="images/s3_1.gif";
+	content_frame.rightup_onmouseup();
+	}
+}
+function leftdown_onmousedown() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image28.src="images/s7.gif";
+	content_frame.leftdown_onmousedown();
+	}
+}
+function leftdown_onmouseup() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image28.src="images/s7_1.gif";
+	content_frame.leftdown_onmouseup();
+	}
+}
+function rightdown_onmousedown() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image30.src="images/s9.gif";
+	content_frame.rightdown_onmousedown();
+	}
+}
+function rightdown_onmouseup() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image30.src="images/s9_1.gif";
+	content_frame.rightdown_onmouseup();
+	}
+}
+function center_onclick() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	gocenter.src="images/s5.gif"
+	content_frame.gocenter();
+	}
+}
+function vpatrol_onclick() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	vpatrol.src="images/d1_1.gif";
+	content_frame.vpatrol();
+	}
+}
+function vpatrolstop_onclick() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	vpatrol.src="images/d1.gif";
+	content_frame.vpatrolstop();
+	}
+}
+function hpatrol_onclick() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	hpatrol.src="images/d2_1.gif";
+	content_frame.hpatrol_onclick();
+	}
+}
+function hpatrolstop_onclick() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	hpatrol.src="images/d2.gif";
+	content_frame.hpatrolstop_onclick();
+	}
+}	
+
+function GetPageScrollWidth()
+{
+    return document.documentElement.clientWidth; 
+}
+function GetPageScrollHeight()
+{
+    return document.documentElement.clientHeight;
+}
+function set_divleft_func(obj, v)
+{
+    page_width=GetPageScrollWidth();    //页面宽
+    page_height=GetPageScrollHeight();  //页面高
+    
+    div_obj=document.getElementById(obj);
+        
+    if( (page_width - 800) <= 0 )
+    {
+        div_obj.style.left = 0;
+    }
+    else
+    {
+        div_obj.style.left= (page_width - 800) / 2;
+    }
+}
+
+function body_onload()
+{   
+    //gocenter.title=top.str_center;
+	vpatrol.title=top.str_vertical_patrol;
+	vpatrolstop.title=top.str_stop_vertical_patrol;
+	hpatrol.title=top.str_horizon_patrol;
+	hpatrolstop.title=top.str_stop_horizon_patrol;
+	switchon.title=top.str_switchon;
+	switchoff.title=top.str_switchoff;
+	
+	img_setpre.title=top.str_setpreset;
+    img_usepre.title=top.str_usepreset;
+    
+    resolution_sel.value=resolution;
+    mode_sel.value=mode;
+		
+	brightness_input.value=Math.round(brightness / 16);
+	contrast_input.value=contrast;
+    //brightness_input.value=6;
+    //contrast_input.value=4;
+    
+	image_reversal.checked=(flip&0x01)?true:false;
+	image_mirror.checked=(flip&0x02)?true:false;
+	
+	if(resolution==R640_480)
+	{
+	    show_640_480=1;
+	}
+}
+function default_all()
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+		resolution_sel.selectedIndex=1;
+		mode_sel.selectedIndex=0;
+		brightness_input.value=6;
+		contrast_input.value=4;
+		content_frame.default_all();
+		
+        set_M(3,0);
+        set_M(0,8);
+	}
+}
+function plus_brightness()
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+		val=brightness_input.value;
+		if (val++<15)
+		{
+		brightness_input.value=val;
+		content_frame.plus_brightness(val);
+		}
+	}
+}
+function minus_brightness()
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+		val=brightness_input.value;
+		if (val-->0)
+		{
+		brightness_input.value=val;
+		content_frame.minus_brightness(val);
+		}
+	}	
+}
+function plus_contrast()
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+		val=contrast_input.value;
+		if (val++<6)
+		{
+		contrast_input.value=val;
+		content_frame.plus_contrast(val);
+		}
+	}
+}	
+function minus_contrast()
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+		val=contrast_input.value;
+		if (val-->0)
+		{
+		contrast_input.value=val;
+		content_frame.minus_contrast(val);
+		}
+	}
+} 
+function set_mid(v)	
+{
+   if(v==1)
+   content_frame.location="adsl.htm";
+   else if(v==2)
+   content_frame.location="upnp.htm";
+   else if(v==3)
+   content_frame.location="ddns.htm";
+   else if(v==4)
+   content_frame.location="wireless.htm";
+   else if(v==5)
+   content_frame.location="ip.htm";
+   else if(v==6)
+   content_frame.location="status.htm";
+   else if(v==7)
+   content_frame.location="alias.htm";
+   else if(v==8)
+   content_frame.location="datetime.htm";
+   else if(v==9)
+   content_frame.location="user.htm";
+   else if(v==10)
+   content_frame.location="mail.htm";
+   else if(v==11)
+   content_frame.location="ftp.htm";
+   else if(v==12)
+   content_frame.location="alarm.htm";
+   else if(v==13)
+   content_frame.location="VLC_live.htm";
+   else if(v==14)
+   content_frame.location="upgrade.htm";
+   else if(v==15)
+   {
+        //content_frame.restore_factory();
+        if (confirm(top.str_sure_restore))
+        {
+        reboot_seconds=30;
+        window.content_frame.location='restore_factory.cgi?next_url=reboot.htm';
+        }
+   }
+   else if(v==16)
+   {
+        //content_frame.reboot();
+        if (confirm(top.str_sure_reboot))
+        {
+        reboot_seconds=30;
+        window.content_frame.location='reboot.cgi?next_url=reboot.htm';
+        }
+   }
+   else if(v==17)
+   {
+        //content_frame.multidevice_config();
+   }
+   else if(v==18)
+   {
+        //content_frame.path_settings();
+   }
+   else if(v==19)
+   {
+       window.content_frame.location="decoder.htm";
+   }
+   else if(v==20)
+   {
+       window.content_frame.location="backup.htm";
+   }
+   else if(v==21)
+   {
+       window.content_frame.location="log.htm";
+   }
+   else if(v==22)
+   {
+       window.content_frame.location="ptz.htm";
+   }
+   else if(v==23)
+   {
+       window.content_frame.location="light.htm";
+   }
+   else if(v==24)
+   {
+       window.content_frame.location="msn.htm";
+   }
+
+   else
+       window.parent.parent.location.replace('index.htm');
+}
+
+function set_disabled(st)
+{
+//table_other.disabled=st;
+//table_system.disabled=st;
+//table_net.disabled=st;
+//table_multi.disabled=st;
+//md1.disabled=st;
+//md2.disabled=st;
+//md3.disabled=st;
+//md4.disabled=st;
+//md5.disabled=st;
+//md6.disabled=st;
+//md7.disabled=st;
+//md8.disabled=st;
+//md9.disabled=st;
+//md10.disabled=st;
+//md11.disabled=st;
+//md12.disabled=st;
+//md13.disabled=st;
+//md14.disabled=st;
+//md15.disabled=st;
+//md16.disabled=st;
+//md17.disabled=st;
+//md18.disabled=st;
+//md19.disabled=st;
+//md20.disabled=st;
+//md21.disabled=st;
+//md22.disabled=st;
+//md23.disabled=st;
+//md24.disabled=st;
+}
+
+function set_img(i)
+{/*
+	if(l_index==0)
+	{ 
+		if(i==1)
+		{
+		document.Image16.src="images/f1_1.gif";
+		document.Image17.src="images/f2.gif";
+		document.Image31.src="images/t1_1.gif";
+		content_frame.x_onclick(1);
+		show_mode=1;
+		}
+		else if(i==4)
+		{
+		document.Image16.src="images/f1.gif";
+		document.Image17.src="images/f2_2.gif";
+		document.Image31.src="images/t1_1.gif";
+		content_frame.x_onclick(4);
+		show_mode=4;
+		}
+		else
+		{
+		document.Image16.src="images/f1.gif";
+		document.Image17.src="images/f2.gif";
+		document.Image31.src="images/t1_2.gif";
+		content_frame.x_onclick(9);
+		show_mode=9;
+		}
+	}*/
+}
+function hidd()
+{
+	apDiv1.style.display='none';
+   	apDiv2.style.display='none';
+   	apDiv3.style.display='none';
+   	apDiv4.style.display='none';
+   	apDiv5.style.display='none';
+//   	apDiv6.style.display='none';
+   	document.setimg_apDiv1.src="images/j1.gif";
+  	document.setimg_apDiv2.src="images/j1.gif";
+   	document.setimg_apDiv3.src="images/j1.gif";
+   	document.setimg_apDiv4.src="images/j1.gif";
+   	document.setimg_apDiv5.src="images/j1.gif";
+//   	document.setimg_apDiv6.src="images/j1.gif";
+}
+function set_action(v)
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	content_frame.set_action(v);
+	}
+}
+function set_flip(t,d)
+{
+    hideallpre();
+    
+    if(l_index==0)
+    {
+    content_frame.set_flip(t,d);
+    }
+}
+function set_M(v,_v)
+{
+    hideallpre();
+    
+    if(l_index==0)
+    {
+        content_frame.set_M(v,_v);
+        if(v==0)
+        {
+            if(_v==R640_480)
+            {
+                show_640_480=1;
+            }
+            else
+            {
+                show_640_480=0;
+            }
+        }
+    }
+}	
+function set_apDiv(v)
+{
+    hideallpre();
+
+   if(v!=1 && v!=5)
+   {
+   	    ad_index=v;
+   	    if(l_index==0)
+   	    {
+   	        set_disabled(true);
+   	        content_frame.vlc_stop();
+   	        l_index=1;
+   	    }
+       	
+   	    if(v==2)
+   	    {
+   	        content_frame.location='status.htm';
+   	    }
+   	    else if(v==3)
+   	    {
+   	        content_frame.location='mail.htm';
+   	    }
+   	    else if(v==4)
+   	    {
+   	        content_frame.location='ip.htm';
+   	    }
+   	    else if(v==6)
+   	    {
+   	        content_frame.location='upgrade.htm';
+   	    }
+   }
+   else
+   {
+   	    if(l_index!=0)
+   	    {
+   	        set_disabled(true);
+		    show_mode=1;	
+   	        content_frame.location="VLC_live.htm";
+   	    }
+   	    l_index=0;
+   }
+   
+   hidd();
+   
+   if(v==1)
+   {
+        document.setimg_apDiv1.src="images/j3.gif";
+   }
+   else if(v==2)
+   {
+        set_divleft_func('apDiv2', 2);
+        apDiv2.style.display='block';
+        document.setimg_apDiv2.src="images/j3.gif";
+   }
+   else if(v==3)
+   {
+        set_divleft_func('apDiv3', 3);
+        apDiv3.style.display='block';
+        document.setimg_apDiv3.src="images/j3.gif";
+   }
+   else if(v==4)
+   {
+        set_divleft_func('apDiv4', 4);
+        apDiv4.style.display='block';
+        document.setimg_apDiv4.src="images/j3.gif";
+   }
+   else if(v==5)
+   {
+     if(show_mode==1)
+     {
+       if(show_640_480==1)
+       {
+          set_divleft_func('apDiv51', 51);  
+          apDiv51.style.display='block';
+       }
+       else
+       {
+          set_divleft_func('apDiv5', 5);
+   	      apDiv5.style.display='block';
+   	   }
+   	 }
+     else
+     {
+        set_divleft_func('apDiv51', 51); 
+   	    apDiv51.style.display='block';
+   	 }
+     document.setimg_apDiv5.src="images/j3.gif";
+   }
+//   else
+//   {
+//        set_divleft_func('apDiv6', 6);    
+//        apDiv6.style.display='block';
+//        document.setimg_apDiv6.src="images/j3.gif";
+//   }
+}
+
+//preset--------begin//
+function getX(elem)
+{
+    var x = 0;
+    while(elem)
+    {
+        x = x + elem.offsetLeft;
+        elem = elem.offsetParent;
+    }
+    return x;
+}
+function getY(elem)
+{
+    var y = 0;
+    while(elem)
+    {
+        y = y + elem.offsetTop;
+        elem = elem.offsetParent;
+    }
+    return y;
+}
+function showprepos(panel,btn)
+{	
+    hideallpre();
+
+    var tb=document.getElementById(panel);
+    var curpos=document.getElementById(btn);
+
+    var nleft=getX(curpos);
+    var ntop=getY(curpos);
+
+    if(panel=='div_usepreset')
+    {
+        tb.style.left=nleft-90;
+        tb.style.top=ntop+10;
+        tb.style.display = "block";
+    }
+    else
+    {
+        tb.style.left=nleft+20;
+        tb.style.top=ntop+10;
+        tb.style.display = "block";
+    }
+}
+function hideallpre()
+{
+    hideprepos('div_setpreset');
+    hideprepos('div_usepreset');
+}
+function hideprepos(panel)
+{
+    var tb=document.getElementById(panel);
+    tb.style.display = "none";
+}
+function set_preset(cmd)
+{
+    if(l_index==0)
+	{
+	    content_frame.set_preset(cmd);
+	}
+}
+function use_preset(cmd)
+{
+    if(l_index==0)
+	{
+	    content_frame.use_preset(cmd);
+	}
+}
+//preset--------end--//
+
+</script>
+</head>
+
+<body onload="body_onload()">
+<div id="div_setpreset" style="display:none;position:absolute; left:100px; top:100px; width:101px; height:104px; z-index:1">
+  <table border="1" cellpadding="0" cellspacing="0" bgcolor="#a1fa82">
+    <tr> 
+      <td width="20"><div align="center"><span class="curspan3" onclick="set_preset(30);hideprepos('div_setpreset')">&nbsp;1&nbsp;</span></div></td>
+      <td width="20"><div align="center"><span class="curspan3" onclick="set_preset(32);hideprepos('div_setpreset')">&nbsp;2&nbsp;</span></div></td>
+      <td width="20"><div align="center"><span class="curspan3" onclick="set_preset(34);hideprepos('div_setpreset')">&nbsp;3&nbsp;</span></div></td>
+      <td width="20"><div align="center"><span class="curspan3" onclick="set_preset(36);hideprepos('div_setpreset')">&nbsp;4&nbsp;</span></div></td>
+    </tr>
+    <tr>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(38);hideprepos('div_setpreset')">&nbsp;5&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(40);hideprepos('div_setpreset')">&nbsp;6&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(42);hideprepos('div_setpreset')">&nbsp;7&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(44);hideprepos('div_setpreset')">&nbsp;8&nbsp;</span></div></td>
+    </tr>
+    <tr>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(46);hideprepos('div_setpreset')">&nbsp;9&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(48);hideprepos('div_setpreset')">&nbsp;10&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(50);hideprepos('div_setpreset')">&nbsp;11&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(52);hideprepos('div_setpreset')">&nbsp;12&nbsp;</span></div></td>
+    </tr>
+    <tr>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(54);hideprepos('div_setpreset')">&nbsp;13&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(56);hideprepos('div_setpreset')">&nbsp;14&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(58);hideprepos('div_setpreset')">&nbsp;15&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="hideprepos('div_setpreset')">X</span></div></td>
+    </tr>
+  </table>
+</div>
+
+<div id="div_usepreset" style="display:none;position:absolute; left:100px; top:100px; width:101px; height:104px; z-index:1">
+  <table border="1" cellpadding="0" cellspacing="0" bgcolor="#a1fa82">
+    <tr>
+      <td width="20"><div align="center"><span class="curspan3" onclick="use_preset(31);hideprepos('div_usepreset')">&nbsp;1&nbsp;</span></div></td>
+      <td width="20"><div align="center"><span class="curspan3" onclick="use_preset(33);hideprepos('div_usepreset')">&nbsp;2&nbsp;</span></div></td> 
+      <td width="20"><div align="center"><span class="curspan3" onclick="use_preset(35);hideprepos('div_usepreset')">&nbsp;3&nbsp;</span></div></td>
+      <td width="20"><div align="center"><span class="curspan3" onclick="use_preset(37);hideprepos('div_usepreset')">&nbsp;4&nbsp;</span></div></td>
+    </tr>
+    <tr>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(39);hideprepos('div_usepreset')">&nbsp;5&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(41);hideprepos('div_usepreset')">&nbsp;6&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(43);hideprepos('div_usepreset')">&nbsp;7&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(45);hideprepos('div_usepreset')">&nbsp;8&nbsp;</span></div></td>
+    </tr>
+    <tr>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(47);hideprepos('div_usepreset')">&nbsp;9&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(49);hideprepos('div_usepreset')">&nbsp;10&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(51);hideprepos('div_usepreset')">&nbsp;11&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(53);hideprepos('div_usepreset')">&nbsp;12&nbsp;</span></div></td> 
+    </tr>
+    <tr>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(55);hideprepos('div_usepreset')">&nbsp;13&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(57);hideprepos('div_usepreset')">&nbsp;14&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(59);hideprepos('div_usepreset')">&nbsp;15&nbsp;</span></div></td> 
+      <td><div align="center"><span class="curspan3" onclick="hideprepos('div_usepreset')">X</span></div></td>
+    </tr>
+  </table>
+</div>
+
+<div id="apDiv1" class="ap1"  style="display:none; background-color:#FFFFFF;	line-height: 24px;" onmouseover="apDiv1.style.display='block';" onmouseout="apDiv1.style.display='none';">
+  <table width="130" border="0" align="center" cellpadding="0" cellspacing="0">
+    <tr>
+      <td><div align="left"><a id="md13" href="javascript:set_mid(13)" class="f_ta"><script>document.write(top.str_livevideo)</script></a></div></td>
+    </tr>
+  </table>
+</div>
+<div id="apDiv5" class="ap1"  style="display:none; background-color:#FFFFFF;	line-height: 24px;" onmouseover="this.style.display='block';" onmouseout="this.style.display='none';">
+  <table width="170" border="0" align="center" cellpadding="0" cellspacing="0">
+    <tr>
+    <td>
+    <input id="image_reversal" type="checkbox" onclick="set_flip(1,this.checked)"><script>document.write(top.str_reversal);</script>
+    </td>
+    </tr>
+    
+    <tr>
+    <td>
+    <input id="image_mirror" type="checkbox" onclick="set_flip(2,this.checked)"><script>document.write(top.str_mirror);</script>
+    </td>
+    </tr>
+
+  </table>
+</div>
+<div id="apDiv51" class="ap1"  style="display:none; background-color:#FFFFFF;	line-height: 24px;" onmouseover="apDiv51.style.display='block';" onmouseout="apDiv51.style.display='none';">
+  <table width="170" border="0" align="center" cellpadding="0" cellspacing="0">
+    <tr>
+    <td>
+    <input id="image_reversal1" type="checkbox" onClick="set_flip(1,this.checked)"><script>document.write(top.str_reversal);</script>
+    </td>
+    </tr>
+    
+    <tr>
+    <td>
+    <input id="image_mirror1" type="checkbox" onClick="set_flip(2,this.checked)"><script>document.write(top.str_mirror);</script>
+    </td>
+    </tr>
+  </table>
+</div>
+<!--<div id="apDiv6" class="ap1"  style="display:none; background-color:#FFFFFF;	line-height: 24px;" onmouseover="apDiv6.style.display='block';" onmouseout="apDiv6.style.display='none';">
+  <table width="200" border="0" align="left" cellpadding="0" cellspacing="0">
+   <tr>
+      <td><div align="left"><a id="md17" href="javascript:set_mid(17)" class="f_ta"></a></div></td>
+    </tr>
+    <tr>
+      <td><div align="left"><a id="md14" href="javascript:set_mid(14)" class="f_ta"><script>document.write(top.str_upgrade_firmware)</script></a></div></td>
+    </tr>
+    <tr>
+      <td><div align="left"><a id="md15" href="javascript:set_mid(15)" class="f_ta"><script>document.write(top.str_restore_factory)</script></a></div></td>
+    </tr>
+    <tr>
+      <td><div align="left"><a id="md16" href="javascript:set_mid(16)" class="f_ta"><script>document.write(top.str_reboot)</script></a></div></td>
+    </tr>
+  </table>
+</div>-->
+
+
+<div id="apDiv4" class="ap1" style="display:none; background-color:#FFFFFF; line-height: 24px;" onmouseover="apDiv4.style.display='block';" onmouseout="apDiv4.style.display='none';" >
+  
+  <table width="200" border="0" align="center" cellpadding="0" cellspacing="0">
+    <tr>
+      <td><div align="left"><a id="md5" href="javascript:set_mid(5)" class="f_ta"><script>document.write(top.str_network_config)</script></a></div></td>
+    </tr>
+    <tr>
+      <td><div align="left"><a id="md4" href="javascript:set_mid(4)" class="f_ta"><script>document.write(top.str_wireless_config)</script></a></div></td>
+    </tr>
+    <tr>
+      <td><div align="left"><a id="md1" href="javascript:set_mid(1)" class="f_ta"><script>document.write(top.str_adsl_config)</script></a></div></td>
+    </tr>
+    <tr>
+      <td><div align="left"><a id="md2" href="javascript:set_mid(2)" class="f_ta"><script>document.write(top.str_upnp_config)</script></a></div></td>
+    </tr>
+    <tr>
+      <td><div align="left"><a id="md3" href="javascript:set_mid(3)" class="f_ta"><script>document.write(top.str_ddns_config)</script></a></div></td>
+    </tr>
+ 
+</table></div>
+
+<div id="apDiv2" class="ap1"  style="display:none; background-color:#FFFFFF;	line-height: 24px;" onmouseover="apDiv2.style.display='block';" onmouseout="apDiv2.style.display='none';">
+  <table width="200" border="0" align="center" cellpadding="0" cellspacing="0">
+    <tr>
+      <td width="156"><a id="md6" href="javascript:set_mid(6)" class="f_ta"><script>document.write(top.str_dev_info)</script></a></td>
+    </tr>
+    <tr>
+      <td><a id="md7" href="javascript:set_mid(7)" class="f_ta"><script>document.write(top.str_alias_config)</script></a></td>
+    </tr>
+    <tr>
+      <td><a id="md8" href="javascript:set_mid(8)" class="f_ta"><script>document.write(top.str_datetime_config)</script></a></td>
+    </tr>
+    <tr>
+      <td><a id="md9" href="javascript:set_mid(9)" class="f_ta"><script>document.write(top.str_users_config)</script></a></td>
+    </tr>
+    <!--
+    <tr>
+      <td><a id="md19" href="javascript:set_mid(19)" class="f_ta"><script>document.write(top.str_decoder_config)</script></a></td>
+    </tr>
+    -->
+    <tr>
+      <td><a id="md22" href="javascript:set_mid(22)" class="f_ta"><script>document.write(top.str_ptz_config)</script></a></td>
+    </tr>
+    <tr>
+      <td><a id="md23" href="javascript:set_mid(23)" class="f_ta"><script>document.write(top.str_light_config)</script></a></td>
+    </tr>
+    <tr>
+      <td><a id="md20" href="javascript:set_mid(20)" class="f_ta"><script>document.write(top.str_backup_restore1)</script></a></td>
+    </tr>
+    <tr>
+      <td><a id="md21" href="javascript:set_mid(21)" class="f_ta"><script>document.write(top.str_log)</script></a></td>
+    </tr>
+     <!--新增加-->
+    <tr>
+      <td><a id="md24" href="javascript:set_mid(24)" class="f_ta"><script>document.write(top.str_msn_config)</script></a></td>
+    </tr>
+    
+    <tr>
+      <td><a id="md17" href="javascript:set_mid(17)" class="f_ta"></a></td>
+    </tr>
+    <tr>
+      <td><a id="md14" href="javascript:set_mid(14)" class="f_ta"><script>document.write(top.str_upgrade_firmware)</script></a></td>
+    </tr>
+    <tr>
+      <td><a id="md15" href="javascript:set_mid(15)" class="f_ta"><script>document.write(top.str_restore_factory)</script></a></td>
+    </tr>
+    <tr>
+      <td><a id="md16" href="javascript:set_mid(16)" class="f_ta"><script>document.write(top.str_reboot)</script></a></td>
+    </tr>
+  </table>
+</div>
+<div id="apDiv3"class="ap1" style="display:none; background-color:#FFFFFF;	line-height: 24px;" onmouseover="apDiv3.style.display='block';" onmouseout="apDiv3.style.display='none';">
+  <table width="200" border="0" align="center" cellpadding="0" cellspacing="0">
+    <tr>
+      <td width="129"><a id="md10" href="javascript:set_mid(10)" class="f_ta"><script>document.write(top.str_mail_config)</script></a></td>
+    </tr>
+    <tr>
+      <td><a href="javascript:set_mid(11)" id="md11" class="f_ta"><script>document.write(top.str_ftp_config)</script></a></td>
+    </tr>
+    <tr>
+      <td><a id="md12" href="javascript:set_mid(12)" class="f_ta"><script>document.write(top.str_alarm_config)</script></a></td>
+    </tr>
+    <tr>
+      <td><a id="md18" href="javascript:set_mid(18)" class="f_ta"></a></td>
+    </tr>
+  </table>
+</div>
+
+
+<table width="800" border="0" align="center" cellpadding="0" cellspacing="0" class="t_22">
+  <tr>
+    <td width="790" class="l2"><img src="images/top2.gif" width="800" height="58" /></td>
+</tr>
+  <tr>
+    <td><table width="800" border="0" cellpadding="0" cellspacing="0" bgcolor="#D6D5D5">
+      <tr>
+        <td width="152" height="32" class="l3" ><table width="152" border="0" cellspacing="0" cellpadding="0">
+          <tr>
+            <td width="30">&nbsp;</td>
+            <td width="20"><img name="setimg_apDiv1" src="images/j1.gif" width="18" height="16" /></td>
+            <td width="96"><a href="javascript:set_apDiv(1);" target="_self" class="f5"><script>document.write(top.str_livevideo);</script></a></td>
+          </tr>
+        </table></td>
+        
+        <td width="110"><table width="0" border="0" align="center" cellpadding="0" cellspacing="0">
+        </table></td>
+        
+        <td width="110"><table width="82" border="0" align="center" cellpadding="0" cellspacing="0">  
+        </table></td>
+        
+        <td width="110"><table width="0" border="0" align="center" cellpadding="0" cellspacing="0">
+        </table></td>
+        
+        <td width="111"><table width="81" border="0" align="center" cellpadding="0" cellspacing="0">
+        </table></td>
+        
+        <td width="118"><table width="118" border="0" align="center" cellpadding="0" cellspacing="0">
+        </table></td>
+        
+        <td width="110" class="l2_1"><table width="110" border="0" align="center" cellpadding="0" cellspacing="0">
+          <tr>
+            <td width="110" align="center"><a href="snapshot.cgi" target="_blank" class="f10"><script>document.write(top.str_snapshot)</script></a></td>
+          </tr>
+        </table></td>
+       
+      </tr>
+    </table></td>
+  </tr>
+  <tr>
+    <td><table width="770" border="0" cellspacing="0" cellpadding="0">
+      <tr>
+        <td width="152"><table width="152" border="0" cellspacing="0" cellpadding="0">
+          <tr bgcolor="#D6D5D5">
+            <td height="32" ><table border="0" cellpadding="0" cellspacing="0">
+
+             <!-- <tr>
+                <td height="42" class="l3"><table width="152" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td width="30">&nbsp;</td>
+                    <td width="20"><img name="setimg_apDiv6" src="images/j1.gif" width="18" height="16" /></td>
+                    <td width="96"><a id="table_multi" href="javascript:set_apDiv(6);" class="f5"><script>document.write(top.str_multi);</script></a><a href="#" target="_self" class="f5"></a></td>
+                  </tr>
+                </table></td>
+              </tr>-->
+              
+              <tr>
+                <td height="52" class="l3"><table width="152" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td width="30">&nbsp;</td>
+                    <td width="20"><img name="setimg_apDiv4" src="images/j1.gif" width="18" height="16" /></td>
+                    	<td width="96"><a id="table_net" href="javascript:set_apDiv(4);" class="f5"><script>document.write(top.str_net);</script></a></td>
+                  </tr>
+                </table></td>
+              </tr>
+              <tr>
+                <td height="52" class="l3"><table width="146" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td width="30">&nbsp;</td>
+                    <td width="20"><img name="setimg_apDiv5" src="images/j1.gif" width="18" height="16" /></td>
+                    <td width="96"><a href="javascript:set_apDiv(5);" class="f5"><script>document.write(top.str_img);</script></a><a href="#" class="f5" onmousedown="apDiv1.style.display='block';" onmouseout="apDiv1.style.display='none';"></a><a href="#" class="f5"></a><a href="#" target="_self" class="f5"></a></td>
+                  </tr>
+                </table></td>
+              </tr>
+              <tr>
+                <td height="52" class="l3"><table width="146" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td width="30">&nbsp;</td>
+                    <td width="20"><img name="setimg_apDiv2" src="images/j1.gif" width="18" height="16" /></td>
+                    <td width="96"><a id="table_system"  href="javascript:set_apDiv(2);" class="f5"><script>document.write(top.str_system);</script></a><a href="#" class="f5" onmousedown="apDiv1.style.display='block';" onmouseout="apDiv1.style.display='none';"></a><a href="#" class="f5"></a><a href="#" target="_self" class="f5"></a></td>
+                  </tr>
+                </table></td>
+              </tr>
+              <tr>
+                <td height="52" class="l3"><table width="146" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td width="30">&nbsp;</td>
+                    <td width="20"><img name="setimg_apDiv3" src="images/j1.gif" width="18" height="16" /></td>
+                    <td width="96"><a id="table_other" href="javascript:set_apDiv(3);" class="f5"><script>document.write(top.str_other);</script></a><a href="#" class="f5" onmousedown="apDiv1.style.display='block';" onmouseout="apDiv1.style.display='none';"></a><a href="#" class="f5"></a><a href="#" target="_self" class="f5"></a></td>
+                  </tr>
+                </table></td>
+              </tr>
+            </table>            </td>
+          </tr>
+          <tr>
+            <td class="l4"><table width="100" border="0" cellpadding="0" cellspacing="0" bgcolor="#D6D5D5">
+              <tr>
+                <td height="25" colspan="2">
+                <table width="151" border="0" align="center" cellpadding="0" cellspacing="0" class="t1">  
+                </table>
+                </td>
+              </tr>
+              
+              
+              <tr>
+                <td colspan="2"><table width="0" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td width="57" class="f2"><script>document.write(top.str_resolution);</script></td>
+                    <td width="56" align="center">
+                    <SELECT id="resolution_sel" style="width:80px" class="s4" onChange="set_M(0,this.value)">
+                    <option value="2">160&times;120</option>
+                    <option value="8">320&times;240</option>
+                    <option value="32">640&times;480</option></SELECT></td>
+                    <td>
+                    </td>
+                  </tr>
+                </table></td>
+                
+              </tr>
+              <tr>
+                <td colspan="2"><table width="0" border="0" cellspacing="0" cellpadding="0">
+                    <tr>
+                      <td width="57" class="f2"><script>document.write(top.str_mode)</script></td>
+                      <td width="56" align="center">
+                      <SELECT class="s4" id="mode_sel" style="width:80px" onChange="set_M(3,this.value)">
+                      <OPTION value="0">&nbsp;50 Hz&nbsp;</OPTION><OPTION value="1">
+                      &nbsp;60 Hz&nbsp;</OPTION>
+                      <OPTION value="2">
+                      <script>document.write(top.str_outdoor);</script>
+                      </OPTION></SELECT></td>
+                      <td></td>
+                    </tr>
+                </table></td>
+              
+              </tr>
+              <tr>
+                <td><table width="0" border="0" cellspacing="0" cellpadding="0">
+                    <tr>
+                      <td width="56" class="f2"><script>document.write(top.str_brightness)</script></td>
+                      <td width="35"><img onclick="javascript:minus_brightness()" src="images/a11.gif" width="24" height="15" /></td>
+                      <td width="22">
+                        <label>
+                        <input name="brightness_input" readonly type="text" class="lab1" id="brightness_input" size="2" maxlength="2" />
+                        </label>
+		      </td>
+                    </tr>
+                </table></td>
+                <td><div align="center"><img onclick="javascript:plus_brightness()" src="images/a22.gif" width="24" height="15" /></div></td>
+              </tr>
+              <tr>
+                <td><table width="0" border="0" cellspacing="0" cellpadding="0">
+                    <tr>
+                      <td width="56" class="f2"><script>document.write(top.str_contrast)</script></td>
+                      <td width="35"><img onclick="javascript:minus_contrast()" src="images/a11.gif" width="24" height="15" /></td>
+                      <td width="22">
+                        <label>
+                        <input name="contrast_input" readonly type="text" class="lab1" id="contrast_input" size="2" maxlength="2" />
+                        </label>
+		      </td>
+                    </tr>
+                </table></td>
+                <td><div align="center"><img onclick="javascript:plus_contrast()" src="images/a22.gif" width="24" height="15" /></div></td>
+              </tr>
+              <tr>
+                <td colspan="2"><table width="0" border="0" align="center" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td width="70"><a href="javascript:default_all();" class="f4"><script>document.write(top.str_default)</script></a></td>
+                  </tr>
+                </table></td>
+              </tr>
+              
+              <!--
+              <tr>
+                <td colspan="2">&nbsp;</td>
+              </tr>
+              -->
+              <tr>
+                <td class="s_ht1"></td>
+              </tr>                
+              
+              <tr>
+                <td colspan="2"><table width="146" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td><table width="0" border="0" align="center" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td><img onMouseDown="leftup_onmousedown()" onMouseUp="leftup_onmouseup()" src="images/s1_1.gif" name="Image22" width="42" height="35" border="0" id="Image22" /></td>
+                        <td><img onMouseDown="up_onmousedown()" onMouseUp="up_onmouseup()" src="images/s2_1.gif" name="Image23" width="22" height="35" border="0" id="Image23" /></td>
+                        <td><img onMouseDown= "rightup_onmousedown()" onMouseUp="rightup_onmouseup()" src="images/s3_1.gif" name="Image24" width="38" height="35" border="0" id="Image24" /></td>
+                      </tr>
+                    </table></td>
+                  </tr>
+                  <tr>
+                    <td><table width="0" border="0" align="center" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td><img onMouseDown="left_onmousedown()" onMouseUp="left_onmouseup()" src="images/s4_1.gif" name="Image25" width="40" height="27" border="0" id="Image25" /></td>
+                        <td>
+<img src="images/s5_1.gif" id="gocenter" onClick="center_onclick()" name="Image42" width="24" height="27" border="0" id="Image42" /></td>
+                        <td>
+<img onMouseDown="right_onmousedown()" onMouseUp="right_onmouseup()" src="images/s6_1.gif" name="Image27" width="38" height="27" border="0" id="Image27" /></td>
+                      </tr>
+                    </table></td>
+                  </tr>
+                  <tr>
+                    <td><table width="0" border="0" align="center" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td>
+                 <img onMouseDown="leftdown_onmousedown()" onMouseUp="leftdown_onmouseup()" src="images/s7_1.gif" name="Image28" width="40" height="39" border="0" id="Image28" /></td>
+                        <td>
+                        	<img onMouseDown="down_onmousedown()" onMouseUp="down_onmouseup()" src="images/s8_1.gif" name="Image29" width="24" height="39" border="0" id="Image29" /></td>
+                        <td>
+                        	<img onMouseDown="rightdown_onmousedown()" onMouseUp="rightdown_onmouseup()" src="images/s9_1.gif" name="Image30" width="38" height="39" border="0" id="Image30" /></td>
+                      </tr>
+                    </table></td>
+                  </tr>
+                </table></td>
+              </tr>
+              
+              <!--
+              <tr>
+                <td colspan="2">&nbsp; </td>
+              </tr>
+              -->
+              <tr>
+                <td class="s_ht0"></td>
+              </tr>
+              
+              <tr class="hang1">
+                <td colspan="2"><table width="0" border="0" align="center" cellpadding="0" cellspacing="0" class="hang1">
+                  <tr>
+                    <td width="42">
+                    	<a id="a_setpos" href="javascript:hideprepos('div_usepreset');javascript:showprepos('div_setpreset','a_setpos')">
+                          <img id="img_setpre" src="images/set_preset.gif" name="img_setpre" width="31" height="23" border="0"/>
+                    	</a>
+                    </td>
+                    <td width="42"></td>
+                    <td width="42">
+                      <a id="a_usepos" href="javascript:hideprepos('div_setpreset');javascript:showprepos('div_usepreset','a_usepos')">
+                    	<img id="img_usepre" src="images/use_preset.gif" name="img_usepre" width="29" height="23" border="0"/>
+                      </a>
+                    </td>
+                  </tr>
+                </table></td>
+              </tr>
+              
+              <!--
+              <tr>
+                <td colspan="2">&nbsp; </td>
+              </tr>
+              -->
+              <tr>
+                <td class="s_ht0"></td>
+              </tr>
+              
+              <tr class="hang1">
+                <td colspan="2"><table width="0" border="0" align="center" cellpadding="0" cellspacing="0" class="hang1">
+                  <tr>
+                    <td width="42">
+                    	<a href="javascript:vpatrol_onclick()">
+                    		<img id="vpatrol" src="images/d1.gif" name="vpatrol" width="31" height="23" border="0"/></a></td>
+                    <td width="42"><a href="javascript:hpatrol_onclick()">
+                    	<img id="hpatrol" src="images/d2.gif" name="hpatrol width="30" height="23" border="0"/></a></td>
+                    <td width="42"><a href="javascript:decoder_control(IO_ON)">
+                    	<img id="switchon" src="images/d3.gif" name="switchon" width="29" height="23" border="0"/></a></td>
+                  </tr>
+                </table></td>
+              </tr>
+              
+              <!--
+              <tr>
+                <td colspan="2">&nbsp;</td>
+              </tr>
+              -->
+              <tr>
+                <td class="s_ht0"></td>
+              </tr>
+              
+              <tr class="hang1">
+                <td colspan="2"><table width="0" border="0" align="center" cellpadding="0" cellspacing="0" class="hang1">
+                  <tr>
+                    <td width="42"><a href="javascript:vpatrolstop_onclick()">
+                    	<img id="vpatrolstop" src="images/d4.gif" name="Image40" width="29" height="25" border="0"/></a></td>
+                    <td width="42"><a href="javascript:hpatrolstop_onclick()">
+                    	<img id="hpatrolstop" src="images/d4.gif" name="Image41" width="29" height="25" border="0"/></a></td>
+                    <td width="42"><a href="javascript:decoder_control(IO_OFF)">
+                    	<img id="switchoff" src="images/d6.gif" name="Image36" width="29" height="24" border="0"/></a></td>
+                  </tr>
+                </table></td>
+              </tr>
+              
+              <tr>
+                <td colspan="2">&nbsp;&nbsp;</td>
+              </tr>
+              
+            </table></td>
+          </tr>
+        </table></td>
+        <td width="648" bgcolor="#FFFFFF" align="center" valign="top">
+            <IFRAME border="0" frameborder="no" class="l2_2" id="content_frame" NAME="content_frame" src="VLC_live.htm" width=648 height=555 marginwidth=0 marginheight=0 SCROLLING="auto"></IFRAME>
+        </td>
+      </tr>
+    </table></td>
+  </tr>
+</body>
+</html>
