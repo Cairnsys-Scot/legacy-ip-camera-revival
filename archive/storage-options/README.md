@@ -1,12 +1,14 @@
-# Storage Options PTZ IP Camera
+# Storage Options PTZ IP Camera · Earlier release
+
+> **Archived instructions.** For the current firmware, use the [Storage Options hardware and download guide](../../cameras/storage-options/README.md). Keep the System and Web UI files from the same release together.
 
 ![Black Storage Options PTZ IP camera with infrared LEDs and Wi-Fi antenna](./camera.jpg)
 
 > **Do not install either file unless your camera's PCB matches this photograph.** Disconnect power before inspection. With the Ethernet socket at the bottom, look for **APM-MJPEG-PT-V1.2** along the top edge and `2011.1.17` below it. Check the component layout, 4 MiB S29GL032N flash and both original versions. If anything differs or is uncertain, stop.
 
-[![Storage Options APM-MJPEG-PT-V1.2 main PCB](../cameras/storage-options/storage%20options%20newer%20chipset.jpg)](../cameras/storage-options/storage%20options%20newer%20chipset.jpg)
+[![Storage Options APM-MJPEG-PT-V1.2 main PCB](../../cameras/storage-options/storage%20options%20newer%20chipset.jpg)](../../cameras/storage-options/storage%20options%20newer%20chipset.jpg)
 
-See the [board identification guide](../cameras/storage-options/README.md) for further checks. The offline generator linked there is for the newer firmware release. Keep both files from the same release together.
+See the [board identification guide](../../cameras/storage-options/README.md) for further checks. The offline generator linked there is for the newer firmware release. Keep both files from the same release together.
 
 **[Open the Cairnsys firmware download page](https://cairnsys-scot.github.io/legacy-ip-camera-revival/)**
 

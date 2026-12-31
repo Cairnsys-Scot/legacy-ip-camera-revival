@@ -74,7 +74,7 @@ The 30 December 2026 packages were checked offline against the existing releases
 
 ## Earlier Storage Options release
 
-The [original installation guide](./Storage%20Options%20PTZ%20IP%20Camera/) includes a photo of the tested camera. The [existing download page](https://cairnsys-scot.github.io/legacy-ip-camera-revival/) is for that earlier release. Use the matching offline generator above for the current builds. Keep the System and Web UI files from the same release together.
+The [Storage Options archive](./archive/storage-options/) contains the original installation guide, camera photo and earlier listen-only Web UI with its source files. The [existing download page](https://cairnsys-scot.github.io/legacy-ip-camera-revival/) is for that earlier release. Use the matching offline generator above for the current builds. Keep the System and Web UI files from the same release together.
 
 ## Tell us about your camera
 
