@@ -29,6 +29,9 @@
 !/cameras/storage-options/
 /cameras/*/*
 !/cameras/*/download.html
+!/cameras/*/README.md
+!/cameras/cnm/CNM PCB.jpg
+!/cameras/storage-options/storage options newer chipset.jpg
 !/cameras/*/https.html
 !/cameras/*/model.json
 !/cameras/*/web-files.txt

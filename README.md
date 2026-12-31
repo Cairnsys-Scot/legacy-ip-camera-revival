@@ -8,10 +8,14 @@ Cairnsys firmware modifications for two Winbond W90N745 IP cameras. Use a modern
 
 **Experimental firmware for the two tested 4 MiB boards only.** Match the camera, board and both original versions before proceeding. Similar-looking cameras can have different flash layouts. An incompatible update can prevent booting.
 
-| Camera | System version | Web UI version | Offline generator |
-| --- | --- | --- | --- |
-| CNM | 21.37.2.47 | 10.0.4.19 | [cameras/cnm/download.html](cameras/cnm/download.html) |
-| Storage Options PTZ, S29GL032N | 17.22.2.41 | 20.8.1.92 | [cameras/storage-options/download.html](cameras/storage-options/download.html) |
+> **Do not install either BIN unless the PCB matches the linked photograph.** Compare the printed board number and layout, flash capacity and both original firmware versions. Both cameras have a W90N745 processor, so that marking alone cannot identify the correct package.
+
+| Camera | PCB photo and checks | System | Web UI | Offline generator |
+| --- | --- | --- | --- | --- |
+| CNM | [55-54101G](cameras/cnm/README.md) | 21.37.2.47 | 10.0.4.19 | [cameras/cnm/download.html](cameras/cnm/download.html) |
+| Storage Options PTZ, S29GL032N | [APM-MJPEG-PT-V1.2](cameras/storage-options/README.md) | 17.22.2.41 | 20.8.1.92 | [cameras/storage-options/download.html](cameras/storage-options/download.html) |
+
+While signed in, check Device Info or Device Status, or read `sys_ver` and `app_ver` at `/get_status.cgi`. Keep the rest of that response private. If you have an original 4 MiB flash read, each offline page can compare the three factory firmware regions locally. A match still requires a physical PCB check.
 
 ## Get the two BIN files without compiling
 

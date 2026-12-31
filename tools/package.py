@@ -11,6 +11,8 @@ from link import align, attach, vendor_app
 
 MARK = b"\0CS-MIC-PER-DEVICE-SECRET-V1".ljust(49, b"\0")
 EMPTY = b"\0" * 49
+STOCK_SIZE = 0x400000
+STOCK_REGIONS = (("kernel", 0x20000), ("rom", 0xe0000), ("web", 0x200000))
 
 
 def model(camera):
@@ -19,7 +21,8 @@ def model(camera):
 
 def load_page(camera, page=None):
     html = (page or camera / "download.html").read_bytes()
-    parts = re.findall(rb"[a-zA-Z0-9+/=]{30000,}", html)
+    # Match only the two binary downloads. The PCB photograph is another large data URI.
+    parts = re.findall(rb"decode\('([a-zA-Z0-9+/=]{30000,})'\)", html)
     check(len(parts) == 2, "Expected two embedded packages")
     system, web = [base64.b64decode(part, validate=True) for part in parts]
     verify_release(camera, system, web)
@@ -50,10 +53,10 @@ def verify(camera, system, web):
 
 def stock(camera, path):
     info = model(camera)
-    check(path.stat().st_size == 0x400000, "Expected a 4 MiB stock flash dump")
+    check(path.stat().st_size == STOCK_SIZE, "Expected a 4 MiB stock flash dump")
     raw = path.read_bytes()
     parts = []
-    for name, start in (("kernel", 0x20000), ("rom", 0xe0000), ("web", 0x200000)):
+    for name, start in STOCK_REGIONS:
         data = raw[start:start + info[name+"_size"]]
         check(digest(data) == info[name+"_sha256"], "Unsupported stock " + name + " for " + camera.name)
         parts.append(data)

@@ -15,5 +15,8 @@
     "http_speaker": "3a2c68b75b091bd20358bf58879a748406db7657d407cda2e4594585d5a657bf",
     "micboot": "7cfb926cea5779044b10fe68fcbd02f098f92d71572f7903c3a806ec70203479",
     "micviewer": "7f84abc0fc963697f919ec69e27c199d73b5da1d6f3db63defa2e3379105c353"
-  }
+  },
+  "pcb": "55-54101G",
+  "pcb_date": "2012-04-16/CM",
+  "pcb_photo": "CNM PCB.jpg"
 }

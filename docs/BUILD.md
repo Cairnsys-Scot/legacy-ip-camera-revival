@@ -63,12 +63,15 @@ py -3.12 .\build.py cnm --stock "D:\Private\cnm-stock.bin"
 py -3.12 .\build.py storage-options --stock "D:\Private\storage-stock.bin"
 ```
 
+For a read-only check without compiling, open the extracted camera's `download.html` and expand **Optional check of an original flash backup**. It reads only the three reference regions locally. Both the checker and the packer use the offsets in `tools/package.py` and the lengths and SHA-256 values in `model.json`. A match cannot establish physical compatibility.
+
 The packer checks the kernel, ROMFS and Web UI regions against the selected model's sizes and SHA-256 values. Only ROMFS and Web UI content enter the upgrade files. The bootloader and settings are excluded. Keep the board checks intact.
 
 ## Editing the project
 
 | Change | Edit here |
 | --- | --- |
+| PCB reference | The JPEG named in each camera's `model.json` is embedded into its offline generator. Keep it outside `web/` so it stays out of both BIN files. |
 | HTTP pages and assets | `cameras/<camera>/web/` under the original paths. `web-files.txt` gives record order. Unchanged assets come from the selected input. |
 | HTTPS viewer | `cameras/<camera>/https.html`. The compiler rebuilds the embedded page and script hash. |
 | Microphone startup or CNM USB timing | `cameras/<camera>/mic_boot.c` or `cameras/cnm/clip_usb.c` |

@@ -15,5 +15,8 @@
     "http_speaker": "3a2c68b75b091bd20358bf58879a748406db7657d407cda2e4594585d5a657bf",
     "micboot": "b5256eb20d5a3052f553b98e207bb14886227cb1cd0e7db73b6192a458eb97e2",
     "micviewer": "4cc57e030000f152fea99f5064048a0ac2c047742fa8aaa16a7cd57ac2a27aa8"
-  }
+  },
+  "pcb": "APM-MJPEG-PT-V1.2",
+  "pcb_date": "2011.1.17",
+  "pcb_photo": "storage options newer chipset.jpg"
 }
