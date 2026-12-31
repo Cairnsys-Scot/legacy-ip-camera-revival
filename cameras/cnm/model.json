@@ -1,0 +1,22 @@
+{
+  "name": "CNM",
+  "system": "21.37.2.47",
+  "ui": "10.0.4.19",
+  "kernel_size": 712664,
+  "kernel_sha256": "fa5541e7ace911d93654618f5d72bc49d0e35d919cf029c14d0775d88878a3af",
+  "rom_size": 1038336,
+  "rom_sha256": "9c84b42c46302c6c3a5a4dc0af631116905e7c787dc1fefc4b653aa85dbe6807",
+  "web_size": 894192,
+  "web_sha256": "f9d75df99d32851ac98fd1350e7f3a7c7c8205c8e19fff4b0ba6476c4c4ead8f",
+  "system_template_sha256": "499e199fa14b7ca49dc80d542555f30915146a130bba45e83b5171d4d351f1e0",
+  "web_release_sha256": "e07e16ebae41eea498a3d85b803cc5683e81bb62f2d4cf9c8f4d80286ad63acc",
+  "arm_sha256": {
+    "clip": "9f3dd6e35c30dabac9884e6253880038fbe84a79c7b09fdf8bb1053b08209dfd",
+    "http_speaker": "3a2c68b75b091bd20358bf58879a748406db7657d407cda2e4594585d5a657bf",
+    "micboot": "7cfb926cea5779044b10fe68fcbd02f098f92d71572f7903c3a806ec70203479",
+    "micviewer": "7f84abc0fc963697f919ec69e27c199d73b5da1d6f3db63defa2e3379105c353"
+  },
+  "pcb": "55-54101G",
+  "pcb_date": "2012-04-16/CM",
+  "pcb_photo": "CNM PCB.jpg"
+}

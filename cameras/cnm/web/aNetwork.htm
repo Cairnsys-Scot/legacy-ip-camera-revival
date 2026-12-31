@@ -1,0 +1,81 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link href="./cssjs/topBar.css" rel="stylesheet" type="text/css">
+<title></title>
+</head>
+
+<body id="mynewbody"><center>
+
+<!--{{topBar.html--------------- -->
+<DIV id=wrapper>
+<script language="javascript">
+  var priValue=0;
+  if(top.pri===undefined) priValue=0;
+  else{
+  	priValue=parseInt(top.pri);
+	if(isNaN(priValue)) priValue=0;
+  }
+</script>
+<DIV id=header>
+<DIV id=topBanner>
+<img alt="Cairnsys" src="images/logo.gif"><strong class="csBrand">Legacy IP Camera Revival Project<br>Unofficial Web UI for CNM IP Cameras</strong>
+    <div id="topLink">
+	<table align="right">
+	<tr>
+	<script language="javascript">
+	if(priValue>=2) 
+	document.write('<td><a href="aReboot.htm"> '+top.str_reboot+'</a></td><td>&nbsp;|&nbsp;</td>');
+	else 
+	document.write('<td>&nbsp;</td><td>&nbsp;</td>');
+	</script>
+	<td><a href="index.htm"> <script>document.write(top.str_topBar_home)</script></a></td></tr>
+	</table></div>
+</DIV>
+
+<DIV id=navcontainer2 class="bi1">
+<UL class="bi1">
+  <script language="javascript">
+ if(priValue>=3) 
+  {
+	  if(top.browser==0)
+	  document.write('<LI><A href="monitor.htm">'+top.str_topBar_navi1+'</A><LI><A href="aNetwork.htm">'+
+	  top.str_topBar_navi2+'</A><LI><A href="aAlarm.htm">'+top.str_topBar_navi3+'</A><LI><a href="advanced.htm">'+
+	  top.str_advanced+'</a><LI><A href="aMaintain.htm">'+top.str_topBar_navi4+'</A><LI><A href="index.htm#audio">Audio settings</A>');	  
+	  else if(top.browser==1)
+	  document.write('<LI><A href="serverpush.htm">'+top.str_topBar_navi1+'</A><LI><A href="aNetwork.htm">'+
+	  top.str_topBar_navi2+'</A><LI><A href="aAlarm.htm">'+top.str_topBar_navi3+'</A><LI><a href="advanced.htm">'+
+	  top.str_advanced+'</a><LI><A href="aMaintain.htm">'+top.str_topBar_navi4+'</A><LI><A href="index.htm#audio">Audio settings</A>');	
+  }
+  else document.write('<LI><LI><LI><LI>');
+  </script>
+  </LI></UL></DIV>
+ 
+  
+  </DIV><!-- end header div -->
+</DIV>
+<!--}}topBar.html--------------- -->
+
+<table width="846" height="480" class="bkpadcol2 mid13" >
+<tr>
+<td width="846" height="460" >
+	<table class=" spaces5 mid15" width="100%" height="100%" border="0">
+	<tr>
+	<td width="670" height="460" class="bkpadcol2" >
+	<iframe  width="670" height="460" frameborder="0" scrolling="no" name="main" src="ip.htm"></iframe>
+	</td>
+	<td width="176" height="460" class="bkpadcol2">
+	
+	<iframe width="176" height="460" frameborder="0" scrolling="no" name="content" src="admin_contentNetwo.htm"></iframe>
+	
+	</td>
+	</tr>
+	</table>
+</td>
+</tr>
+<tr><td height="20" width="846"></td></tr>
+</table>
+</center>
+</body>
+</html>

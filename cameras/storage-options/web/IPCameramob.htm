@@ -1,0 +1,534 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>IP Camera</title>
+<script language="javascript" src="public.js"></script>
+<style type="text/css">
+</style>
+<link href="camera.css" rel="stylesheet" type="text/css" />
+<script> 
+document.write('<script src="get_camera_params.cgi?user='+top.user+'&pwd='+top.pwd+'"><\/script>');
+</script>
+<script language="javascript">
+var R320_240=8;
+var R640_480=32;
+var ptz_type=0;
+var PTZ_STOP=1;
+var TILT_UP=0;
+var TILT_UP_STOP=1;
+var TILT_DOWN=2;
+var TILT_DOWN_STOP=3;
+var PAN_LEFT=4;
+var PAN_LEFT_STOP=5;
+var PAN_RIGHT=6;
+var PAN_RIGHT_STOP=7;
+var PTZ_LEFT_UP=90;
+var PTZ_RIGHT_UP=91;
+var PTZ_LEFT_DOWN=92;
+var PTZ_RIGHT_DOWN=93;
+var PTZ_CENTER=25;
+var PTZ_VPATROL=26;
+var PTZ_VPATROL_STOP=27;
+var PTZ_HPATROL=28;
+var PTZ_HPATROL_STOP=29;
+var PTZ_PELCO_D_HPATROL=20;
+var PTZ_PELCO_D_HPATROL_STOP=21;
+var IO_ON=94;
+var IO_OFF=95;
+var count=0;
+var ptime=500;
+function decoder_control_2(command)
+{
+	action_zone.location='decoder_control.cgi?user='+top.user+'&pwd='+top.pwd+'&command='+command;
+}
+function camera_control_2(param,value)
+{
+    action_zone.location='camera_control.cgi?user='+top.user+'&pwd='+top.pwd+'&param='+param+'&value='+value;
+}
+function decoder_control(command)
+{
+    decoder_control_2(command);
+    reset_image();
+}
+function Pause(obj,iMinSecond)
+{
+    if (window.eventList==null) window.eventList=new Array();
+    var ind=-1;
+    for (var i=0;i<window.eventList.length;i++)
+    {
+        if (window.eventList[i]==null) 
+        {
+           window.eventList[i]=obj;
+           ind=i;
+           break;
+        }
+    }
+
+    if (ind==-1)
+    {
+        ind=window.eventList.length;
+        window.eventList[ind]=obj;
+    }
+    setTimeout("GoOn(" + ind + ")",iMinSecond);
+}
+function GoOn(ind)
+{
+    var obj=window.eventList[ind];
+    window.eventList[ind]=null;
+    if (obj.NextStep) obj.NextStep();
+    else obj();
+}
+function up_click()
+{
+    (flip&0x01)?decoder_control_2(TILT_DOWN):decoder_control_2(TILT_UP);
+    Pause(this,ptime);
+    this.NextStep=function()
+    {
+        if (!ptz_type)
+	        decoder_control_2(PTZ_STOP);
+        else if (flip&0x01)
+	        decoder_control_2(TILT_DOWN_STOP);
+        else	
+	        decoder_control_2(TILT_UP_STOP);   
+    }
+}
+function down_click()
+{
+    (flip&0x01)?decoder_control_2(TILT_UP):decoder_control_2(TILT_DOWN);
+    Pause(this,ptime);
+    this.NextStep=function()
+    {
+        if (!ptz_type)
+	        decoder_control_2(PTZ_STOP);
+        else if (flip&0x01)
+	        decoder_control_2(TILT_UP_STOP);
+        else
+	        decoder_control_2(TILT_DOWN_STOP);		
+    }
+}
+function left_click()
+{
+    (flip&0x02)?decoder_control_2(PAN_RIGHT):decoder_control_2(PAN_LEFT);
+    Pause(this,ptime);
+    this.NextStep=function()
+    {
+        if (!ptz_type)
+	        decoder_control_2(PTZ_STOP);
+        else if (flip&0x02)
+	        decoder_control_2(PAN_RIGHT_STOP);
+        else	
+	        decoder_control_2(PAN_LEFT_STOP);	
+	}
+}
+function right_click()
+{
+    (flip&0x02)?decoder_control_2(PAN_LEFT):decoder_control_2(PAN_RIGHT);
+    Pause(this,ptime);
+    this.NextStep=function()
+    {
+        if (!ptz_type)
+	        decoder_control_2(PTZ_STOP);
+        else if (flip&0x02)
+	        decoder_control_2(PAN_LEFT_STOP);
+        else	
+	        decoder_control_2(PAN_RIGHT_STOP);
+	}
+}
+function leftup_click()
+{
+    if (ptz_type)
+	    return;
+    if ((flip&0x03)==0x03)
+	    decoder_control_2(PTZ_RIGHT_DOWN);
+    else if (flip&0x02)
+	    decoder_control_2(PTZ_RIGHT_UP);
+    else if (flip&0x01)
+	    decoder_control_2(PTZ_LEFT_DOWN);
+    else		
+	    decoder_control_2(PTZ_LEFT_UP);
+    Pause(this,ptime);
+    this.NextStep=function()
+    {
+        if (!ptz_type) decoder_control_2(PTZ_STOP);
+    }
+}
+function rightup_click()
+{
+    if (ptz_type)
+	    return;
+    if ((flip&0x03)==0x03)
+	    decoder_control_2(PTZ_LEFT_DOWN);
+    else if (flip&0x02)
+	    decoder_control_2(PTZ_LEFT_UP);
+    else if (flip&0x01)
+	    decoder_control_2(PTZ_RIGHT_DOWN);
+    else		
+	    decoder_control_2(PTZ_RIGHT_UP);
+    Pause(this,ptime);
+    this.NextStep=function()
+    {
+        if (!ptz_type) decoder_control_2(PTZ_STOP);
+    }
+}
+function leftdown_click()
+{
+    if (ptz_type)
+	    return;
+    if ((flip&0x03)==0x03)
+	    decoder_control_2(PTZ_RIGHT_UP);
+    else if (flip&0x02)
+	    decoder_control_2(PTZ_RIGHT_DOWN);
+    else if (flip&0x01)
+	    decoder_control_2(PTZ_LEFT_UP);
+    else		
+	    decoder_control_2(PTZ_LEFT_DOWN);
+    Pause(this,ptime);
+    this.NextStep=function()
+    {
+        if (!ptz_type) decoder_control_2(PTZ_STOP);
+    }
+}
+function rightdown_click()
+{
+    if (ptz_type)
+	    return;
+    if ((flip&0x03)==0x03)
+	    decoder_control_2(PTZ_LEFT_UP);
+    else if (flip&0x02)
+	    decoder_control_2(PTZ_LEFT_DOWN);
+    else if (flip&0x01)
+	    decoder_control_2(PTZ_RIGHT_UP);
+    else		
+	    decoder_control_2(PTZ_RIGHT_DOWN);
+    Pause(this,ptime);
+    this.NextStep=function()
+    {
+        if (!ptz_type) decoder_control_2(PTZ_STOP);
+    }
+}
+function center_onclick() 
+{
+	gocenter.src="images/s5.gif"
+	if (!ptz_type) decoder_control_2(PTZ_CENTER);
+}
+function vpatrol_onclick() 
+{
+	vpatrol.src="images/d1_1.gif";
+    if (!ptz_type) decoder_control_2(PTZ_VPATROL);
+    reset_image();
+}
+function vpatrolstop_onclick() 
+{
+	vpatrol.src="images/d1.gif";
+	if (!ptz_type) decoder_control_2(PTZ_VPATROL_STOP);
+	reset_image();
+}
+function hpatrol_onclick() 
+{
+	hpatrol.src="images/d2_1.gif";
+	ptz_type?decoder_control_2(PTZ_PELCO_D_HPATROL):decoder_control_2(PTZ_HPATROL);
+	reset_image();
+}
+function hpatrolstop_onclick() 
+{
+	hpatrol.src="images/d2.gif";
+	ptz_type?decoder_control_2(PTZ_PELCO_D_HPATROL_STOP):decoder_control_2(PTZ_HPATROL_STOP);
+	reset_image();
+}	
+function plus_brightness()
+{
+	val=brightness_input.value;
+	if (val++<15)
+	{
+	brightness_input.value=val;
+	camera_control_2(1,val*16);
+	}
+}
+function minus_brightness()
+{
+	val=brightness_input.value;
+	if (val-->0)
+	{
+	brightness_input.value=val;
+	camera_control_2(1,val*16);
+	}
+}
+function plus_contrast()
+{
+	val=contrast_input.value;
+	if (val++<6)
+	{
+	contrast_input.value=val;
+	camera_control_2(2,val);
+	}
+}	
+function minus_contrast()
+{
+	val=contrast_input.value;
+	if (val-->0)
+	{
+	contrast_input.value=val;
+	camera_control_2(2,val);
+	}
+} 
+function set_flip(t,d)
+{
+    if(t==1)
+    {
+        if(d)
+        {
+            flip|=1;
+        }
+        else
+        {
+            flip&=2;
+        }
+    }
+    else if(t==2)
+    {
+        if(d)
+        {
+            flip|=2;
+        }
+        else
+        {
+            flip&=1;
+        }
+    }	
+	camera_control_2(5,flip);
+}
+function set_M(v,_v)
+{
+    camera_control_2(v,_v);
+}
+function body_onload()
+{   
+    imgDisplay.src="snapshot.cgi?user="+top.user+"&pwd="+top.pwd;
+    snap_href.href="snapshot.cgi?user="+top.user+"&pwd="+top.pwd;
+        
+	gocenter.title=top.str_center;
+	vpatrol.title=top.str_vertical_patrol;
+	vpatrolstop.title=top.str_stop_vertical_patrol;
+	hpatrol.title=top.str_horizon_patrol;
+	hpatrolstop.title=top.str_stop_horizon_patrol;
+	switchon.title=top.str_switchon;
+	switchoff.title=top.str_switchoff;
+	
+	brightness_input.value=6;
+	contrast_input.value=4;
+	resolution_sel.value=resolution;
+	mode_sel.value=mode;
+	brightness_input.value=Math.round(brightness / 16);
+	contrast_input.value=contrast;
+	image_reversal.checked=(flip&0x01)?true:false;
+	image_mirror.checked=(flip&0x02)?true:false;
+	window.status='';
+}	
+function load_video()
+{
+    window.status=" ";
+	setTimeout("reload_image()",40);
+}
+function reload_image()
+{
+    var xx = new Image();
+	xx.src = "snapshot.cgi?user="+top.user+"&pwd="+top.pwd+"&count="+count;	
+	count++;
+	document.getElementById("imgDisplay").src = xx.src;
+	window.status=" ";
+}
+function reset_image()
+{
+    window.status=" ";
+	setTimeout("reload_image()",40);
+}
+
+</script>
+</head>
+
+<body bgcolor="#d8d8d8" onload="body_onload()">
+<center>
+<iframe name="action_zone" style="display:none"></iframe>
+<table border="0" cellpadding="0" cellspacing="0" align="center">
+    <tr>
+        <td height="30">&nbsp;</td>
+    </tr>
+	<tr>
+	    <td bgcolor="black" width="640" height="480" align="center" valign="middle"> 
+            <img alt="video" id="imgDisplay" name="imgDisplay" onload="load_video()"/>
+        </td>
+	</tr>
+</table>
+
+<table border="0" cellpadding="0" cellspacing="0" align="center" bgcolor="#D5D6D6">
+<tr>
+    <td>
+    <table border="0" cellpadding="0" cellspacing="0" align="center">
+    <tr>
+    <td colspan="2"><table width="0" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+    <td width="57" class="f2"><script>document.write(top.str_resolution);</script></td>
+    <td width="56" align="center">
+    <select id="resolution_sel" style="width:80px" class="s4" onchange="set_M(0,this.value)">
+    <option value="8">320&times;240</option>
+    <option value="32">640&times;480</option></select></td>
+    <td width="10">&nbsp;
+    </td>
+    </tr>
+    </table></td>
+    </tr>
+    
+    <tr>
+    <td colspan="2"><table width="0" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+    <td width="57" class="f2"><script>document.write(top.str_mode)</script></td>
+    <td width="56" align="center">
+    <select class="s4" id="mode_sel" style="width:80px" onchange="set_M(3,this.value)">
+    <option value="0">&nbsp;50 Hz&nbsp;</option><option value="1">
+    &nbsp;60 Hz&nbsp;</option>
+    <option value="2">
+    <script>document.write(top.str_outdoor);</script>
+    </option></select></td>
+    <td width="10">&nbsp;</td>
+    </tr>
+    </table></td>
+    </tr>
+    
+    <tr>
+    <td><table width="0" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+    <td width="56" class="f2"><script>document.write(top.str_brightness)</script></td>
+    <td width="35"><img alt="bright" onclick="javascript:minus_brightness()" src="images/a11.gif" width="24" height="15" /></td>
+    <td width="22">
+    <label>
+    <input name="brightness_input" readonly type="text" class="lab1" id="brightness_input" size="2" maxlength="2" />
+    </label>
+    </td>
+    </tr>
+    </table></td>
+    <td><div align="center"><img alt="bright" onclick="javascript:plus_brightness()" src="images/a22.gif" width="24" height="15" /></div></td>
+    </tr>
+    
+    <tr>
+    <td><table width="0" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+    <td width="56" class="f2"><script>document.write(top.str_contrast)</script></td>
+    <td width="35"><img alt="contrast" onclick="javascript:minus_contrast()" src="images/a11.gif" width="24" height="15" /></td>
+    <td width="22">
+    <label>
+    <input name="contrast_input" readonly type="text" class="lab1" id="contrast_input" size="2" maxlength="2" />
+    </label>
+    </td>
+    </tr>
+    </table></td>
+    <td><div align="center"><img alt="contrast" onclick="javascript:plus_contrast()" src="images/a22.gif" width="24" height="15" /></div></td>
+    </tr>
+    </table>
+    </td>
+    
+    <td>
+    <table border="0" cellpadding="0" cellspacing="0" align="center">
+    <tr>
+    <td colspan="2"><table width="146" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td><table width="0" border="0" align="center" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td><img alt="leftup" onclick="leftup_click()" src="images/s1_1.gif" name="Image22" width="42" height="35" border="0" id="Image22" /></td>
+                        <td><img alt="up" onclick="up_click()" src="images/s2_1.gif" name="Image23" width="22" height="35" border="0" id="Image23" onclick="return Image23_onclick()" /></td>
+                        <td><img alt="rightup" onclick="rightup_click()" src="images/s3_1.gif" name="Image24" width="38" height="35" border="0" id="Image24" /></td>
+                      </tr>
+                    </table></td>
+                  </tr>
+                  <tr>
+                    <td><table width="0" border="0" align="center" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td><img alt="left" onclick="left_click()" src="images/s4_1.gif" name="Image25" width="40" height="27" border="0" id="Image25" /></td>
+                        <td><img alt="center" src="images/s5_1.gif" id="gocenter" onclick="center_onclick()" name="Image42" width="24" height="27" border="0" /></td>
+                        <td><img alt="right" onclick="right_click()" src="images/s6_1.gif" name="Image27" width="38" height="27" border="0" id="Image27" /></td>
+                      </tr>
+                    </table></td>
+                  </tr>
+                  <tr>
+                    <td><table width="0" border="0" align="center" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td><img alt="leftdown" onclick="leftdown_click()" src="images/s7_1.gif" name="Image28" width="40" height="39" border="0" id="Image28" /></td>
+                        <td><img alt="down" onclick="down_click()" src="images/s8_1.gif" name="Image29" width="24" height="39" border="0" id="Image29" /></td>
+                        <td><img alt="rightdown" onclick="rightdown_click()" src="images/s9_1.gif" name="Image30" width="38" height="39" border="0" id="Image30" /></td>
+                      </tr>
+                    </table></td>
+                  </tr>
+                </table></td>
+        </tr>
+    </table>
+    </td>
+    
+    <td>
+    <table border="0" cellpadding="0" cellspacing="0" align="center">
+    <tr>
+    <td><table width="0" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+        <td width="150" align="center"><a id="snap_href" target="_blank" class="f10"><script>document.write(top.str_snapshot)</script></a>
+        </td>
+    </tr>
+    </table>
+    </td>
+    </tr>
+    
+    <tr>
+    <td><table width="0" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+        <td width="75" align="center" class="f2">
+        <input id="image_reversal" type="checkbox" onclick="set_flip(1,this.checked)" /><script>document.write(top.str_reversal);</script>
+        </td>
+        <td width="75" align="center" class="f2">
+        <input id="image_mirror" type="checkbox" onclick="set_flip(2,this.checked)" /> <script>document.write(top.str_mirror);function Image23_onclick() {
+
+}
+
+</script>
+        </td>
+    </tr>
+    </table>
+    </td>
+    </tr>
+    
+    <tr>
+    <td><table width="0" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+        <td width="50" align="center">
+        <a href="javascript:vpatrol_onclick()"><img alt="vpatrol" id="vpatrol" src="images/d1.gif" name="vpatrol" width="31" height="23" border="0"/></a>
+        </td>
+        <td width="50" align="center">
+        <a href="javascript:hpatrol_onclick()"><img alt="hpatrol" id="hpatrol" src="images/d2.gif" name="hpatrol" width="30" height="23" border="0"/></a>
+        </td>
+        <td width="50" align="center">
+        <a href="javascript:decoder_control(IO_ON)"><img alt="switchon" id="switchon" src="images/d3.gif" name="switchon" width="29" height="23" border="0"/></a>
+        </td>
+    </tr>
+    </table>
+    </td>
+    </tr>
+    
+    <tr>
+    <td><table width="0" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+        <td width="50" align="center">
+        <a href="javascript:vpatrolstop_onclick()"><img alt="vpatrolstop" id="vpatrolstop" src="images/d4.gif" name="Image40" width="29" height="25" border="0"/></a>
+        </td>
+        <td width="50" align="center">
+        <a href="javascript:hpatrolstop_onclick()"><img alt="hpatrolstop" id="hpatrolstop" src="images/d4.gif" name="Image41" width="29" height="25" border="0"/></a>
+        </td>
+        <td width="50" align="center">
+        <a href="javascript:decoder_control(IO_OFF)"><img alt="switchoff" id="switchoff" src="images/d6.gif" name="Image36" width="29" height="24" border="0"/></a>
+        </td>
+    </tr>
+    </table>
+    </td>
+    </tr>
+    </table>
+    </td>
+</tr>
+</table>
+</center>
+</body>
+</html>

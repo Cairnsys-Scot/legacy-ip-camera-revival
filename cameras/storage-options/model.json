@@ -1,0 +1,22 @@
+{
+  "name": "Storage Options",
+  "system": "17.22.2.41",
+  "ui": "20.8.1.92",
+  "kernel_size": 760036,
+  "kernel_sha256": "6affaa167979cec212d042b1f66e5c85548856e9b598393a67cc23562608c510",
+  "rom_size": 1099776,
+  "rom_sha256": "b4ac8f7b9abcc4937fb6471dcf38f7ae02ffe8a21dc1f4857cc425985af70ea1",
+  "web_size": 1063250,
+  "web_sha256": "a7520861499144161d559a499df6eb43f585f231e072a6fcca3a5cf7d1babe0d",
+  "system_template_sha256": "4b5c6388a81f9c0aee6b6e168d3f2363938a24f7e686977fd606d0afb37ca459",
+  "web_release_sha256": "ca332c97f451d13c89fa4c157496e4506ce65e2606a1cc9a715b46bceb5f9af6",
+  "arm_sha256": {
+    "clip": "4f66841ba1c2faf0b32aa3447ef7c9e9bb8ebd6c7a61f6944a797dd97521ebf1",
+    "http_speaker": "3a2c68b75b091bd20358bf58879a748406db7657d407cda2e4594585d5a657bf",
+    "micboot": "b5256eb20d5a3052f553b98e207bb14886227cb1cd0e7db73b6192a458eb97e2",
+    "micviewer": "4cc57e030000f152fea99f5064048a0ac2c047742fa8aaa16a7cd57ac2a27aa8"
+  },
+  "pcb": "APM-MJPEG-PT-V1.2",
+  "pcb_date": "2011.1.17",
+  "pcb_photo": "storage options newer chipset.jpg"
+}

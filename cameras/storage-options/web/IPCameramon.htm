@@ -1,0 +1,2954 @@
+﻿<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>IP Camera</title>
+<link href="camera.css" rel="stylesheet" type="text/css" />
+<link href="camera1.css" rel="stylesheet" type="text/css" />
+<script language="javascript" src="public.js"></script>
+<style type="text/css">
+<!--
+body {
+	margin-left: 0px;
+	margin-top: 0px;
+	margin-right: 0px;
+	margin-bottom: 0px;
+}
+-->
+</style>
+<script src="get_camera_params.cgi"></script>
+<script>
+var R320_240=8;
+var R640_480=32;
+var ptz_type=0;	
+if(top.client_minor==4) ptz_type=1;
+var PTZ_STOP=1;
+var TILT_UP=0;
+var TILT_UP_STOP=1;
+var TILT_DOWN=2;
+var TILT_DOWN_STOP=3;
+var PAN_LEFT=4;
+var PAN_LEFT_STOP=5;
+var PAN_RIGHT=6;
+var PAN_RIGHT_STOP=7;
+var PTZ_LEFT_UP=90;
+var PTZ_RIGHT_UP=91;
+var PTZ_LEFT_DOWN=92;
+var PTZ_RIGHT_DOWN=93;
+var PTZ_CENTER=25;
+var PTZ_VPATROL=26;
+var PTZ_VPATROL_STOP=27;
+var PTZ_HPATROL=28;
+var PTZ_HPATROL_STOP=29;
+var PTZ_PELCO_D_HPATROL=20;
+var PTZ_PELCO_D_HPATROL_STOP=21;
+var IO_ON=94;
+var IO_OFF=95;
+var l_index=0;
+var ad_index=0;
+var show_mode=1;
+var show_640_480=0;
+var reboot_seconds=0;
+function decoder_control(command)
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	if(command!=95)
+		switchon.src="images/d3_1.gif";
+	else
+		switchon.src="images/d3.gif";
+	content_frame.switchon_onclick(command);
+	}
+}
+function up_onmousedown() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image23.src="images/s2.gif";
+	content_frame.up_onmousedown();
+	}
+}
+function up_onmouseup() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image23.src="images/s2_1.gif";
+	content_frame.up_onmouseup();
+	}
+}
+function down_onmousedown() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image29.src="images/s8.gif";
+	content_frame.down_onmousedown();	
+	}
+}
+
+function down_onmouseup() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image29.src="images/s8_1.gif";
+	content_frame.down_onmouseup();	
+	}
+}
+function left_onmousedown() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image25.src="images/s4.gif";
+	content_frame.left_onmousedown();
+	}
+}	
+function left_onmouseup() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image25.src="images/s4_1.gif";
+	content_frame.left_onmouseup();
+	}
+}
+function right_onmousedown() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image27.src="images/s6.gif";
+	content_frame.right_onmousedown();
+	}
+}
+function right_onmouseup() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image27.src="images/s6_1.gif";
+	content_frame.right_onmouseup();
+	}
+}
+function leftup_onmousedown() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image22.src="images/s1.gif";
+	content_frame.leftup_onmousedown();
+	}
+}
+function leftup_onmouseup() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image22.src="images/s1_1.gif";
+	content_frame.leftup_onmouseup();
+	}
+}
+function rightup_onmousedown() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image24.src="images/s3.gif";
+	content_frame.rightup_onmousedown();
+	}
+}
+function rightup_onmouseup() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image24.src="images/s3_1.gif";
+	content_frame.rightup_onmouseup();
+	}
+}
+function leftdown_onmousedown() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image28.src="images/s7.gif";
+	content_frame.leftdown_onmousedown();
+	}
+}
+function leftdown_onmouseup() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image28.src="images/s7_1.gif";
+	content_frame.leftdown_onmouseup();
+	}
+}
+function rightdown_onmousedown() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image30.src="images/s9.gif";
+	content_frame.rightdown_onmousedown();
+	}
+}
+function rightdown_onmouseup() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	Image30.src="images/s9_1.gif";
+	content_frame.rightdown_onmouseup();
+	}
+}
+function center_onclick() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	gocenter.src="images/s5.gif"
+	content_frame.gocenter();
+	}
+}
+function vpatrol_onclick() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	vpatrol.src="images/d1_1.gif";
+	content_frame.vpatrol();
+	}
+}
+function vpatrolstop_onclick() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	vpatrol.src="images/d1.gif";
+	content_frame.vpatrolstop();
+	}
+}
+function hpatrol_onclick() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	hpatrol.src="images/d2_1.gif";
+	content_frame.hpatrol_onclick();
+	}
+}
+function hpatrolstop_onclick() 
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+	hpatrol.src="images/d2.gif";
+	content_frame.hpatrolstop_onclick();
+	}
+}	
+
+function body_onload()
+{    
+    //gocenter.title=top.str_center;
+	vpatrol.title=top.str_vertical_patrol;
+	vpatrolstop.title=top.str_stop_vertical_patrol;
+	hpatrol.title=top.str_horizon_patrol;
+	hpatrolstop.title=top.str_stop_horizon_patrol;
+	switchon.title=top.str_switchon;
+	switchoff.title=top.str_switchoff;
+	
+	img_setpre.title=top.str_setpreset;
+    img_usepre.title=top.str_usepreset;
+    
+    resolution_sel.value=resolution;
+	mode_sel.value=mode;
+		
+	brightness_input.value=Math.round(brightness / 16);
+	contrast_input.value=contrast;
+    //brightness_input.value=6;
+    //contrast_input.value=4;
+    
+	image_reversal.checked=(flip&0x01)?true:false;
+	image_mirror.checked=(flip&0x02)?true:false;
+	
+	if(resolution==R640_480)
+	{
+	    show_640_480=1;
+	}
+}
+function default_all()
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+		resolution_sel.selectedIndex=1;
+		mode_sel.selectedIndex=0;
+		brightness_input.value=6;
+		contrast_input.value=4;
+		content_frame.default_all();
+		
+        set_M(3,0);
+        set_M(0,8);
+        window.dispatchEvent(new Event("camera-resolution-reset"));
+	}
+}
+function plus_brightness()
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+		val=brightness_input.value;
+		if (val++<15)
+		{
+		brightness_input.value=val;
+		content_frame.plus_brightness(val);
+		}
+	}
+}
+function minus_brightness()
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+		val=brightness_input.value;
+		if (val-->0)
+		{
+		brightness_input.value=val;
+		content_frame.minus_brightness(val);
+		}
+	}	
+}
+function plus_contrast()
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+		val=contrast_input.value;
+		if (val++<6)
+		{
+		contrast_input.value=val;
+		content_frame.plus_contrast(val);
+		}
+	}
+}	
+function minus_contrast()
+{
+    hideallpre();
+    
+	if(l_index==0)
+	{
+		val=contrast_input.value;
+		if (val-->0)
+		{
+		contrast_input.value=val;
+		content_frame.minus_contrast(val);
+		}
+	}
+} 
+function set_M(v,_v)
+{
+    hideallpre();
+    
+    if(l_index==0)
+    {
+        content_frame.set_M(v,_v);
+        if(v==0)
+        {
+            if(_v==R640_480)
+            {
+                show_640_480=1;
+            }
+            else
+            {
+                show_640_480=0;
+            }
+        }
+    }
+}	
+//preset--------begin//
+function getX(elem)
+{
+    var x = 0;
+    while(elem)
+    {
+        x = x + elem.offsetLeft;
+        elem = elem.offsetParent;
+    }
+    return x;
+}
+function getY(elem)
+{
+    var y = 0;
+    while(elem)
+    {
+        y = y + elem.offsetTop;
+        elem = elem.offsetParent;
+    }
+    return y;
+}
+function showprepos(panel,btn)
+{	
+    hideallpre();
+
+    var tb=document.getElementById(panel);
+    var curpos=document.getElementById(btn);
+
+    var nleft=getX(curpos);
+    var ntop=getY(curpos);
+
+    if(panel=='div_usepreset')
+    {
+        tb.style.left=nleft-90;
+        tb.style.top=ntop+10;
+        tb.style.display = "block";
+    }
+    else
+    {
+        tb.style.left=nleft+20;
+        tb.style.top=ntop+10;
+        tb.style.display = "block";
+    }
+}
+function hideallpre()
+{
+    hideprepos('div_setpreset');
+    hideprepos('div_usepreset');
+}
+function hideprepos(panel)
+{
+    var tb=document.getElementById(panel);
+    tb.style.display = "none";
+}
+function set_preset(cmd)
+{
+    if(l_index==0)
+	{
+	    content_frame.set_preset(cmd);
+	}
+}
+function use_preset(cmd)
+{
+    if(l_index==0)
+	{
+	    content_frame.use_preset(cmd);
+	}
+}
+//preset--------end--//
+</script>
+<style>
+#vgaBox:not([hidden])
+{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    white-space:nowrap;
+}
+#vgaBox select, #vgaBox button
+{
+    font:inherit;
+    min-height:26px;
+    padding:2px 4px;
+}
+#vgaResult
+{
+    font:12px/1.4 Arial,sans-serif;
+    text-align:center;
+    color:#224859;
+    flex:1 0 100%;
+}
+#sound
+{
+    color:#183541;
+    font:14px/1.5 Arial,sans-serif;
+    text-align:left;
+}
+.soundBody
+{
+    display:grid;
+    grid-template-columns: minmax(125px,38%) minmax(0,1fr);
+    gap:12px;
+    padding:16px;
+    align-items:center;
+}
+.soundBody p, #audioInfo, .soundButtons
+{
+    grid-column:1/-1;
+    margin:0;
+}
+.soundBody p
+{
+    color:#375365;
+}
+#sound input, #sound select, #sound button
+{
+    min-height:32px;
+    max-width:100%;
+    width:fit-content;
+    font:inherit;
+    padding:3px 7px;
+    box-sizing:border-box;
+}
+#sound input
+{
+    width:78px;
+}
+#sound button, #vgaBox button, #vgaBox select
+{
+    cursor:pointer;
+}
+#sound #saveAudio
+{
+    background:#20596b;
+    color:white;
+    border:1px solid #164554;
+    border-radius:3px;
+    padding-inline:14px;
+    margin-right:6px;
+}
+#sound button:disabled
+{
+    opacity:.55;
+}
+#audioInfo
+{
+    font-size:13px;
+    padding-top:10px;
+    border-top:1px solid #b9c6c9;
+}
+@media(max-width:600px)
+{
+    .soundBody
+    {
+        grid-template-columns:minmax(0,1fr);
+        gap:6px;
+        padding:12px;
+    }
+    #sound input, #sound select, #sound button, #vgaBox select, #vgaBox button
+    {
+        min-height:38px;
+        font-size:16px;
+    }
+    #sound label:not(:first-child), .soundBody p, .soundButtons
+    {
+        margin-top:6px;
+    }
+}
+body
+{
+    margin:0;
+    background:#f6f8f8;
+    font:14px Arial,sans-serif;
+}
+[hidden], #camera :empty:is(#streamFormat,#micNotice,#vgaResult,#flipInfo)
+{
+    display:none !important;
+}
+#camera
+{
+    box-sizing:border-box;
+    border:1px solid #568773;
+    display:grid;
+    grid-template-columns:152px minmax(0,1fr);
+    grid-template-rows:auto auto 1fr;
+    background:#d6d5d5;
+    max-width:802px;
+    margin:auto;
+    text-align:left;
+}
+#banner
+{
+    grid-column:1/-1;
+    width:100%;
+    height:auto;
+}
+#categories
+{
+    display:flex;
+    flex-direction:column;
+    grid-column:1;
+    grid-row:2;
+}
+#categories button, #transport > span
+{
+    color:#101820;
+    background:transparent;
+    box-sizing:border-box;
+    border:0;
+    border-bottom:1px solid #8bb6a2;
+    border-right:1px solid #8bb6a2;
+    font:14px Arial,sans-serif;
+}
+#categories button
+{
+    text-align:left;
+    cursor:pointer;
+    padding:4px 6px 4px 25px;
+    position:relative;
+    min-height:52px;
+}
+#categories button:first-child
+{
+    min-height:34px;
+}
+#categories button::before
+{
+    position:absolute;
+    content:"";
+    left:10px;
+    top:calc(50% - 5px);
+    border:5px solid transparent;
+    border-left:7px solid white;
+}
+#categories button[aria-current]::before
+{
+    top:calc(50% - 3px);
+    border:5px solid transparent;
+    border-top:7px solid white;
+}
+#categories button[aria-current], #categories button:hover
+{
+    color:#113f41;
+    background:#e8f1ef;
+    box-shadow:inset 4px 0 #23695f;
+}
+#imageTools
+{
+    grid-row:3;
+    grid-column:1;
+    border-right:1px solid #8bb6a2;
+    align-self:start;
+}
+#imageTools table
+{
+    margin-inline:auto;
+}
+#imageTools img
+{
+    cursor:pointer;
+}
+#player, #settings
+{
+    min-width:0;
+    grid-row:2/4;
+    grid-column:2;
+    background:white;
+}
+#transport
+{
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+}
+#transport > span
+{
+    background:#d6d5d5;
+    display:grid;
+    min-height:34px;
+    place-items:center;
+}
+#transport a
+{
+    display:flex;
+    align-items:center;
+    min-height:24px;
+    padding:0 0 0 26px;
+    background-position:left center;
+    cursor:pointer;
+}
+#transport a[aria-disabled=true]
+{
+    opacity:.5;
+    cursor:default;
+}
+#transport a[aria-pressed=true]
+{
+    background-color:#165557;
+    color:white;
+}
+#player #micBar
+{
+    justify-content:flex-start !important;
+    padding:6px 9px !important;
+    gap:6px !important;
+}
+#micBar > label
+{
+    display:flex;
+    align-items:center;
+    white-space:nowrap;
+}
+#micBar #micLevel
+{
+    width:clamp(76px,15%,98px) !important;
+    margin:0;
+}
+#openAudio
+{
+    background:transparent;
+    border:0;
+    color:#19566a;
+    padding:0;
+    font:inherit;
+    text-decoration:underline;
+    text-underline-offset:2px;
+    min-height:26px;
+    cursor:pointer;
+}
+#streamFormat:not(:empty) + span
+{
+    display:none;
+}
+#micBar #cameraStats
+{
+    min-height:26px;
+}
+#vgaBox
+{
+    margin-left:auto;
+}
+#content_frame
+{
+    margin-inline:auto;
+    background:black;
+    display:block;
+    border:0;
+    width:min(100%,640px);
+    aspect-ratio:4/3;
+    height:auto;
+}
+#settings
+{
+    padding:0 12px 12px;
+    height:min(620px,100vh);
+    height:min(620px,100dvh - 60px);
+    box-sizing:border-box;
+    overflow-y:auto;
+    scrollbar-gutter:stable;
+    background:#faf0e5;
+    color:#183541;
+}
+#pageTitle
+{
+    font:bold 17px Arial,sans-serif;
+    margin:0;
+    padding:14px 0 2px;
+}
+#settings h2
+{
+    font:bold 14px Arial,sans-serif;
+    color:white;
+    background:#326f9e;
+    padding:8px 10px;
+    margin:12px 0 0;
+}
+#sections iframe
+{
+    width:100%;
+    display:block;
+    border:0;
+}
+#sections .action, #orientation
+{
+    padding:14px;
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+}
+#orientation label
+{
+    display:flex;
+    align-items:center;
+    min-height:32px;
+    gap:5px;
+}
+#orientation input
+{
+    width:18px;
+    height:18px;
+}
+#sections button
+{
+    min-height:36px;
+    font:inherit;
+}
+@media(max-width:782px)
+{
+    #camera
+    {
+        display:flex;
+        flex-direction:column;
+    }
+    #categories
+    {
+        display:grid;
+        grid-template-columns:repeat(5,minmax(0,1fr));
+    }
+    #categories button, #categories button:first-child
+    {
+        padding:5px 2px;
+        text-align:center;
+        min-height:46px;
+        font-size:clamp(12px,3vw,14px);
+    }
+    #categories button::before
+    {
+        display:none;
+    }
+    #transport > span
+    {
+        min-height:40px;
+    }
+    #transport a
+    {
+        font-size:13px;
+        padding-left:23px;
+    }
+    #content_frame
+    {
+        margin:auto;
+    }
+    #imageTools
+    {
+        display:flex;
+        align-self:stretch;
+        justify-content:space-evenly;
+        flex-wrap:wrap;
+        align-items:center;
+        padding-block:6px;
+    }
+    #imageTools select
+    {
+        min-height:34px;
+    }
+    #settings
+    {
+        height:auto;
+        min-height:60vh;
+        overflow:visible;
+        padding-inline:7px;
+    }
+}
+@media(max-width:620px)
+{
+    #transport
+    {
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+    #player #micBar
+    {
+        padding:5px 7px !important;
+        gap:5px !important;
+    }
+    #player #micLevel
+    {
+        flex:auto;
+        max-width:125px !important;
+    }
+    #player #openAudio
+    {
+        min-height:38px;
+        order:1;
+    }
+    #player #vgaBox
+    {
+        order:2;
+    }
+    #player #micNotice
+    {
+        order:3;
+    }
+    #micBar #cameraStats
+    {
+        min-height:38px;
+    }
+    #micBar #bridgeGaps
+    {
+        width:17px;
+        height:17px;
+    }
+    #vgaBox
+    {
+        gap:4px;
+    }
+    #micBar #vgaResult
+    {
+        order:4;
+    }
+    #player #micBar > label
+    {
+        min-height:30px;
+    }
+}
+</style>
+</head>
+
+<body onload="body_onload()">
+<div id="div_setpreset" style="display:none;position:absolute; left:100px; top:100px; width:101px; height:104px; z-index:1">
+  <table border="1" cellpadding="0" cellspacing="0" bgcolor="#a1fa82">
+    <tr> 
+      <td width="20"><div align="center"><span class="curspan3" onclick="set_preset(30);hideprepos('div_setpreset')">&nbsp;1&nbsp;</span></div></td>
+      <td width="20"><div align="center"><span class="curspan3" onclick="set_preset(32);hideprepos('div_setpreset')">&nbsp;2&nbsp;</span></div></td>
+      <td width="20"><div align="center"><span class="curspan3" onclick="set_preset(34);hideprepos('div_setpreset')">&nbsp;3&nbsp;</span></div></td>
+      <td width="20"><div align="center"><span class="curspan3" onclick="set_preset(36);hideprepos('div_setpreset')">&nbsp;4&nbsp;</span></div></td>
+    </tr>
+    <tr>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(38);hideprepos('div_setpreset')">&nbsp;5&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(40);hideprepos('div_setpreset')">&nbsp;6&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(42);hideprepos('div_setpreset')">&nbsp;7&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(44);hideprepos('div_setpreset')">&nbsp;8&nbsp;</span></div></td>
+    </tr>
+    <tr>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(46);hideprepos('div_setpreset')">&nbsp;9&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(48);hideprepos('div_setpreset')">&nbsp;10&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(50);hideprepos('div_setpreset')">&nbsp;11&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(52);hideprepos('div_setpreset')">&nbsp;12&nbsp;</span></div></td>
+    </tr>
+    <tr>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(54);hideprepos('div_setpreset')">&nbsp;13&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(56);hideprepos('div_setpreset')">&nbsp;14&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="set_preset(58);hideprepos('div_setpreset')">&nbsp;15&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="hideprepos('div_setpreset')">X</span></div></td>
+    </tr>
+  </table>
+</div>
+
+<div id="div_usepreset" style="display:none;position:absolute; left:100px; top:100px; width:101px; height:104px; z-index:1">
+  <table border="1" cellpadding="0" cellspacing="0" bgcolor="#a1fa82">
+    <tr>
+      <td width="20"><div align="center"><span class="curspan3" onclick="use_preset(31);hideprepos('div_usepreset')">&nbsp;1&nbsp;</span></div></td>
+      <td width="20"><div align="center"><span class="curspan3" onclick="use_preset(33);hideprepos('div_usepreset')">&nbsp;2&nbsp;</span></div></td> 
+      <td width="20"><div align="center"><span class="curspan3" onclick="use_preset(35);hideprepos('div_usepreset')">&nbsp;3&nbsp;</span></div></td>
+      <td width="20"><div align="center"><span class="curspan3" onclick="use_preset(37);hideprepos('div_usepreset')">&nbsp;4&nbsp;</span></div></td>
+    </tr>
+    <tr>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(39);hideprepos('div_usepreset')">&nbsp;5&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(41);hideprepos('div_usepreset')">&nbsp;6&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(43);hideprepos('div_usepreset')">&nbsp;7&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(45);hideprepos('div_usepreset')">&nbsp;8&nbsp;</span></div></td>
+    </tr>
+    <tr>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(47);hideprepos('div_usepreset')">&nbsp;9&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(49);hideprepos('div_usepreset')">&nbsp;10&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(51);hideprepos('div_usepreset')">&nbsp;11&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(53);hideprepos('div_usepreset')">&nbsp;12&nbsp;</span></div></td> 
+    </tr>
+    <tr>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(55);hideprepos('div_usepreset')">&nbsp;13&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(57);hideprepos('div_usepreset')">&nbsp;14&nbsp;</span></div></td>
+      <td><div align="center"><span class="curspan3" onclick="use_preset(59);hideprepos('div_usepreset')">&nbsp;15&nbsp;</span></div></td> 
+      <td><div align="center"><span class="curspan3" onclick="hideprepos('div_usepreset')">X</span></div></td>
+    </tr>
+  </table>
+</div>
+
+<main id="camera">
+    <img id="banner" alt="Cairnsys - Storage Options IP Cameras" src="images/top2.gif" width="800" height="58">
+    <nav id="categories" aria-label="Camera pages">
+        <button data-page="1" aria-current="page">Live Video</button>
+        <button data-page="4">Network</button>
+        <button data-page="5">Audio and video</button>
+        <button data-page="2">System</button>
+        <button data-page="3">Other settings</button>
+    </nav>
+    <div id="player">
+        <div id="transport">
+            <span><a id="playLive" href="live.htm" target="content_frame" class="f8">Play</a></span>
+            <span><a id="stopLive" href="about:blank" target="content_frame" class="f7">Stop</a></span>
+            <span><a href="snapshot.cgi" target="_blank" rel="noopener" class="f10">Snapshot</a></span>
+            <span><a id="rec_href" aria-disabled="true" title="Unavailable in browser mode" class="f9">Record</a></span>
+            <span><a id="audio_href" href="#" role="button" aria-pressed="false" class="f11">Audio</a></span>
+            <span><a id="talk_href" role="button" class="f12">Talk</a></span>
+        </div>
+        <div id="micBar" style="position:relative;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:6px 4px;background:#edf1f2;color:#183541;font:13px Arial;border-bottom:1px solid #b3c2c7">
+    <label for="micLevel">Mic gain</label>
+    <input type="range" id="micLevel" min="0" max="100" value="100" disabled style="width:18%;max-width:120px;height:22px;accent-color:#21665e;cursor:pointer">
+    <output id="micValue" for="micLevel" style="min-width:36px;font-weight:bold">--</output>
+    <label title="Repeat and crossfade short sections only when live playback runs low. Recordings stay unchanged."><input type="checkbox" id="bridgeGaps">Bridge gaps</label><button id="openAudio" type="button" aria-label="Audio settings" title="Audio settings"><span id="streamFormat"></span><span>Audio settings</span></button>
+    <span id="micNotice" role="status"></span>
+    <button type="button" id="cameraStats" aria-expanded="false" aria-controls="cameraReport" style="font:inherit;color:#19566a;cursor:pointer">Stats</button>
+    <section hidden id="cameraReport" style="position:absolute;z-index:100;right:4px;top:100%;box-sizing:border-box;width:340px;max-width:98%;padding:12px;background:#fff;color:#183541;text-align:left;line-height:1.55;border:1px solid #a4bdc3;box-shadow:0 3px 10px #0003">
+        <button type="button" id="closeStats" style="float:right">Close</button>
+        <strong>Camera performance</strong>
+        <p id="statsReading" style="white-space:pre-line;margin:8px 0" role="status"></p>
+                <button type="button" id="readStats">Refresh</button>
+        <small id="statsTime"></small>
+    </section>
+
+<div id="vgaBox" hidden title="640 &times; 480 only. Audio takes priority. Restarting or switching resolutions resets the target to 15 fps.">
+    <label for="vgaRate">Target</label>
+    <select id="vgaRate" aria-label="Target frame rate" aria-describedby="vgaResult" disabled></select>
+    <button type="button" id="applyVga" disabled>Apply</button>
+</div>
+<div id="vgaResult" role="status"></div></div>
+        <iframe title="Live video" id="content_frame" name="content_frame" src="about:blank"></iframe>
+    </div>
+    <aside id="imageTools" aria-label="Camera controls">
+        <table width="100" border="0" cellpadding="0" cellspacing="0" bgcolor="#D6D5D5">
+              <tr>
+                <td height="25" colspan="2">
+                <table width="151" border="0" align="center" cellpadding="0" cellspacing="0" class="t1">  
+                </table>
+                </td>
+              </tr>
+              
+              
+              <tr>
+                <td colspan="2"><table width="0" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td width="57" class="f2"><script>document.write(top.str_resolution);</script></td>
+                    <td width="56" align="center">
+                    <SELECT id="resolution_sel" style="width:80px" class="s4" onChange="set_M(0,this.value)">
+                    <option value="2">160&times;120</option>
+                    <option value="8">320&times;240</option>
+                    <option value="32">640&times;480</option></SELECT></td>
+                    <td>
+                    </td>
+                  </tr>
+                </table></td>
+                
+              </tr>
+              <tr>
+                <td colspan="2"><table width="0" border="0" cellspacing="0" cellpadding="0">
+                    <tr>
+                      <td width="57" class="f2"><script>document.write(top.str_mode)</script></td>
+                      <td width="56" align="center">
+                      <SELECT class="s4" id="mode_sel" style="width:80px" onChange="set_M(3,this.value)">
+                      <OPTION value="0">&nbsp;50 Hz&nbsp;</OPTION><OPTION value="1">
+                      &nbsp;60 Hz&nbsp;</OPTION>
+                      <OPTION value="2">
+                      <script>document.write(top.str_outdoor);</script>
+                      </OPTION></SELECT></td>
+                      <td></td>
+                    </tr>
+                </table></td>
+              
+              </tr>
+              <tr>
+                <td><table width="0" border="0" cellspacing="0" cellpadding="0">
+                    <tr>
+                      <td width="56" class="f2"><script>document.write(top.str_brightness)</script></td>
+                      <td width="35"><img onclick="javascript:minus_brightness()" src="images/a11.gif" width="24" height="15" /></td>
+                      <td width="22">
+                        <label>
+                        <input name="brightness_input" readonly type="text" class="lab1" id="brightness_input" size="2" maxlength="2" />
+                        </label>
+		      </td>
+                    </tr>
+                </table></td>
+                <td><div align="center"><img onclick="javascript:plus_brightness()" src="images/a22.gif" width="24" height="15" /></div></td>
+              </tr>
+              <tr>
+                <td><table width="0" border="0" cellspacing="0" cellpadding="0">
+                    <tr>
+                      <td width="56" class="f2"><script>document.write(top.str_contrast)</script></td>
+                      <td width="35"><img onclick="javascript:minus_contrast()" src="images/a11.gif" width="24" height="15" /></td>
+                      <td width="22">
+                        <label>
+                        <input name="contrast_input" readonly type="text" class="lab1" id="contrast_input" size="2" maxlength="2" />
+                        </label>
+		      </td>
+                    </tr>
+                </table></td>
+                <td><div align="center"><img onclick="javascript:plus_contrast()" src="images/a22.gif" width="24" height="15" /></div></td>
+              </tr>
+              <tr>
+                <td colspan="2"><table width="0" border="0" align="center" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td width="70"><a href="javascript:default_all();" class="f4"><script>document.write(top.str_default)</script></a></td>
+                  </tr>
+                </table></td>
+              </tr>
+              
+              <!--
+              <tr>
+                <td colspan="2">&nbsp;</td>
+              </tr>
+              -->
+              </table><table border="0" cellpadding="0" cellspacing="0"><tr>
+                <td class="s_ht1"></td>
+              </tr>                
+              
+              <tr>
+                <td colspan="2"><table width="146" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td><table width="0" border="0" align="center" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td><img onMouseDown="leftup_onmousedown()" onMouseUp="leftup_onmouseup()" src="images/s1_1.gif" name="Image22" width="42" height="35" border="0" id="Image22" /></td>
+                        <td><img onMouseDown="up_onmousedown()" onMouseUp="up_onmouseup()" src="images/s2_1.gif" name="Image23" width="22" height="35" border="0" id="Image23" /></td>
+                        <td><img onMouseDown= "rightup_onmousedown()" onMouseUp="rightup_onmouseup()" src="images/s3_1.gif" name="Image24" width="38" height="35" border="0" id="Image24" /></td>
+                      </tr>
+                    </table></td>
+                  </tr>
+                  <tr>
+                    <td><table width="0" border="0" align="center" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td><img onMouseDown="left_onmousedown()" onMouseUp="left_onmouseup()" src="images/s4_1.gif" name="Image25" width="40" height="27" border="0" id="Image25" /></td>
+                        <td>
+<img src="images/s5_1.gif" id="gocenter" onClick="center_onclick()" name="Image42" width="24" height="27" border="0" id="Image42" /></td>
+                        <td>
+<img onMouseDown="right_onmousedown()" onMouseUp="right_onmouseup()" src="images/s6_1.gif" name="Image27" width="38" height="27" border="0" id="Image27" /></td>
+                      </tr>
+                    </table></td>
+                  </tr>
+                  <tr>
+                    <td><table width="0" border="0" align="center" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td>
+                 <img onMouseDown="leftdown_onmousedown()" onMouseUp="leftdown_onmouseup()" src="images/s7_1.gif" name="Image28" width="40" height="39" border="0" id="Image28" /></td>
+                        <td>
+                        	<img onMouseDown="down_onmousedown()" onMouseUp="down_onmouseup()" src="images/s8_1.gif" name="Image29" width="24" height="39" border="0" id="Image29" /></td>
+                        <td>
+                        	<img onMouseDown="rightdown_onmousedown()" onMouseUp="rightdown_onmouseup()" src="images/s9_1.gif" name="Image30" width="38" height="39" border="0" id="Image30" /></td>
+                      </tr>
+                    </table></td>
+                  </tr>
+                </table></td>
+              </tr>
+              
+              <!--
+              <tr>
+                <td colspan="2">&nbsp; </td>
+              </tr>
+              -->
+              <tr>
+                <td class="s_ht0"></td>
+              </tr>
+              
+              <tr class="hang1">
+                <td colspan="2"><table width="0" border="0" align="center" cellpadding="0" cellspacing="0" class="hang1">
+                  <tr>
+                    <td width="42">
+                    	<a id="a_setpos" href="javascript:hideprepos('div_usepreset');javascript:showprepos('div_setpreset','a_setpos')">
+                          <img id="img_setpre" src="images/set_preset.gif" name="img_setpre" width="31" height="23" border="0"/>
+                    	</a>
+                    </td>
+                    <td width="42"></td>
+                    <td width="42">
+                      <a id="a_usepos" href="javascript:hideprepos('div_setpreset');javascript:showprepos('div_usepreset','a_usepos')">
+                    	<img id="img_usepre" src="images/use_preset.gif" name="img_usepre" width="29" height="23" border="0"/>
+                      </a>
+                    </td>
+                  </tr>
+                </table></td>
+              </tr>
+              
+              <!--
+              <tr>
+                <td colspan="2">&nbsp; </td>
+              </tr>
+              -->
+              <tr>
+                <td class="s_ht0"></td>
+              </tr>
+              
+              <tr class="hang1">
+                <td colspan="2"><table width="0" border="0" align="center" cellpadding="0" cellspacing="0" class="hang1">
+                  <tr>
+                    <td width="42">
+                    	<a href="javascript:vpatrol_onclick()">
+                    		<img id="vpatrol" src="images/d1.gif" name="vpatrol" width="31" height="23" border="0"/></a></td>
+                    <td width="42"><a href="javascript:hpatrol_onclick()">
+                    	<img id="hpatrol" src="images/d2.gif" name="hpatrol width="30" height="23" border="0"/></a></td>
+                    <td width="42"><a href="javascript:decoder_control(IO_ON)">
+                    	<img id="switchon" src="images/d3.gif" name="switchon" width="29" height="23" border="0"/></a></td>
+                  </tr>
+                </table></td>
+              </tr>
+              
+              <!--
+              <tr>
+                <td colspan="2">&nbsp;</td>
+              </tr>
+              -->
+              <tr>
+                <td class="s_ht0"></td>
+              </tr>
+              
+              <tr class="hang1">
+                <td colspan="2"><table width="0" border="0" align="center" cellpadding="0" cellspacing="0" class="hang1">
+                  <tr>
+                    <td width="42"><a href="javascript:vpatrolstop_onclick()">
+                    	<img id="vpatrolstop" src="images/d4.gif" name="Image40" width="29" height="25" border="0"/></a></td>
+                    <td width="42"><a href="javascript:hpatrolstop_onclick()">
+                    	<img id="hpatrolstop" src="images/d4.gif" name="Image41" width="29" height="25" border="0"/></a></td>
+                    <td width="42"><a href="javascript:decoder_control(IO_OFF)">
+                    	<img id="switchoff" src="images/d6.gif" name="Image36" width="29" height="24" border="0"/></a></td>
+                  </tr>
+                </table></td>
+              </tr>
+              
+              <tr>
+                <td colspan="2">&nbsp;&nbsp;</td>
+              </tr>
+              
+            </table>
+    </aside>
+    <div id="settings" hidden>
+        <h1 id="pageTitle"></h1>
+        <div id="sections"></div>
+        <div id="avPage" hidden>
+            <h2>Video orientation</h2>
+            <div id="orientation">
+                <label><input id="image_reversal" type="checkbox"> Flip vertically</label>
+                <label><input id="image_mirror" type="checkbox"> Flip horizontally</label>
+                <span role="status" id="flipInfo"></span>
+            </div>
+            <div id="sound">
+    <h2>Audio settings</h2>
+    <div class="soundBody">
+        <label for="bootGain">Mic gain at startup</label>
+        <div><input id="bootGain" type="number" min="0" max="100" required disabled> %</div>
+        <label for="audioRate">Sample rate</label>
+        <select id="audioRate" disabled></select>
+        <label for="audioDepth">Audio format</label>
+        <select id="audioDepth" disabled>
+            <option value="0">ADPCM live / 16-bit MKV</option>
+            <option value="1">8-bit PCM</option>
+            <option value="2">16-bit PCM</option>
+        </select>
+        <p>Restart the camera to apply a new sample rate or format. PCM affects live audio and MKV recordings. Talk stays at 8 kHz.</p>
+        <div class="soundButtons">
+            <button type="button" id="saveAudio" disabled>Save audio</button>
+            <button type="button" id="refreshAudio">Refresh</button>
+        </div>
+        <div id="audioInfo" role="status"></div>
+    </div>
+</div>
+        </div>
+    </div>
+</main>
+<span id="listenStatus" role="status" style="position:fixed;top:8px;left:12px;z-index:9999;background:#183641;color:white;font:16px Arial;border-radius:5px;pointer-events:none"></span><script>
+(function ()
+{
+    "use strict";
+
+    const steps = [
+        7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,
+        66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,
+        337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,
+        1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,
+        4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,
+        15289,16818,18500,20350,22385,24623,27086,29794,32767
+    ];
+    const change = [-1,-1,-1,-1,2,4,6,8];
+
+    // Inspect decoded samples before scheduling them. This is local to
+    // the browser. The gain control and recorded PCM remain independent.
+    const monitors = new WeakMap();
+    function protectAudio(context, samples, rate, next)
+    {
+        let state = monitors.get(context);
+        const now = context.currentTime;
+        if (!state)
+        {
+            state = {gain:1, last:now, update:now, gap:0, late:0, muted:0};
+            monitors.set(context, state);
+        }
+        state.gap = Math.max(state.gap, now - state.last);
+        state.last = now;
+        if (next && next < now + 0.005)
+        {
+            ++state.late;
+        }
+
+        // Process short groups so even an isolated corrupt fragment in
+        // a long ADPCM packet cannot play at full scale. Keep its duration.
+        for (let base = 0; base < samples.length; base += 32)
+        {
+            const end = Math.min(base + 32, samples.length);
+            let peak = 0, changes = 0;
+            for (let i = base; i < end; ++i)
+            {
+                const value = samples[i];
+                peak = Math.max(peak, Math.abs(value));
+                if (i > base && value * samples[i-1] < 0 && Math.abs(value - samples[i-1]) > 0.61)
+                {
+                    ++changes;
+                }
+            }
+            if (!Number.isFinite(peak) || changes >= 10)
+            {
+                samples.fill(0, base, end);
+                state.gain = 0;
+                ++state.muted;
+                continue;
+            }
+            // Immediate attenuation, then a smooth return over 250 ms.
+            // A small, clean microphone signal is left at its original gain.
+            const limit = peak > 0.25 ? 0.25 / peak : 1;
+            for (let i = base; i < end; ++i)
+            {
+                state.gain = Math.min(limit, state.gain + 4 / rate);
+                samples[i] *= state.gain;
+            }
+        }
+        if (now >= state.update)
+        {
+            const label = document.getElementById("streamFormat");
+            if (label)
+            {
+                label.title = "Longest packet gap " + Math.round(state.gap * 1000) +
+                    " ms. Playback restarts " + state.late + ". Muted groups " + state.muted + "." +
+                    " Bridged " + Math.round((state.extended || 0) * 1000) + " ms.";
+            }
+            state.update = now + 1;
+        }
+    }
+
+    // A short refill helps an isolated stall. Repeated starvation with
+    // the same short refill creates many more audible interruptions.
+    function recoveryLead(context)
+    {
+        const state = monitors.get(context);
+        if (!state)
+        {
+            return 0.30;
+        }
+        const now = context.currentTime;
+        const repeated = state.restart !== undefined && now - state.restart < 8;
+        state.restart = now;
+        return repeated ? 0.30 : 0.060;
+    }
+
+    // Optional monitoring only. Match two short waveform sections, then
+    // repeat the interval between them with a crossfade at the join.
+    // Work on already limited samples. No change to the native stream.
+    function monitorBuffer(context, buffer, next)
+    {
+        const state = monitors.get(context);
+        const lead = next - context.currentTime;
+        const control = document.getElementById("bridgeGaps");
+        if (!control || !control.checked || !state || !next || lead >= 0.20)
+        {
+            if (state)
+            {
+                state.debt = 0;
+            }
+            return buffer;
+        }
+        const x = buffer.getChannelData(0);
+        const n = x.length;
+        const width = n >> 3;
+        const middle = n >> 1;
+        const cap = n >> 2;
+        state.debt = (state.debt || 0) + n * Math.min(0.21, (0.20 - lead) * 2);
+        if (state.debt < n / 12)
+        {
+            return buffer;
+        }
+        const target = Math.min(cap, Math.round(state.debt));
+        let best = Infinity, lag = target;
+        for (let j = Math.max(1, target - (n >> 4)); j <= Math.min(cap, target + (n >> 4)); ++j)
+        {
+            let error = 0;
+            for (let i = middle; i < middle + width; i += 2)
+            {
+                const d = x[i] - x[i-j];
+                error += d*d;
+            }
+            if (error < best)
+            {
+                best = error;
+                lag = j;
+            }
+        }
+        state.debt -= lag;
+        state.extended = (state.extended || 0) + lag / buffer.sampleRate;
+        const out = context.createBuffer(1, n + lag, buffer.sampleRate);
+        const y = out.getChannelData(0);
+        y.set(x.subarray(0, middle));
+        for (let i = 0; i < width; ++i)
+        {
+            const f = i / width;
+            y[middle+i] = (1-f)*x[middle+i] + f*x[middle+i-lag];
+        }
+        y.set(x.subarray(middle + width - lag), middle + width);
+        return out;
+    }
+    // The ADC and sound card have independent clocks. Keep a short reserve
+    // for bursts of JPEG work. Correct sustained drift at playback only.
+    function scheduleAudio(context, source, next)
+    {
+        const now = context.currentTime;
+        if (next < now + 0.005)
+        {
+            next = now + (next ? recoveryLead(context) : 0.30);
+        }
+        const lead = next - now;
+        const error = lead < 0.26 ? lead - 0.26 : lead > 0.38 ? lead - 0.38 : 0;
+        source.playbackRate.value = 1 + Math.max(-0.015, Math.min(0.015, error * 0.15));
+        source.start(next);
+        return next + source.buffer.duration / source.playbackRate.value;
+    }
+
+    function streamInfo(rate, count)
+    {
+        const out = document.getElementById("streamFormat");
+        const format = count === 320 ? "16-bit PCM" : count === 640 ? "8-bit PCM" : "ADPCM";
+        const title = rate ? rate / 1000 + " kHz " + format : "";
+        if (out && out.textContent !== title)
+        {
+            out.textContent = title;
+        }
+    }
+
+    function decode(bytes)
+    {
+        const mode = bytes[3] >> 6;
+        if (mode)
+        {
+            if (mode > 2 || ![8,11,16,22,24,32,44,48].includes(bytes[3] & 63))
+            {
+                return null;
+            }
+            const samples = new Float32Array(640 / mode);
+            let n = 0;
+            for (let start = 0; start < 656; start += 164)
+            {
+                if (bytes[start+3] !== bytes[3])
+                {
+                    return null;
+                }
+                for (let i = start + 4; i < start + 164; i += mode)
+                {
+                    samples[n++] = mode === 1 ? (bytes[i] - 128) / 128 :
+                        ((bytes[i] | bytes[i+1] << 8) << 16 >> 16) / 32768;
+                }
+            }
+            return samples;
+        }
+        const pcm = new Float32Array(1280);
+        let out = 0;
+        for (let block = 0; block < 656; block += 164)
+        {
+            // The camera stores the state BEFORE encoding each 320-sample block.
+            let predictor = (bytes[block] | bytes[block + 1] << 8) << 16 >> 16;
+            let index = bytes[block + 2];
+            if (index > 88 || ![0,11,16,22,24,32,44,48].includes(bytes[3]) ||
+                bytes[block + 3] !== bytes[3])
+            {
+                return null;
+            }
+            for (let i = 0; i < 320; ++i)
+            {
+                const nibble = (bytes[block + 4 + (i >> 1)] >> ((i & 1) * 4)) & 15;
+                const step = steps[index];
+                let delta = step >> 3;
+                if (nibble & 1)
+                {
+                    delta += step >> 2;
+                }
+                if (nibble & 2)
+                {
+                    delta += step >> 1;
+                }
+                if (nibble & 4)
+                {
+                    delta += step;
+                }
+                predictor += (nibble & 8) ? -delta : delta;
+                predictor = Math.max(-32768, Math.min(32767, predictor));
+                index = Math.max(0, Math.min(88, index + change[nibble & 7]));
+                pcm[out++] = predictor / 32768;
+            }
+        }
+        return pcm;
+    }
+
+    function packets(emit)
+    {
+        let tail = new Uint8Array();
+        return function (chunk)
+        {
+            const b = new Uint8Array(tail.length + chunk.length);
+            b.set(tail);
+            b.set(chunk, tail.length);
+            let i = 0;
+            // This firmware writes 31 bytes of ASF framing plus 656 bytes of media.
+            while (i + 687 <= b.length)
+            {
+                if (b[i] !== 130 || b[i+1] || b[i+2] || b[i+3] !== 16 ||
+                    b[i+4] !== 0x7d || b[i+22] !== 8)
+                {
+                    ++i;
+                    continue;
+                }
+                if (b[i+13] === 129)
+                {
+                    i += 687;
+                    continue;
+                }
+                if (b[i+13] === 130 && !b[i+5] && !b[i+6] &&
+                    b[i+23] === 144 && b[i+24] === 2 && !b[i+25] && !b[i+26])
+                {
+                    const audio = decode(b.subarray(i+31, i+687));
+                    if (audio)
+                    {
+                        emit(audio, ({11:11025,16:16000,22:22050,24:24000,32:32000,44:44100,48:48000})[b[i+34] & 63] || 8000);
+                        i += 687;
+                        continue;
+                    }
+                }
+                ++i;
+            }
+            tail = b.slice(i);
+        };
+    }
+
+    const button = document.getElementById("audio_href");
+    const status = document.getElementById("listenStatus");
+    let current = null;
+    let notice;
+
+    function show(message)
+    {
+        clearTimeout(notice);
+        status.textContent = message;
+        status.style.padding = message ? "7px 12px" : "0";
+        if (message)
+        {
+            notice = setTimeout(() => show(""), 4000);
+        }
+    }
+
+    function stop(message)
+    {
+        const old = current;
+        current = null;
+        streamInfo(0);
+        if (old)
+        {
+            clearTimeout(old.timer);
+            old.abort.abort();
+            old.context.close().catch(() => {});
+        }
+        button.setAttribute("aria-pressed", "false");
+        button.className = "f11";
+        button.parentElement.style.backgroundColor = "";
+        show(message);
+    }
+
+    async function toggle()
+    {
+        if (current)
+        {
+            stop("Off");
+            return;
+        }
+        let session;
+        try
+        {
+            const Context = window.AudioContext || window.webkitAudioContext;
+            if (!Context || !window.AbortController || !window.fetch)
+            {
+                stop("Browser unsupported");
+                return;
+            }
+            const abort = new AbortController();
+            const context = new Context();
+            session = { context, abort };
+            current = session;
+            button.setAttribute("aria-pressed", "true");
+            button.className = "f11_on";
+            button.parentElement.style.backgroundColor = "#165557";
+            show("Connecting…");
+            function watchdog()
+            {
+                clearTimeout(session.timer);
+                session.timer = setTimeout(() =>
+                {
+                    if (current === session)
+                    {
+                        stop("No audio received · retry");
+                    }
+                }, 12000);
+            }
+            watchdog();
+            await context.resume();
+            if (current !== session)
+            {
+                return;
+            }
+            const response = await fetch("videostream.asf?cs_pcm=1",
+            {
+                credentials: "same-origin",
+                cache: "no-store",
+                signal: abort.signal
+            });
+            if (current !== session)
+            {
+                return;
+            }
+            if (!response.ok || !response.body || !response.body.getReader)
+            {
+                stop(response.ok ? "Streaming unavailable" : "Audio HTTP " + response.status);
+                return;
+            }
+            const reader = response.body.getReader();
+            let next = 0;
+            const push = packets((samples, rate) =>
+            {
+                if (current !== session)
+                {
+                    return;
+                }
+                watchdog();
+                const now = context.currentTime;
+                if (next > now + 1.0)
+                {
+                    return;
+                }
+                const buffer = context.createBuffer(1, samples.length, rate);
+                streamInfo(rate, samples.length);
+                protectAudio(context, samples, buffer.sampleRate, next);
+                buffer.getChannelData(0).set(samples);
+                const source = context.createBufferSource();
+                source.buffer = monitorBuffer(context, buffer, next);
+                source.connect(context.destination);
+                next = scheduleAudio(context, source, next);
+                if (context.state !== "running")
+                {
+                    stop("Paused · retry");
+                }
+                else if (!session.started)
+                {
+                    session.started = true;
+                    show("Listening");
+                }
+            });
+            while (current === session)
+            {
+                const result = await reader.read();
+                if (current !== session)
+                {
+                    return;
+                }
+                if (result.done)
+                {
+                    stop("Stream ended · retry");
+                    return;
+                }
+                push(result.value);
+            }
+        }
+        catch (error)
+        {
+            if (!session || current === session)
+            {
+                stop("Audio unavailable · retry");
+            }
+        }
+    }
+
+    button.addEventListener("click", event =>
+    {
+        event.preventDefault();
+        toggle();
+    });
+    button.addEventListener("keydown", event =>
+    {
+        if (event.key === " ")
+        {
+            event.preventDefault();
+            button.click();
+        }
+    });
+    document.getElementById("content_frame").addEventListener("load", () =>
+    {
+        if (current && !document.getElementById("content_frame").contentDocument?.getElementById("imgDisplay"))
+        {
+            stop("");
+        }
+    });
+    window.addEventListener("camera-stop-media", () => stop(""));
+    window.addEventListener("pagehide", () => stop(""));
+    document.addEventListener("visibilitychange", () =>
+    {
+        if (document.hidden)
+        {
+            stop("Off");
+        }
+    });
+})();
+
+</script>
+<script>
+
+</script>
+<style>.moving{filter:brightness(.65)}</style><script>
+function bindDirections(root, enabled, orientation, move, stop, renew)
+{
+    let held, limit, repeat;
+    function direction(node)
+    {
+        const v = Number(node.dataset.move), flip = orientation() & 3;
+        // Stock flip bit 0 reverses tilt, bit 1 mirrors pan.
+        return v >= 90 ? 90 + ((v - 90) ^ ((flip & 1) * 2 + (flip >> 1))) :
+            v ^ (v < 4 ? (flip & 1) * 2 : flip & 2);
+    }
+
+    function release(event)
+    {
+        if (!held || (event && event.pointerId !== held.id))
+        {
+            return;
+        }
+        held.node.classList.remove("moving");
+        held = null;
+        clearTimeout(limit);
+        clearInterval(repeat);
+        stop();
+    }
+
+    for (const node of root.querySelectorAll("[data-move]"))
+    {
+        node.style.touchAction = "none";
+        node.style.userSelect = "none";
+        node.draggable = false;
+        node.oncontextmenu = () => false;
+        node.onpointerdown = event =>
+        {
+            if (event.button !== 0 || !event.isPrimary || held || !enabled())
+            {
+                return;
+            }
+            event.preventDefault();
+            node.setPointerCapture(event.pointerId);
+            const code = direction(node);
+            held = {node, id:event.pointerId};
+            node.classList.add("moving");
+            move(code);
+            if (renew)
+            {
+                repeat = setInterval(() => renew(code), 300);
+            }
+            limit = setTimeout(release, 9500);
+        };
+        node.onpointerup = node.onpointercancel = node.onlostpointercapture = release;
+        node.onclick = event =>
+        {
+            if (!event.detail && !held && enabled())
+            {
+                move(direction(node));
+                stop();
+            }
+        };
+    }
+    window.addEventListener("blur", () => release());
+    window.addEventListener("pagehide", () => release());
+    document.addEventListener("visibilitychange", () =>
+    {
+        if (document.hidden)
+        {
+            release();
+        }
+    });
+    return () => release();
+}
+
+(function ()
+{
+    "use strict";
+    let start = 0, timer, pending = false, sequence = 0;
+    function issue(code)
+    {
+        return fetch("/decoder_control.cgi?command=" + code,
+        {
+            cache:"no-store", keepalive:true, credentials:"same-origin"
+        }).then(response =>
+        {
+            if (!response.ok)
+            {
+                throw Error("Camera refused motion");
+            }
+        });
+    }
+    function halt()
+    {
+        clearTimeout(timer);
+        if (start)
+        {
+            start = 0;
+            pending = true;
+            issue(1).catch(() => issue(1)).catch(() => console.warn("Check camera motion")).finally(() =>
+            {
+                pending = false;
+            });
+        }
+    }
+    for (const [index, code] of [90,0,91,4,null,6,92,2,93].entries())
+    {
+        if (code === null)
+        {
+            continue;
+        }
+        const img = document.getElementById("Image" + (22 + index));
+        if (!img)
+        {
+            continue;
+        }
+        img.removeAttribute("onmousedown");
+        img.removeAttribute("onmouseup");
+        img.dataset.move = code;
+        if (matchMedia("(pointer: coarse)").matches)
+        {
+            img.width = Math.round(img.width * 1.35);
+            img.height = Math.round(img.height * 1.35);
+        }
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.onkeydown = event =>
+        {
+            if (!event.repeat && ["Enter"," "].includes(event.key))
+            {
+                event.preventDefault();
+                img.click();
+            }
+        };
+    }
+    const centre = document.getElementById("gocenter");
+    if (centre && matchMedia("(pointer: coarse)").matches)
+    {
+        centre.width = 32;
+        centre.height = 36;
+    }
+    bindDirections(document, () => !start && !pending && !window.l_index, () => window.content_frame?.flip ?? window.flip,
+        code =>
+        {
+            start = Date.now();
+            const token = ++sequence;
+            issue(code).catch(() =>
+            {
+                if (token === sequence)
+                {
+                    halt();
+                }
+            });
+        },
+        () =>
+        {
+            timer = setTimeout(halt, Math.max(0, 200 - (Date.now() - start)));
+        });
+    window.addEventListener("pagehide", halt);
+    document.addEventListener("visibilitychange", () =>
+    {
+        if (document.hidden)
+        {
+            halt();
+        }
+    });
+
+})();
+
+</script>
+<script>
+(function ()
+{
+    // Read one window on demand. Avoid background requests while streaming.
+    const stats = document.getElementById("cameraStats");
+    const panel = document.getElementById("cameraReport");
+    const reading = document.getElementById("statsReading");
+    const stamp = document.getElementById("statsTime");
+    const refresh = document.getElementById("readStats");
+    const rateBox = document.getElementById("vgaBox");
+    const rateSelect = document.getElementById("vgaRate");
+    const rateApply = document.getElementById("applyVga");
+    const rateStatus = document.getElementById("vgaResult");
+    const resolution = document.getElementById("resolution_sel");
+    for (let i = 1; i <= 30; ++i)
+    {
+        rateSelect.add(new Option(i + " fps", String(i)));
+    }
+    let lastRate, applying = false, checkTimer, checks = 0, generation = 0;
+    function readValues(data)
+    {
+        const values = Object.create(null);
+        for (const match of data.matchAll(/\bcs_(\w+)=(\d+)(?=[,;])/g))
+        {
+            values[match[1]] = Number(match[2]);
+        }
+        return values;
+    }
+    function checkLater(delay)
+    {
+        clearTimeout(checkTimer);
+        checkTimer = setTimeout(() =>
+        {
+            if (refresh.disabled || applying)
+            {
+                checkLater(500);
+                return;
+            }
+            ++checks;
+            readStats();
+        }, delay);
+    }
+    function rateUnavailable()
+    {
+        if (checks < 2)
+        {
+            checkLater(1600);
+        }
+        else
+        {
+            rateStatus.textContent = "Check the target with Stats / Refresh.";
+        }
+    }
+    function showRate(v, requested)
+    {
+        if (applying)
+        {
+            return;
+        }
+        rateBox.hidden = !v.vga;
+        if (rateBox.hidden)
+        {
+            rateStatus.textContent = "";
+            return;
+        }
+        const vga = v.vmode === 32;
+        const changing = v.vstate === 1 ||
+            (generation > 0 && checks < 3 && resolution.value && v.vmode !== Number(resolution.value) && lastRate === undefined);
+        rateApply.disabled = rateSelect.disabled = !vga || !!changing || v.vstate === 4;
+        if (lastRate !== v.vga || requested || !vga)
+        {
+            rateSelect.value = String(v.vga);
+        }
+        if (changing && checks < 3)
+        {
+            checkLater(1400);
+        }
+        else
+        {
+            lastRate = v.vga;
+        }
+        rateStatus.textContent = changing ? "Waiting for video. Check Stats if this persists." :
+            !vga ? "Select 640\u00d7480 to set the target." :
+            v.vstate === 4 ? "Unsupported video driver." :
+            v.vstate === 5 ? "Driver rejected the target. Check Stats." :
+            v.vstate === 3 ? "Back to 15 fps to protect audio." :
+            requested && requested !== v.vga ? "Change unconfirmed. Check administrator access." :
+            requested ? "Target " + v.vga + " fps. See Stats for capture rate." : "";
+    }
+    function resolutionChanged()
+    {
+        ++generation;
+        checks = 0;
+        lastRate = undefined;
+        rateApply.disabled = rateSelect.disabled = true;
+        rateStatus.textContent = rateBox.hidden ? "" : "Checking resolution...";
+        checkLater(2400);
+    }
+    resolution.addEventListener("change", resolutionChanged);
+    window.addEventListener("camera-resolution-reset", resolutionChanged);
+    rateApply.onclick = async () =>
+    {
+        const target = Number(rateSelect.value);
+        if (refresh.disabled || rateApply.disabled || !Number.isInteger(target) || target < 1 || target > 30)
+        {
+            return;
+        }
+        ++generation;
+        checks = 0;
+        clearTimeout(checkTimer);
+        applying = rateApply.disabled = rateSelect.disabled = refresh.disabled = true;
+        rateStatus.textContent = "Requesting " + target + " fps...";
+        try
+        {
+            const reply = await fetch("set_ftp.cgi?cs_vga=" + target,
+                {cache:"no-store", credentials:"same-origin", referrerPolicy:"no-referrer"});
+            if (!reply.ok)
+            {
+                throw Error();
+            }
+            await reply.text();
+            rateStatus.textContent = "Waiting for a fresh measurement...";
+            await new Promise(resolve => setTimeout(resolve, 3250));
+            applying = refresh.disabled = false;
+            await readStats(target);
+        }
+        catch
+        {
+            rateStatus.textContent = "Change failed. Check administrator access.";
+            rateApply.disabled = rateSelect.disabled = resolution.value !== "32";
+        }
+        finally
+        {
+            applying = refresh.disabled = false;
+        }
+    };
+    async function readStats(requested)
+    {
+        if (refresh.disabled)
+        {
+            return;
+        }
+        refresh.disabled = true;
+        const version = generation;
+        stamp.textContent = "";
+        reading.textContent = "Reading camera...";
+        try
+        {
+            const response = await fetch("get_status.cgi", {cache:"no-store",credentials:"same-origin",referrerPolicy:"no-referrer"});
+            if (!response.ok)
+            {
+                throw Error();
+            }
+            const data = await response.text();
+            const v = readValues(data);
+            if (version === generation)
+            {
+                showRate(v, requested);
+            }
+            if (["fps10","mjpeg10","kbps","input","device","pace","qmax","overrun","listeners","stalls","skipped"].some(k => v[k] === undefined))
+            {
+                reading.textContent = "Stats require the matching system firmware.";
+                return;
+            }
+            const fps = x => (x / 10).toFixed(1) + " fps";
+            const lines = [
+                "Capture " + fps(v.fps10) + "  /  JPEG " + v.kbps + " kbit/s",
+                "HTTP video queued " + fps(v.mjpeg10) + " (all viewers)",
+                "Frame spacing target " + (v.pace ? v.pace + " ms" : "off"),
+                "Mic input " + (v.input ? v.input + " of " + v.device + " Hz" : "waiting for a sample window"),
+                "Listeners " + v.listeners + "  /  Peak audio queue " + v.qmax + " of 8",
+                "Audio totals since startup",
+                "Overruns " + v.overrun + "  /  Skips " + v.skipped + "  /  Stalls " + v.stalls
+            ];
+            if (v.rr !== undefined)
+            {
+                const mode = ["Standby", "RR enabled", "Normal fallback", "Reset failed"][v.rr];
+                lines.splice(4, 0, "Capture scheduling " + mode + "  /  Longest period " + v.maxms + " ms",
+                    "Split video sends " + v.sliced);
+            }
+            reading.textContent = lines.join("\n");
+            stamp.textContent = "Read at " + new Date().toLocaleTimeString();
+        }
+        catch
+        {
+            reading.textContent = "Camera status unavailable. Try Refresh.";
+            if (!rateSelect.disabled || rateBox.hidden && !requested)
+            {
+                return;
+            }
+            rateUnavailable();
+        }
+        finally
+        {
+            refresh.disabled = false;
+        }
+    }
+    function toggleStats()
+    {
+        panel.hidden = !panel.hidden;
+        stats.setAttribute("aria-expanded", String(!panel.hidden));
+        if (!panel.hidden)
+        {
+            readStats();
+        }
+        else
+        {
+            stats.focus();
+        }
+    }
+    stats.onclick = toggleStats;
+    refresh.onclick = () => readStats();
+    document.getElementById("closeStats").onclick = toggleStats;
+    const levelBox = document.getElementById("micLevel");
+    const levelText = document.getElementById("micValue");
+    const levelNote = document.getElementById("micNotice");
+    let pendingLevel = -1, levelTimer;
+    function showLevel(value, soft)
+    {
+        clearTimeout(levelTimer);
+        levelBox.disabled = !(value >= 0 && value <= 100);
+        if (!levelBox.disabled)
+        {
+            levelBox.value = value;
+        }
+        levelText.textContent = levelBox.disabled ? "--" : value + "%";
+        levelNote.textContent = levelBox.disabled ? "Gain unavailable" :
+            pendingLevel >= 0 && value !== pendingLevel ? "Not applied. Check permissions." :
+            (soft ? "Digital" : "") + (pendingLevel >= 0 ? " Until restart" : "");
+        pendingLevel = -1;
+    }
+    levelBox.oninput = () =>
+    {
+        levelText.textContent = levelBox.value + "%";
+    };
+    levelBox.onchange = () =>
+    {
+        pendingLevel = Number(levelBox.value);
+        levelBox.disabled = true;
+        levelNote.textContent = "Applying...";
+        levelTimer = setTimeout(() => showLevel(-1), 5000);
+        changeLevel(pendingLevel);
+    };
+
+    async function changeLevel(value)
+    {
+        const version = generation;
+        const options = {cache:"no-store",credentials:"same-origin",referrerPolicy:"no-referrer"};
+        try
+        {
+            if (value !== undefined)
+            {
+                const response = await fetch("set_ftp.cgi?cs_live=" + value, options);
+                if (!response.ok)
+                {
+                    throw Error();
+                }
+                await response.text();
+            }
+            const reply = await fetch("get_status.cgi", options);
+            const data = reply.ok ? await reply.text() : "";
+            if (data && version === generation && value === undefined)
+            {
+                showRate(readValues(data));
+            }
+            const m = data.match(/(?:^|\n)var cs_gain=(\d+),cs_audio=\d+,cs_wide=[01],cs_soft=([01]);/);
+            if (m)
+            {
+                showLevel(+m[1], +m[2]);
+                return;
+            }
+        }
+        catch
+        {
+            // Keep the original viewer usable with an older system image.
+        }
+        showLevel(-1);
+        if (value === undefined && rateBox.hidden)
+        {
+            rateUnavailable();
+        }
+    }
+    window.addEventListener("camera-audio-updated", event =>
+    {
+        const v = readValues(event.detail);
+        showLevel(v.gain, v.soft);
+    });
+    changeLevel();
+
+})();
+</script>
+<style>
+#csTalkBox
+{
+    box-sizing:border-box;
+    padding:20px;
+    width:min(370px,94vw);
+    max-height:95vh;
+    overflow:auto;
+    border:1px solid #82959d;
+    border-radius:8px;
+    font:14px/1.45 Arial,sans-serif;
+    text-align:left;
+    background:#fff;
+    color:#183342;
+}
+#csTalkBox::backdrop
+{
+    background:rgba(0,20,36,.45);
+}
+#csTalkBox p
+{
+    display:block;
+    font:inherit;
+    margin:6px 0;
+    white-space:normal;
+}
+#csTalkBox button
+{
+    display:inline-block;
+    width:auto;
+    height:auto;
+    padding:7px 10px;
+    margin:6px 3px 0 0;
+    font:inherit;
+    cursor:pointer;
+    color:#173647;
+    background:#eff5f7;
+    border:1px solid #b9c8ce;
+    border-radius:4px;
+}
+#csTalkBox #csSecure
+{
+    background:#19566a;
+    color:white;
+    border-color:#19566a;
+}
+#talk_href[aria-pressed="true"]
+{
+    color:white;
+    background:#9b3221;
+}
+#csTalkBox [hidden]
+{
+    display:none;
+}
+</style>
+<dialog id="csTalkBox" aria-labelledby="csTalkTitle">
+    <strong id="csTalkTitle">Talk to the camera</strong>
+    <p id="csTalkInfo" role="status"></p>
+    <button type="button" id="csSecure" hidden>Start Talk over HTTPS</button>
+    <button type="button" id="csCancel">Cancel</button>
+</dialog>
+<script type="text/plain" id="csCapture">class Capture extends AudioWorkletProcessor
+{
+    constructor()
+    {
+        super();
+        this.data = new Int16Array(320);
+        this.used = 0;
+        this.peak = 0;
+        this.phase = 0;
+        // Low-pass before reducing the device sample rate to 8 kHz.
+        this.taps = new Float32Array(97);
+        this.history = new Float32Array(97);
+        this.head = 0;
+        const cutoff = 3300 / sampleRate;
+        let sum = 0;
+        for (let i = 0; i < this.taps.length; i++)
+        {
+            const x = Math.PI * (i - 48);
+            const sinc = x ? Math.sin(2 * cutoff * x) / x : 2 * cutoff;
+            this.taps[i] = sinc * (0.54 + 0.46 * Math.cos(x / 48));
+            sum += this.taps[i];
+        }
+        for (let i = 0; i < this.taps.length; i++)
+        {
+            this.taps[i] /= sum;
+        }
+    }
+
+    process(inputs)
+    {
+        const channel = inputs[0][0];
+        if (!channel)
+        {
+            return true;
+        }
+        for (let i = 0; i < channel.length; ++i)
+        {
+            this.history[this.head] = channel[i];
+            this.head = (this.head + 1) % this.history.length;
+            this.phase += 8000;
+            if (this.phase < sampleRate)
+            {
+                continue;
+            }
+            this.phase -= sampleRate;
+            let value = 0;
+            for (let k = 0; k < this.taps.length; ++k)
+            {
+                value += this.history[(this.head + k) % this.history.length] * this.taps[k];
+            }
+            this.peak = Math.max(Math.abs(value), this.peak);
+            this.data[this.used++] = Math.round(Math.min(1, Math.max(-1, value)) * 32767);
+            if (this.used === 320)
+            {
+                this.port.postMessage([this.data, this.peak]);
+                this.used = 0;
+                this.peak = 0;
+            }
+        }
+        // Outputs stay silent. The microphone must never feed local speakers.
+        return true;
+    }
+}
+registerProcessor("capture", Capture);
+</script>
+<script id="csTalkCode">
+(function ()
+{
+    "use strict";
+// Camera MO_V uses continuous state and high-nibble-first samples, unlike ASF.
+class CameraEncoder
+{
+    constructor()
+    {
+        this.index = 0;
+        this.predictor = 0;
+        this.steps = new Int16Array([
+            7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,
+            66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,
+            371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,
+            1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,
+            6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,
+            20350,22385,24623,27086,29794,32767
+        ]);
+        this.change = [-1,-1,-1,-1,2,4,6,8];
+    }
+
+    encode(samples)
+    {
+        if (!(samples instanceof Int16Array) || samples.length !== 320)
+        {
+            throw new Error("Expected 40 ms of mono PCM at 8 kHz");
+        }
+        const output = new Uint8Array(160);
+        for (let i = 0; i < samples.length; i++)
+        {
+            const step = this.steps[this.index];
+            const diff = samples[i] - this.predictor;
+            const level = Math.min(7, Math.floor(Math.abs(diff) * 4 / step));
+            const delta = (step >> 3) + ((step * level) >> 2);
+            const estimate = this.predictor + (diff < 0 ? -delta : delta);
+            this.predictor = Math.max(-32768, Math.min(32767, estimate));
+            this.index = Math.max(0, Math.min(88, this.index + this.change[level]));
+            const code = level | (diff < 0 ? 8 : 0);
+            output[i >> 1] |= code << ((i & 1) ? 0 : 4);
+        }
+        return output;
+    }
+}
+
+    const el = id => document.getElementById(id);
+    const box = el("csTalkBox"), button = el("talk_href");
+    const frame = el("content_frame");
+    let current;
+    const secure = el("csSecure");
+    button.removeAttribute("target");
+    button.removeAttribute("href");
+    button.setAttribute("role", "button");
+    button.tabIndex = 0;
+    button.disabled = false;
+    button.title = "Toggle the microphone without leaving this page";
+    function label(text)
+    {
+        button.textContent = text;
+        button.setAttribute("aria-pressed", String(!!current));
+    }
+    function promptForTalk(text, offer = false)
+    {
+        secure.hidden = !offer;
+        el("csTalkInfo").textContent = text;
+        if (!box.open)
+        {
+            box.showModal();
+        }
+        el("csCancel").focus();
+    }
+    function stop(reason)
+    {
+        const s = current;
+        current = null;
+        if (s)
+        {
+            clearTimeout(s.timer);
+            s.stream?.getTracks().forEach(t => t.stop());
+            s.source?.disconnect();
+            s.node?.disconnect();
+            s.context?.close().catch(() => {});
+            s.socket?.close();
+        }
+        label("Talk");
+        if (reason)
+        {
+            promptForTalk(reason);
+        }
+    }
+    function leave()
+    {
+        box.close();
+        stop();
+    }
+    el("csCancel").onclick = leave;
+    box.oncancel = leave;
+    secure.onclick = event =>
+    {
+        if (!box.open || secure.hidden || !event.isTrusted)
+        {
+            return;
+        }
+        const listen = el("audio_href").getAttribute("aria-pressed") === "true";
+        if (window.top.cameraSecureTalk?.(window, event, listen))
+        {
+            box.close();
+        }
+        else
+        {
+            promptForTalk("Return to the camera home page and sign in to use Talk.");
+        }
+    };
+    button.onclick = event =>
+    {
+        event.preventDefault();
+        if (current)
+        {
+            leave();
+            return;
+        }
+        if (location.protocol !== "http:" || location.port || !/^\d+\.\d+\.\d+\.\d+$/.test(location.hostname))
+        {
+            promptForTalk("Open the camera by its LAN IPv4 address on HTTP port 80.");
+            return;
+        }
+        if (typeof window.top.cameraSpeaker !== "function")
+        {
+            promptForTalk("Open the camera home page and sign in first.");
+            return;
+        }
+        if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode)
+        {
+            if (window.isSecureContext)
+            {
+                promptForTalk("This browser recognises " + location.origin + " as secure, but microphone capture or audio processing is unavailable. Check site permissions and browser support.");
+            }
+            else
+            {
+                promptForTalk("Microphone access is unavailable on " + location.origin + ". Check that your browser exception matches this exact address and relaunch the browser. You can also choose HTTPS in this tab.", true);
+            }
+            return;
+        }
+        startTalk();
+    };
+    if (button.tagName === "A")
+    {
+        button.onkeydown = event =>
+        {
+            if (event.key === " " || event.key === "Enter")
+            {
+                event.preventDefault();
+                button.onclick(event);
+            }
+        };
+    }
+    async function startTalk()
+    {
+        const s = current = {encoder:new CameraEncoder(), lead:8};
+        box.close();
+        label("Cancel");
+        function fail(reason)
+        {
+            if (current === s)
+            {
+                stop(reason);
+            }
+        }
+        function watch(ms)
+        {
+            clearTimeout(s.timer);
+            s.timer = setTimeout(() => fail("Talk timed out. Check the camera and microphone."), ms);
+        }
+        try
+        {
+            watch(30000);
+            s.context = new AudioContext();
+            const stream = await navigator.mediaDevices.getUserMedia(
+            {
+                video:false, audio:{channelCount:1, echoCancellation:true, noiseSuppression:true}
+            });
+            if (current !== s)
+            {
+                stream.getTracks().forEach(t => t.stop());
+                return;
+            }
+            s.stream = stream;
+            stream.getAudioTracks()[0].onended = () => fail("Microphone disconnected.");
+            const url = URL.createObjectURL(new Blob([el("csCapture").textContent], {type:"text/javascript"}));
+            try
+            {
+                await Promise.all([s.context.resume(), s.context.audioWorklet.addModule(url)]);
+            }
+            finally
+            {
+                URL.revokeObjectURL(url);
+            }
+            if (current !== s)
+            {
+                return;
+            }
+            s.node = new AudioWorkletNode(s.context, "capture");
+            s.source = s.context.createMediaStreamSource(stream);
+            watch(7000);
+            const socket = s.socket = new WebSocket("ws://" + location.hostname + ":8081/call");
+            socket.binaryType = "arraybuffer";
+            socket.onopen = () =>
+            {
+                if (s === current)
+                {
+                    try
+                    {
+                        window.top.cameraSpeaker(window, socket);
+                    }
+                    catch
+                    {
+                        fail("Camera session unavailable. Return to the camera home page.");
+                    }
+                }
+            };
+            socket.onclose = () => fail(s.live ? "Speaker disconnected." :
+                "Cannot reach the HTTP speaker. Check port 8081 and install the matching Talk system firmware.");
+            socket.onmessage = event =>
+            {
+                if (current !== s)
+                {
+                    return;
+                }
+                const reply = new Uint8Array(event.data);
+                if (reply.length === 1 && reply[0] === 4 && s.live)
+                {
+                    watch(2000);
+                    return;
+                }
+                if (reply.length !== 1 || reply[0] !== 1 || s.live)
+                {
+                    fail(reply[0] === 2 ? "Camera speaker busy." : "Check the camera login and speaker permissions.");
+                    return;
+                }
+                s.live = true;
+                watch(2400);
+                label("Stop talk");
+                s.source.connect(s.node).connect(s.context.destination);
+            };
+            s.node.port.onmessage = event =>
+            {
+                if (current !== s || !s.live)
+                {
+                    return;
+                }
+                if (socket.readyState !== WebSocket.OPEN || socket.bufferedAmount > 1000)
+                {
+                    fail("Audio delayed. Try Talk again.");
+                    return;
+                }
+                const samples = event.data[0];
+                if (s.lead)
+                {
+                    samples.fill(0);
+                    --s.lead;
+                }
+                const packet = new Uint8Array(161);
+                packet[0] = 3;
+                packet.set(s.encoder.encode(samples), 1);
+                socket.send(packet);
+            };
+        }
+        catch (error)
+        {
+            if (current === s && (error.name === "NotAllowedError" || error.name === "SecurityError"))
+            {
+                stop();
+                promptForTalk("Microphone permission was denied. Allow it for " + location.origin + " in site settings, then try Talk again.");
+                return;
+            }
+            fail("Talk could not start. Check the microphone and browser permissions.");
+        }
+    }
+    window.addEventListener("camera-stop-media", leave);
+    window.addEventListener("pagehide", leave);
+    document.addEventListener("visibilitychange", () =>
+    {
+        if (document.hidden)
+        {
+            leave();
+        }
+    });
+    frame?.addEventListener("load", () =>
+    {
+        if (!frame.contentDocument?.getElementById("imgDisplay"))
+        {
+            leave();
+        }
+    });
+    label("Talk");
+
+})();
+</script>
+
+<script id="pageControls">
+(function ()
+{
+    "use strict";
+    const field = id => document.getElementById(id);
+    const refresh = field("refreshAudio");
+    let busy = false;
+    const bootGain = field("bootGain"), audioRate = field("audioRate");
+    const audioInfo = field("audioInfo"), saveAudio = field("saveAudio");
+    const audioDepth = field("audioDepth");
+    const audioRates = [8,16,11.025,22.05,24,32,44.1,48];
+    let audioSaved, audioPending, audioMask;
+    function audioState(data, recording)
+    {
+        const m = data.match(/(?:^|\n)var cs_gain=(\d+),cs_audio=(\d+),cs_wide=([01]),cs_soft=([01]);/);
+        if (!m || recording === 65535)
+        {
+            bootGain.disabled = saveAudio.disabled = audioRate.disabled = audioDepth.disabled = true;
+            audioInfo.textContent = !m ? "Audio controls require the new system firmware." : "No free space in the camera setting.";
+            return;
+        }
+        const choice = Number(m[2]), wide = m[3] === "1";
+        const caps = data.match(/var cs_rates=(\d+),cs_hz=(\d+),cs_failed=([01]);/);
+        const mask = caps ? Number(caps[1]) : wide ? 3 : 1;
+        const detail = data.match(/var cs_pcm_mode=(\d+),cs_device=(\d+),cs_measured=(\d+),cs_pending=([01]);/);
+        const saved = audioRates[(choice >> 7) & 7];
+        const active = caps ? Number(caps[2]) / 1000 : wide ? saved : 8;
+        if (mask !== audioMask)
+        {
+            audioRate.replaceChildren();
+            for (const rate of [...audioRates].sort((a,b) => a-b))
+            {
+                const enabled = mask & (1 << audioRates.indexOf(rate));
+                if (enabled || rate === saved || rate === 16)
+                {
+                    const option = new Option(rate + " kHz", String(rate));
+                    option.disabled = !enabled;
+                    audioRate.add(option);
+                }
+            }
+            audioMask = mask;
+            audioRate.value = String(saved);
+        }
+        const changedAudio = audioSaved !== undefined && choice !== audioSaved;
+        const waiting = audioPending !== undefined;
+        if (audioSaved === undefined || changedAudio || waiting)
+        {
+            bootGain.value = choice & 127;
+            audioDepth.value = String(choice >> 10);
+            audioRate.value = String(saved);
+        }
+        audioSaved = choice;
+        bootGain.disabled = saveAudio.disabled = false;
+        audioDepth.disabled = !detail;
+        audioRate.disabled = !detail && recording >= 1024;
+        let description = "Live gain " + m[1] + "%." + (m[4] === "1" ? " Digital attenuation." : "") +
+            " Active rate " + active + " kHz" +
+            (detail ? ", " + ["ADPCM","8-bit PCM","16-bit PCM"][Number(detail[1])] : "") + "." +
+            (detail && detail[4] === "1" ? " Restart the camera to apply saved settings." :
+            caps && caps[3] === "1" ? (detail && Number(detail[3]) ?
+                " Rate check failed at " + detail[3] + " Hz. Retrying." : " Driver rejected this rate.") :
+            !wide ? " Start Audio to check the input." :
+            active !== saved ? (detail ? " Checking capture speed." : " Restart the camera to apply the saved rate.") : "") +
+            (!detail ? " Update system firmware to enable PCM settings." : "");
+        const blocks = data.match(/var cs_banks=(\d+),cs_window=(\d+),cs_ms=(\d+),cs_short=(\d+),cs_wait=(\d+);/);
+        if (detail && caps && detail[4] === "0" && Number(detail[2]) === saved * 1000 && active !== saved)
+        {
+            const speed = Number(detail[3]);
+            const issue = speed ? "Measured " + speed + " Hz. Retrying." : "Checking the microphone clock.";
+            const note = blocks ? " Audio muted during check." : " Install the analogue audio update.";
+            description = "Driver set to " + detail[2] + " Hz. " + issue + note;
+        }
+        const live = data.match(/var cs_input=(\d+),cs_invalid=(\d+),cs_muted=(\d+),cs_overrun=(\d+);/);
+        if (live && Number(live[1]))
+        {
+            description += " Last live capture " + live[1] + " Hz. Invalid reads " + live[2] +
+                ". Muted blocks " + live[3] + ". Queue overruns " + live[4] + ".";
+        }
+        audioInfo.textContent = (waiting ? (audioPending === choice && Number(m[1]) === (choice & 127) ?
+            "Saved. " : "Save unconfirmed. ") : changedAudio ? "Settings updated. " : "") + description;
+        audioPending = undefined;
+    }
+    async function loadAudio(save)
+    {
+        if (busy)
+        {
+            return;
+        }
+        if (save && (audioSaved === undefined || !bootGain.reportValidity()))
+        {
+            return;
+        }
+        const options = {cache:"no-store", credentials:"same-origin", referrerPolicy:"no-referrer"};
+        const rate = audioRate.disabled ? audioSaved & 896 : audioRates.indexOf(Number(audioRate.value)) * 128;
+        if (save && (rate < 0 || (!(audioMask & (1 << (rate >> 7))) && rate !== (audioSaved & 896))))
+        {
+            audioInfo.textContent = "Choose a supported sample rate.";
+            return;
+        }
+        const choice = rate + bootGain.valueAsNumber + Number(audioDepth.value) * 1024;
+        busy = refresh.disabled = true;
+        bootGain.disabled = audioRate.disabled = audioDepth.disabled = saveAudio.disabled = true;
+        audioInfo.textContent = save ? "Saving audio..." : "Checking audio settings...";
+        try
+        {
+            if (save)
+            {
+                const reply = await fetch("set_ftp.cgi?cs_audio=" + choice, options);
+                if (!reply.ok)
+                {
+                    throw Error();
+                }
+                await reply.text();
+                audioPending = choice;
+            }
+            const reply = await fetch("get_status.cgi", options);
+            if (!reply.ok)
+            {
+                throw Error();
+            }
+            const data = await reply.text();
+            const rec = data.match(/\bcs_rec=(\d+),/);
+            audioSaved = undefined;
+            audioState(data, rec ? Number(rec[1]) : 65535);
+            if (save && choice === audioSaved)
+            {
+                window.dispatchEvent(new CustomEvent("camera-audio-updated", {detail:data}));
+            }
+        }
+        catch
+        {
+            audioInfo.textContent = save ? "Save unconfirmed. Refresh to check the camera." :
+                "Audio settings unavailable. Check administrator access and refresh.";
+        }
+        finally
+        {
+            audioPending = undefined;
+            busy = refresh.disabled = false;
+        }
+    }
+    saveAudio.onclick = () => loadAudio(true);
+    refresh.onclick = () => loadAudio(false);
+    window.addEventListener("camera-audio-open", () => loadAudio(false));
+})();
+(function ()
+{
+    "use strict";
+    const el = id => document.getElementById(id);
+    const frame = el("content_frame"), settings = el("settings"), sections = el("sections");
+    const buttons = document.querySelectorAll("#categories button");
+    const groups =
+    {
+        4:[
+            ["ip", "IP settings"], ["wireless", "Wi-Fi settings"], ["adsl", "PPPoE connection"],
+            ["upnp", "UPnP port mapping"], ["ddns", "Dynamic DNS"]
+        ],
+        2:[
+            ["status", "Camera information"], ["alias", "Camera name"], ["datetime", "Date and time"],
+            ["user", "User accounts"], ["ptz", "Pan and tilt"], ["light", "Status LED"],
+            ["backup", "Backup and restore"], ["log", "Event log"], ["msn", "MSN settings"],
+            ["upgrade", "Firmware and Web UI"]
+        ],
+        3:[["mail", "Email settings"], ["ftp", "FTP uploads"], ["alarm", "Alarm settings"]]
+    };
+    const styles = "html, body\n{\n    margin:0;\n    padding:0;\n    min-height:0;\n    height:auto;\n    background:#faf0e5;\n    font:14px Arial,sans-serif;\n}\nbody > table, body > main\n{\n    width:100%;\n    height:auto;\n    max-width:100%;\n    margin:0;\n    box-sizing:border-box;\n}\nbody > table > tbody > tr > td.pad2\n{\n    padding:0;\n}\ntd, input, select, textarea, button\n{\n    font-family:Arial,sans-serif;\n    box-sizing:border-box;\n    max-width:100%;\n}\ninput:not([type=hidden]), button, select\n{\n    min-height:27px;\n}\ninput[type=checkbox], input[type=radio]\n{\n    min-height:0;\n}\ntd\n{\n    overflow-wrap:anywhere;\n    white-space:normal;\n    padding-block:2px;\n}\n#tr_schedule > td\n{\n    max-width:0;\n    overflow:auto;\n}\n#tr_schedule table\n{\n    min-width:592px;\n}\n@media(max-width:540px)\n{\n    body > table, td.pad2 > table\n    {\n        table-layout:fixed;\n    }\n    td.pad2 > table > tbody > tr > td\n    {\n        padding:5px 3px;\n        font-size:13px;\n    }\n    input:not([type=hidden]), button, select\n    {\n        min-height:36px;\n        font-size:16px;\n    }\n    input[type=checkbox], input[type=radio]\n    {\n        min-height:18px;\n        width:18px;\n        vertical-align:middle;\n    }\n    input:not([type=checkbox]):not([type=radio]), select, textarea\n    {\n        max-width:calc(100% - 10px);\n    }\n    #tr_schedule > td\n    {\n        max-width:0;\n    }\n    body > main label\n    {\n        flex-wrap:wrap;\n    }\n}";
+    let category, observer;
+    function fit(panel)
+    {
+        const doc = panel.contentDocument;
+        if (!doc?.body || doc.URL === "about:blank")
+        {
+            return;
+        }
+        const css = doc.createElement("style");
+        css.textContent = styles;
+        doc.head.append(css);
+        const title = doc.querySelector("td.bc1")?.closest("tr") || doc.querySelector("main h1");
+        const content = doc.querySelector("body > table, body > main");
+        if (title && content && doc.location.pathname === "/" + panel.dataset.file)
+        {
+            title.hidden = true;
+        }
+        if (content)
+        {
+            const measure = () =>
+            {
+                const size = Math.ceil(content.getBoundingClientRect().bottom) + 2;
+                if (size > 2 && panel.height !== String(size))
+                {
+                    panel.height = size;
+                }
+            };
+            new ResizeObserver(measure).observe(content);
+            measure();
+        }
+    }
+    function heading(title)
+    {
+        const h = document.createElement("h2");
+        h.textContent = title;
+        sections.append(h);
+    }
+    function addForm(file, title)
+    {
+        heading(title);
+        const panel = document.createElement("iframe");
+        panel.title = title;
+        panel.dataset.file = file + ".htm";
+        panel.height = 162;
+        panel.onload = () => fit(panel);
+        sections.append(panel);
+        observer.observe(panel);
+    }
+    function action(text, question, endpoint)
+    {
+        heading(text);
+        const row = document.createElement("div");
+        row.className = "action";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = text;
+        button.onclick = () =>
+        {
+            if (!confirm(question))
+            {
+                return;
+            }
+            window.reboot_seconds = 30;
+            const task = document.createElement("iframe");
+            task.title = text;
+            task.onload = () => fit(task);
+            task.src = endpoint + "?next_url=reboot.htm";
+            row.replaceChildren(task);
+        };
+        row.append(button);
+        sections.append(row);
+    }
+    const vertical = el("image_reversal"), horizontal = el("image_mirror");
+    function orientation(value)
+    {
+        vertical.checked = !!(value & 1);
+        horizontal.checked = !!(value & 2);
+    }
+    async function flipImage()
+    {
+        const value = Number(vertical.checked) | (Number(horizontal.checked) << 1);
+        vertical.disabled = horizontal.disabled = true;
+        el("flipInfo").textContent = "Applying...";
+        try
+        {
+            const reply = await fetch("camera_control.cgi?param=5&value=" + value,
+                {cache:"no-store", credentials:"same-origin"});
+            if (!reply.ok)
+            {
+                throw Error();
+            }
+            await reply.text();
+            window.flip = value;
+            el("flipInfo").textContent = "";
+        }
+        catch
+        {
+            orientation(window.flip);
+            el("flipInfo").textContent = "Could not change orientation.";
+        }
+        finally
+        {
+            vertical.disabled = horizontal.disabled = false;
+        }
+    }
+    vertical.onchange = horizontal.onchange = flipImage;
+    function closeStream()
+    {
+        frame.contentDocument?.getElementById("imgDisplay")?.removeAttribute("src");
+        frame.contentWindow.location.replace("about:blank");
+        window.dispatchEvent(new Event("camera-stop-media"));
+        el("cameraReport").hidden = true;
+        el("cameraStats").setAttribute("aria-expanded", "false");
+    }
+    function openPage(number)
+    {
+        if (category === number)
+        {
+            if (number === 1 && !frame.contentDocument?.getElementById("imgDisplay"))
+            {
+                frame.contentWindow.location.replace("live.htm");
+            }
+            settings.scrollTop = 0;
+            return;
+        }
+        const live = number === 1;
+        category = number;
+        window.l_index = live ? 0 : 1;
+        hideallpre();
+        observer?.disconnect();
+        sections.replaceChildren();
+        for (const button of buttons)
+        {
+            if (Number(button.dataset.page) === category)
+            {
+                button.setAttribute("aria-current", "page");
+                el("pageTitle").textContent = button.textContent;
+            }
+            else
+            {
+                button.removeAttribute("aria-current");
+            }
+        }
+        settings.hidden = live;
+        el("avPage").hidden = number !== 5;
+        el("player").hidden = el("imageTools").hidden = !live;
+        if (live)
+        {
+            frame.contentWindow.location.replace("live.htm");
+            return;
+        }
+        closeStream();
+        settings.scrollTop = 0;
+        if (number === 5)
+        {
+            orientation(window.flip);
+            window.dispatchEvent(new Event("camera-audio-open"));
+            return;
+        }
+        // Load the nearby forms only. Each retains its original independent
+        // Apply / Refresh actions without consuming a whole viewer height.
+        observer = new IntersectionObserver((entries, source) =>
+        {
+            for (const entry of entries)
+            {
+                if (entry.isIntersecting && entry.target.isConnected)
+                {
+                    source.unobserve(entry.target);
+                    entry.target.src = entry.target.dataset.file;
+                }
+            }
+        }, {rootMargin:"150px"});
+        for (const [file, title] of groups[number])
+        {
+            addForm(file, title);
+        }
+        if (number === 2)
+        {
+            action("Factory reset", "Erase all camera settings and restore factory defaults?", "restore_factory.cgi");
+            action("Restart camera", "Restart the camera now?", "reboot.cgi");
+        }
+    }
+    for (const button of buttons)
+    {
+        button.onclick = () => openPage(Number(button.dataset.page));
+    }
+    el("openAudio").onclick = () => openPage(5);
+    el("stopLive").onclick = event =>
+    {
+        event.preventDefault();
+        closeStream();
+    };
+    const match = /^#listen-([2345])$/.exec(top.location.hash);
+    openPage(match ? Number(match[1]) : 1);
+})();
+</script>
+</body>
+</html>

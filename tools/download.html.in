@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>@@NAME@@ firmware | Cairnsys</title>
+<style>
+body
+{
+    margin:0;
+    color:#1c3035;
+    background:#eff3f4;
+    font:16px/1.5 system-ui,sans-serif;
+}
+main
+{
+    max-width:850px;
+    margin:3vw auto;
+    background:white;
+    padding:clamp(16px,4vw,40px);
+    border-top:5px solid #106460;
+}
+header,section
+{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+header img
+{
+    width:135px;
+}
+h1,h2
+{
+    line-height:1.2;
+    margin:0 0 10px;
+}
+h1
+{
+    margin-top:24px;
+    font-size:clamp(26px,5vw,36px);
+}
+h2
+{
+    font-size:21px;
+}
+aside
+{
+    background:#fff6df;
+    padding:14px;
+    border-left:4px solid #bf8723;
+    margin:18px 0;
+}
+section
+{
+    align-items:stretch;
+}
+article
+{
+    display:flex;
+    flex-direction:column;
+    flex:1 1 270px;
+    min-width:0;
+    padding:18px;
+    background:#eef5f5;
+}
+article p
+{
+    flex:1;
+    margin:4px 0 12px;
+}
+code,small,#status
+{
+    overflow-wrap:anywhere;
+}
+button
+{
+    padding:12px;
+    margin-top:14px;
+    background:#106460;
+    border:0;
+    color:white;
+    font:inherit;
+    font-weight:600;
+    cursor:pointer;
+}
+button:hover,button:focus
+{
+    background:#093d42;
+}
+summary
+{
+    cursor:pointer;
+    font-weight:650;
+}
+.stop
+{
+    color:#882517;
+    background:#fff1ec;
+    border-left:4px solid #b83419;
+    font-weight:700;
+    padding:12px 16px;
+}
+.board
+{
+    display:grid;
+    grid-template-columns:minmax(0, 42%) minmax(0, 1fr);
+    align-items:center;
+    gap:22px;
+}
+.board button
+{
+    padding:0;
+    margin:0;
+    font-size:14px;
+    line-height:2.2;
+    cursor:zoom-in;
+}
+.board img
+{
+    display:block;
+    width:100%;
+    height:auto;
+}
+.board h2
+{
+    color:#106460;
+    font-size:24px;
+    overflow-wrap:anywhere;
+}
+.board p
+{
+    margin:8px 0;
+}
+.versions
+{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:4px 16px;
+    margin:14px 0;
+    font-variant-numeric:tabular-nums;
+}
+.versions dd
+{
+    font-weight:bold;
+    margin:0;
+}
+.board.large
+{
+    grid-template-columns:minmax(0, 1fr);
+}
+.board.large button
+{
+    cursor:zoom-out;
+}
+@media (max-width:640px)
+{
+    .board
+    {
+        grid-template-columns:minmax(0, 1fr);
+        gap:16px;
+    }
+    .board:not(.large) button
+    {
+        width:min(100%,260px);
+        justify-self:center;
+    }
+}
+#backup
+{
+    width:100%;
+    font:inherit;
+}
+.backup
+{
+    padding:14px 16px;
+    margin-top:16px;
+    background:#eef5f5;
+}
+#result
+{
+    margin:0;
+    font-weight:600;
+}
+#result:not(:empty)
+{
+    margin-top:10px;
+}
+#result[data-state="stop"]
+{
+    color:#882517;
+}
+#result[data-state="match"]
+{
+    color:#105d43;
+}
+</style>
+</head>
+<body>
+<main>
+<header><img alt="Cairnsys" src="data:image/gif;base64,@@LOGO@@"><strong>Legacy IP Camera Revival Project</strong></header>
+<h1>@@NAME@@ firmware</h1>
+<strong>@@EDITION@@ &middot; Experimental &middot; Offline downloads</strong>
+<p class="stop">Do not install either file unless your camera&rsquo;s PCB matches this photograph. If the board markings, layout or versions differ, or you cannot confirm them, stop.</p>
+<div class="board" id="board">
+<button id="zoom" type="button" aria-pressed="false">
+<img alt="@@NAME@@ main PCB marked @@BOARD@@ at the @@LOCATION@@" src="data:image/jpeg;base64,@@PHOTO@@">
+<span>Enlarge PCB photo</span>
+</button>
+<div>
+<h2>@@BOARD@@</h2>
+<p>Disconnect power before inspecting the board. With the Ethernet socket at the bottom, find <b>@@BOARD@@</b> at the @@LOCATION@@. The reference board also reads <b>@@PRINTED@@</b>.</p>
+<p>@@LAYOUT@@</p>
+<dl class="versions">
+<dt>Processor</dt><dd>W90N745</dd>
+<dt>Flash</dt><dd>4 MiB (32 Mbit)</dd>
+<dt>Original System</dt><dd>@@SYSVER@@</dd>
+<dt>Original Web UI</dt><dd>@@UIVER@@</dd>
+</dl>
+<p>Check both versions in Device Info or Device Status. You can also read <code>sys_ver</code> and <code>app_ver</code> in <code>/get_status.cgi</code> while signed in.</p>
+<small>@@COMPAT@@</small>
+</div>
+</div>
+<div class="backup">
+<details>
+<summary>Optional check of an original flash backup</summary>
+<p>Choose a full 4 MiB factory flash read from this camera. The page checks the kernel, System and Web UI locally using SHA-256. It skips the bootloader and settings. Nothing is uploaded.</p>
+<p>A settings export, upgrade BIN or already modified flash image cannot confirm a factory match. Keep backups private.</p>
+<label for="backup"><strong>Original flash backup</strong></label>
+<input id="backup" type="file">
+</details>
+<p id="result" role="status"></p>
+</div>
+<aside><b>Before you update</b> &mdash; Check the exact board and both versions. Keep a verified flash backup and working UART recovery. Stop recording. Use stable power and wired Ethernet on an isolated network. Interrupting an update can disable the camera.</aside>
+<p>@@MENU@@ Install one file at a time. Let the camera restart fully after each upload.</p>
+<section>
+<article>
+<h2>1 &nbsp; System firmware</h2>
+<p>Generate a fresh file for each camera and keep it private. Upload it in the <b>@@SYSFIELD@@</b> field. Check HTTP, HTTPS and the upgrade menu after restart.</p>
+<code>@@SYSNAME@@</code><small>@@SYSSIZE@@ bytes &middot; unique per download</small>
+<button type="button" id="system">Generate private System BIN</button>
+</article>
+<article>
+<h2>2 &nbsp; Web interface</h2>
+<p>Use the <b>@@WEBFIELD@@</b> field. Skip this step if the same Controls release is installed. After restart, reload with Ctrl+F5.</p>
+<code>@@WEBNAME@@</code><small>@@WEBSIZE@@ bytes &middot; Controls</small>
+<button type="button" id="web">Download Web UI BIN</button>
+</article>
+</section>
+<p role="status" id="status">Both downloads run locally. No camera connection or password is needed.</p>
+<noscript>Enable JavaScript in this local file to generate the downloads.</noscript>
+<details>
+<summary>Testing video, audio and FTP</summary>
+<p>@@TIPS@@</p>
+<p>At 640&times;480, Apply requests 1&ndash;30 fps for live video and FTP MKV clips. Light, load and audio priority affect the actual rate. Check Stats. Restarting or changing resolution resets the target to 15 fps. Faster capture can shorten pre-trigger history. If an experimental rate stops video, power cycle after any updates have finished.</p>
+<p>Start with low playback volume. Talk requires browser microphone access. HTTPS is on port 8443. Check the certificate fingerprint against UART. Keep HTTP and FTP on a trusted isolated network.</p>
+</details>
+</main>
+<script>
+const zoom = document.getElementById('zoom');
+zoom.onclick = () =>
+{
+    const large = document.getElementById('board').classList.toggle('large');
+    zoom.setAttribute('aria-pressed', String(large));
+    zoom.querySelector('span').textContent = large ? 'Reduce PCB photo' : 'Enlarge PCB photo';
+};
+
+const backup = document.getElementById('backup');
+const result = document.getElementById('result');
+function report(state, message)
+{
+    result.dataset.state = state;
+    result.textContent = message;
+}
+backup.onchange = async () =>
+{
+    const file = backup.files[0];
+    if (!file)
+    {
+        return;
+    }
+    if (file.size !== @@DUMPSIZE@@)
+    {
+        report('stop', 'Stop. Expected a full 4 MiB flash read (4,194,304 bytes). This file cannot confirm compatibility.');
+        return;
+    }
+    if (!window.crypto || !window.crypto.subtle)
+    {
+        report('stop', 'Check unavailable. Open the extracted HTML file locally in a browser with Web Crypto support.');
+        return;
+    }
+    backup.disabled = true;
+    report('checking', 'Checking stock firmware locally…');
+    try
+    {
+        const failed = [];
+        for (const [name, start, size, expected] of @@REGIONS@@)
+        {
+            const bytes = await file.slice(start, start + size).arrayBuffer();
+            const hash = await crypto.subtle.digest('SHA-256', bytes);
+            const actual = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+            if (actual !== expected)
+            {
+                failed.push(name);
+            }
+        }
+        if (failed.length)
+        {
+            report('stop', 'Stop. These regions differ from the tested @@NAME@@ factory image — ' + failed.join(', ') + '. Check the original backup before installing.');
+        }
+        else
+        {
+            report('match', 'All three firmware regions match the tested @@NAME@@ factory image. You must still confirm the PCB and flash capacity.');
+        }
+    }
+    catch
+    {
+        report('stop', 'Cannot verify this backup. Check that the file is readable and try again.');
+    }
+    finally
+    {
+        backup.disabled = false;
+        backup.value = '';
+    }
+};
+
+function decode(data)
+{
+    return Uint8Array.from(atob(data), c => c.charCodeAt(0));
+}
+function personalise()
+{
+    const data = decode('@@SYSTEM@@');
+    const slot = @@SLOT@@;
+    const view = new DataView(data.buffer);
+    const key = crypto.getRandomValues(new Uint8Array(48));
+    if (!key.some(x => x))
+    {
+        throw Error("Random source unavailable");
+    }
+    data[slot] = 1;
+    data.set(key, slot + 1);
+    // Linear CRC difference for a zero-filled slot and unchanged suffix.
+    let delta = 0;
+    for (let i = 0; i < @@TAIL@@; ++i)
+    {
+        delta ^= i < 49 ? data[slot+i] : 0;
+        for (let j = 0; j < 8; ++j)
+        {
+            delta = (delta >>> 1) ^ ((delta & 1) ? 0xedb88320 : 0);
+        }
+    }
+    view.setUint32(@@CRC@@, view.getUint32(@@CRC@@, true) ^ delta, true);
+    return data;
+}
+function save(name, make)
+{
+    const status = document.getElementById('status');
+    try
+    {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([make()], {type:'application/octet-stream'}));
+        a.download = name;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+        status.textContent = 'Requested ' + name + '. Check your downloads.';
+    }
+    catch
+    {
+        status.textContent = 'Download failed. Use a modern browser with Web Crypto enabled.';
+    }
+}
+document.getElementById('system').onclick = () => save('@@SYSNAME@@', personalise);
+document.getElementById('web').onclick = () => save('@@WEBNAME@@', () => decode('@@WEB@@'));
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+BODY {
+	PADDING-RIGHT: 0px;
+	PADDING-LEFT: 0px;
+	FONT-SIZE: 14px;
+	PADDING-BOTTOM: 0px;
+	MARGIN: 0px;
+	COLOR: #626262;
+	PADDING-TOP: 0px;
+	text-align: center;
+}
+
+#mynewbody
+{
+	background-color:#F1F1F1;
+}
+#mynewtable2
+{
+background-color:#000000;
+}
+
+#wrapper {
+	BORDER-RIGHT: #cccccc 1px solid; BORDER-TOP: #cccccc 1px solid; BORDER-LEFT: #cccccc 1px solid; WIDTH: 850px; BORDER-BOTTOM: #cccccc 1px solid; BACKGROUND-COLOR: #ffffff; TEXT-ALIGN: center
+}
+#topBanner {
+background-color:#ffffff;
+ HEIGHT: 48px; 
+}
+#topLogoArea {
+	PADDING-RIGHT: 0px; PADDING-LEFT: 20px; PADDING-BOTTOM: 0px; PADDING-TOP: 5px
+}
+
+DIV#navcontainer2 {
+	background-color:#d8d8d8;
+		padding-left: 100px;
+	height: 30px;
+}
+DIV#navcontainer2 UL {
+	FONT-WEIGHT: bold; PADDING-BOTTOM: 7px; MARGIN: 0px; COLOR: #FF290D; PADDING-TOP: 7px; FONT-FAMILY: Arial, Helvetica, sans-serif; TEXT-ALIGN: left
+}
+DIV#navcontainer2 UL LI {
+	DISPLAY: inline; MARGIN-LEFT: 0px
+}
+DIV#navcontainer2 UL LI A {
+	PADDING-RIGHT: 15px;
+	PADDING-LEFT: 15px;
+	PADDING-BOTTOM: 7px;
+	COLOR: #000000;
+	PADDING-TOP: 7px;
+	TEXT-DECORATION: none;
+	border-right-width: 1px;
+	border-left-width: 1px;
+	border-right-style: solid;
+	border-left-style: solid;
+	border-right-color: #fff;
+	border-left-color: #fff;
+}
+DIV#navcontainer2 UL LI A:hover {
+	COLOR: #FFFFFF; BACKGROUND-COLOR: #545254
+}
+.imgNoBorder {
+	BORDER-RIGHT: 0px; BORDER-TOP: 0px; BORDER-LEFT: 0px; BORDER-BOTTOM: 0px
+}
+#topLink{
+	margin-right: 50px;
+	padding-top: 15px;
+}
+
+
+
+#wrapper
+{
+    max-width:100%;
+    box-sizing:border-box;
+}
+#header #topBanner
+{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    text-align:left;
+    height:auto;
+    gap:10px;
+    padding:5px 12px;
+}
+#topBanner img
+{
+    width:min(30%,144px);
+    height:auto;
+}
+#topBanner .csBrand
+{
+    font:bold clamp(11px,2.45vw,16px)/1.2 Arial,sans-serif;
+    flex:1;
+    color:#101010;
+}
+#topBanner #topLink
+{
+    margin:0 0 0 auto;
+    padding:0;
+}
+#topLink td
+{
+    white-space:nowrap;
+    font:13px Arial,sans-serif;
+}
+#header #navcontainer2
+{
+    height:auto;
+    background:#d8d8d8;
+}
+#header #navcontainer2 ul
+{
+    display:flex;
+    background:none;
+    padding:0;
+}
+#header #navcontainer2 li a
+{
+    display:block;
+    border-left:0;
+    padding:8px 15px;
+    font:bold 14px Arial,sans-serif;
+}
+@media(max-width:760px)
+{
+    #header #navcontainer2
+    {
+        padding:0;
+    }
+    #header #navcontainer2 ul
+    {
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+    #header #navcontainer2 li a
+    {
+        padding:10px 2px;
+        text-align:center;
+        border-top:1px solid white;
+        font-size:clamp(12px,3.3vw,13px);
+    }
+}
+@media(max-width:540px)
+{
+    #header #topBanner
+    {
+        gap:3px 6px;
+    }
+    #topBanner #topLink
+    {
+        flex-basis:100%;
+    }
+}
